@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 | Quad Explorer (YK App Lab)</title>
+  <meta name="description" content="Quad Explorer (4분할 윈도우 탐색기) 공식 개인정보처리방침 — 100% 로컬 저장 및 Windows 기본 자격 증명 연동 원칙 안내." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ykapplab.github.io/quad-explorer/privacy.html" />
+  <link rel="icon" type="image/png" href="assets/images/quad-icon.png" />
+  <link rel="apple-touch-icon" href="assets/images/quad-icon-square.png" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1F5F9;
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #64748B;
+      --accent: #0078D4;
+      --accent-soft: #EFF6FF;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      letter-spacing: -0.015em;
+      padding: 28px 16px 72px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--accent-soft);
+      margin-bottom: 24px;
+    }
+
+    .doc-header img {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    .doc-header h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+
+    .doc-header p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    .meta-banner {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    h2 {
+      font-size: 17.5px;
+      font-weight: 800;
+      margin: 26px 0 10px;
+      color: var(--text-main);
+    }
+
+    p, li {
+      font-size: 14.5px;
+      color: var(--text-sub);
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    code {
+      background: var(--bg-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="./" class="nav-btn">← Quad Explorer 소개로 돌아가기</a>
+      <a href="../" class="nav-btn">YK App Lab 메인 포털</a>
+    </div>
+
+    <main class="policy-card">
+      <div class="doc-header">
+        <img src="assets/images/quad-icon-square.png" alt="Quad Explorer 아이콘" />
+        <div>
+          <h1>Quad Explorer 개인정보처리방침</h1>
+          <p>YK App Lab (와이케이앱랩) · Windows 데스크톱 애플리케이션</p>
+        </div>
+      </div>
+
+      <div class="meta-banner">
+        <strong>핵심 원칙:</strong> Quad Explorer는 회원가입이나 외부 서버 전송 없이 사용자의 Windows PC 내부에서만 동작하는 오프라인 우선(Local-First) 파일 탐색기입니다. 사용자의 파일 목록, 경로 기록, NAS 계정 정보를 외부 서버로 수집·전송하지 않습니다.
+      </div>
+
+      <h2>1. 수집하는 개인정보 항목</h2>
+      <p>Quad Explorer는 별도의 회원 가입, 로그인, 분석 SDK(Telemetry), 광고 추적 도구를 포함하지 않으며, 개발자 서버로 어떠한 개인정보도 수집·전송하지 않습니다.</p>
+
+      <h2>2. PC 내 로컬 저장 정보</h2>
+      <p>사용자의 작업 환경 편의를 위해 아래 설정 정보만 사용자 PC의 로컬 폴더에 저장됩니다.</p>
+      <ul>
+        <li>저장 위치: <code>%AppData%\QuadExplorer\quad_settings.json</code></li>
+        <li>저장 내용: 분할 모드(2분할/4분할), 창 크기·위치, 분할 비율, 테마 설정, 각 창의 마지막 경로, 주소 고정(Pin) 경로, 최근 연결한 NAS 네트워크 경로 문자열</li>
+        <li>사용자가 프로그램을 제거하거나 해당 파일을 삭제하면 언제든 즉시 파기할 수 있습니다.</li>
+      </ul>
+
+      <h2>3. NAS / SMB 네트워크 연결 및 자격 증명 처리</h2>
+      <p>NAS 또는 네트워크 공유 폴더(`\\서버IP\공유폴더`)에 연결할 때 입력하는 계정·비밀번호는 Quad Explorer가 직접 저장하거나 외부로 전송하지 않으며, Windows 운영체제의 공식 네이티브 인증 창 및 Windows 자격 증명 관리자(<code>WNetAddConnection2</code>)를 통해서만 처리됩니다.</p>
+
+      <h2>4. 제3자 제공 및 외부 통신</h2>
+      <p>Quad Explorer는 사용자의 파일·디렉터리 정보를 제3자에게 제공하거나 위탁하지 않습니다. 도움말 대화상자에서 사용자가 직접 웹사이트 링크 또는 이메일 링크를 클릭한 경우에만 기본 브라우저 또는 메일 클라이언트가 실행됩니다.</p>
+
+      <h2>5. 문의처</h2>
+      <p>개인정보 보호 및 제품 관련 문의는 아래 연락처로 보내주시기 바랍니다.</p>
+      <ul>
+        <li>개발 스튜디오: YK App Lab (와이케이앱랩)</li>
+        <li>이메일: <a href="mailto:ykapp.lab@gmail.com" style="color: var(--accent); font-weight: 700;">ykapp.lab@gmail.com</a></li>
+        <li>공식 웹사이트: <a href="https://ykapplab.github.io/" style="color: var(--accent); font-weight: 700;">https://ykapplab.github.io/</a></li>
+      </ul>
+
+      <p class="footer-note">시행일자: 2026년 11월 29일 · Copyright © 2026 YKAppLab. All rights reserved.</p>
+    </main>
+  </div>
+</body>
+</html>
