@@ -3,8 +3,8 @@
   "releaseDate": "2026-11-29",
   "downloadUrl": "",
   "fileName": "QuadExplorerSetup-1.0.0.exe",
-  "fileSizeBytes": 51121983,
-  "sha256": "373675a2c185a8862a4bd975ca5da397f658441d1020b47b0f70380d08eca8b2",
+  "fileSizeBytes": 51125702,
+  "sha256": "a42a58065ad9e51d127a88dc4daf1b01b9753dfcf22b49424aadbaec9b37c422",
   "minOs": "Windows 10 / 11 (64-bit)",
   "releaseNotes": "초기 정식 버전 출시: 2분할·4분할 자유 전환, 창 분리·도킹, NAS/SMB 지원, 주소 고정(Pin), 다크·라이트 통합 제목 표시줄"
 }
