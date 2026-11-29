@@ -100,7 +100,7 @@
 
       <nav aria-label="주요 섹션 이동">
         <ul class="nav-links">
-          <li><a href="#demo">레이아웃 체험</a></li>
+          <li><a href="#demo">실제 화면 보기</a></li>
           <li><a href="#features">핵심 기능</a></li>
           <li><a href="#shortcuts">단축키</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -132,7 +132,7 @@
 
     <div class="nav-drawer" id="navDrawer">
       <ul>
-        <li><a href="#demo">레이아웃 체험</a></li>
+        <li><a href="#demo">실제 화면 보기</a></li>
         <li><a href="#features">핵심 기능</a></li>
         <li><a href="#shortcuts">단축키 모음</a></li>
         <li><a href="#faq">자주 묻는 질문</a></li>
@@ -175,7 +175,7 @@
             </button>
 
             <a href="#demo" class="btn btn-secondary">
-              <span>레이아웃 체험하기</span>
+              <span>실제 화면 보기</span>
             </a>
           </div>
 
@@ -186,168 +186,70 @@
           </div>
         </div>
 
-        <!-- Desktop Window Visual Mockup -->
+        <!-- Real Desktop App Screenshot -->
         <div class="hero-visual">
-          <div class="desktop-window" aria-label="Quad Explorer 4분할 화면 미리보기">
-            <div class="win-titlebar">
-              <div class="win-title-left">
-                <img src="assets/images/quad-icon.png" alt="" width="16" height="16" />
-                <span>4분할 윈도우 탐색기</span>
-                <span class="win-title-pill">Quad Explorer</span>
-              </div>
-              <div class="win-title-tools">
-                <span class="win-tool-chip active">다크</span>
-                <span class="win-tool-chip active">4분할</span>
-                <span class="win-tool-chip">가로 분할</span>
-                <span class="win-tool-chip">균등 분할</span>
-              </div>
-              <div class="win-captions" aria-hidden="true">
-                <span class="win-cap">—</span>
-                <span class="win-cap">□</span>
-                <span class="win-cap close">✕</span>
-              </div>
-            </div>
-
-            <div class="win-quad-grid">
-              <div class="mini-pane">
-                <div class="mini-pane-head">
-                  <span class="pane-tag p1">창 1</span>
-                  <span class="pin-pill">📌 고정됨</span>
-                </div>
-                <div class="mini-addr mono">C:\Users\hello\Desktop</div>
-                <div class="mini-rows">
-                  <div class="mini-row selected"><span>📁 프로젝트_디자인</span><span>파일 폴더</span></div>
-                  <div class="mini-row"><span>📁 자료모음_2026</span><span>파일 폴더</span></div>
-                  <div class="mini-row"><span>📄 release-notes.md</span><span>4 KB</span></div>
-                </div>
-                <div class="mini-status">24개 항목 · 1개 폴더 선택됨</div>
-              </div>
-
-              <div class="mini-pane">
-                <div class="mini-pane-head">
-                  <span class="pane-tag p2">창 2</span>
-                  <span class="pin-pill">🌐 NAS</span>
-                </div>
-                <div class="mini-addr mono">\\192.168.0.10\backup</div>
-                <div class="mini-rows">
-                  <div class="mini-row"><span>📁 2026_백업</span><span>파일 폴더</span></div>
-                  <div class="mini-row"><span>📁 공유문서</span><span>파일 폴더</span></div>
-                  <div class="mini-row"><span>📦 archive_11.zip</span><span>128 MB</span></div>
-                </div>
-                <div class="mini-status">네트워크 공유 연결됨</div>
-              </div>
-
-              <div class="mini-pane">
-                <div class="mini-pane-head">
-                  <span class="pane-tag p3">창 3</span>
-                  <span style="color:#9A9AA2;">로컬</span>
-                </div>
-                <div class="mini-addr mono">C:\Users\hello\Downloads</div>
-                <div class="mini-rows">
-                  <div class="mini-row"><span>⚙ QuadExplorerSetup.exe</span><span>48.8 MB</span></div>
-                  <div class="mini-row"><span>🖼 banner_final.png</span><span>1.2 MB</span></div>
-                  <div class="mini-row"><span>📄 invoice_2026.pdf</span><span>340 KB</span></div>
-                </div>
-                <div class="mini-status">8개 항목</div>
-              </div>
-
-              <div class="mini-pane">
-                <div class="mini-pane-head">
-                  <span class="pane-tag p4">창 4</span>
-                  <span class="pin-pill">📌 고정됨</span>
-                </div>
-                <div class="mini-addr mono">D:\Work\Assets</div>
-                <div class="mini-rows">
-                  <div class="mini-row"><span>📁 Icons_Vector</span><span>파일 폴더</span></div>
-                  <div class="mini-row"><span>📁 Screenshots</span><span>파일 폴더</span></div>
-                  <div class="mini-row"><span>🎬 demo_clip.mp4</span><span>24.5 MB</span></div>
-                </div>
-                <div class="mini-status">12개 항목</div>
-              </div>
-            </div>
-          </div>
+          <figure class="hero-screenshot-card zoomable-screen" data-lightbox-src="assets/images/screen-quad-dark.png" data-lightbox-caption="Quad Explorer 실제 실행 화면 — 4분할 다크 모드" tabindex="0" role="button" aria-label="Quad Explorer 실제 실행 화면 크게 보기">
+            <img id="heroScreenImg"
+                 src="assets/images/screen-quad-dark.png"
+                 alt="Quad Explorer 4분할 윈도우 탐색기 실제 실행 화면"
+                 width="1400" height="840" />
+            <span class="screen-zoom-badge">클릭하여 크게 보기</span>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- 2. Interactive Split-Layout Demo -->
+    <!-- 2. Real App Screen Showcase -->
     <section class="section" id="demo">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">INTERACTIVE LAYOUT DEMO</span>
-          <h2 class="section-title">웹에서 미리 보는 <span class="gradient-blue">2분할 · 4분할 레이아웃</span></h2>
+          <span class="section-eyebrow">REAL APP SCREENSHOTS</span>
+          <h2 class="section-title">실제 실행 화면으로 보는 <span class="gradient-blue">2분할 · 4분할 · 테마</span></h2>
           <p class="section-desc">
-            버튼을 눌러 2분할(좌우/상하), 4분할(가로/세로 독립/십자 연동), 주소 고정, 다크/라이트 테마 전환을 직접 체험해 보세요.
+            샘플 폴더로 캡처한 실제 Quad Explorer 실행 화면입니다. 탭을 눌러 모드와 테마를 전환하거나 이미지를 클릭해 고해상도로 확대해 보세요.
           </p>
         </div>
 
         <div class="demo-shell reveal">
           <div class="demo-toolbar">
             <div class="demo-btn-group">
-              <button type="button" class="demo-btn" data-demo-mode="mode-2v">2분할 (좌우)</button>
-              <button type="button" class="demo-btn" data-demo-mode="mode-2h">2분할 (상하)</button>
-              <button type="button" class="demo-btn" data-demo-mode="mode-4h">4분할 (가로 독립)</button>
-              <button type="button" class="demo-btn" data-demo-mode="mode-4v">4분할 (세로 독립)</button>
-              <button type="button" class="demo-btn active" data-demo-mode="mode-4cross">4분할 (십자 연동)</button>
+              <button type="button" class="demo-btn active"
+                      data-screen-tab
+                      data-src="assets/images/screen-quad-dark.png"
+                      data-caption="4분할 · 다크 모드: 통합 다크 제목 표시줄과 4개 분할 창, 주소 고정(Pin), 실제 Windows 파일 아이콘이 적용된 화면입니다.">
+                4분할 · 다크 모드
+              </button>
+              <button type="button" class="demo-btn"
+                      data-screen-tab
+                      data-src="assets/images/screen-quad-light.png"
+                      data-caption="4분할 · 라이트 모드: 밝은 환경에 맞춘 깔끔한 라이트 테마로, 상단 제목 표시줄과 모든 UI 색상이 일관되게 전환됩니다.">
+                4분할 · 라이트 모드
+              </button>
+              <button type="button" class="demo-btn"
+                      data-screen-tab
+                      data-src="assets/images/screen-dual-dark.png"
+                      data-caption="2분할 (좌우) · 다크 모드: 두 개의 넓은 창으로 폴더 비교 및 대용량 파일 이동/복사를 빠르게 처리할 수 있습니다.">
+                2분할 (좌우) · 다크 모드
+              </button>
             </div>
             <div class="demo-btn-group">
-              <button type="button" class="demo-btn" id="demoResetBtn">균등 분할</button>
-              <button type="button" class="demo-btn" id="demoPreviewThemeBtn">미리보기: 다크</button>
+              <button type="button" class="demo-btn" id="openCurrentLightboxBtn">고해상도 크게 보기</button>
             </div>
           </div>
 
-          <div class="demo-canvas-grid mode-4cross" id="demoCanvasGrid">
-            <div class="demo-pane" id="demoPane1">
-              <div class="demo-pane-top">
-                <span class="pane-tag p1">창 1</span>
-                <button type="button" class="demo-pin-btn pinned">📌 고정됨</button>
-              </div>
-              <div class="demo-path-box mono">C:\Users\hello\Desktop</div>
-              <div class="demo-file-list">
-                <div class="demo-file-item"><span>📁 Workspace</span><span>폴더</span></div>
-                <div class="demo-file-item"><span>📄 README.md</span><span>5 KB</span></div>
-              </div>
-            </div>
-
-            <div class="demo-pane" id="demoPane2">
-              <div class="demo-pane-top">
-                <span class="pane-tag p2">창 2</span>
-                <button type="button" class="demo-pin-btn">📌 주소 고정</button>
-              </div>
-              <div class="demo-path-box mono">\\NAS\Shared\Backup</div>
-              <div class="demo-file-list">
-                <div class="demo-file-item"><span>📁 Photo_Archive</span><span>폴더</span></div>
-                <div class="demo-file-item"><span>📦 backup_1129.zip</span><span>240 MB</span></div>
-              </div>
-            </div>
-
-            <div class="demo-pane" id="demoPane3">
-              <div class="demo-pane-top">
-                <span class="pane-tag p3">창 3</span>
-                <button type="button" class="demo-pin-btn">📌 주소 고정</button>
-              </div>
-              <div class="demo-path-box mono">C:\Users\hello\Downloads</div>
-              <div class="demo-file-list">
-                <div class="demo-file-item"><span>⚙ QuadExplorerSetup.exe</span><span>48.8 MB</span></div>
-                <div class="demo-file-item"><span>📄 spec_v1.pdf</span><span>1.8 MB</span></div>
-              </div>
-            </div>
-
-            <div class="demo-pane" id="demoPane4">
-              <div class="demo-pane-top">
-                <span class="pane-tag p4">창 4</span>
-                <button type="button" class="demo-pin-btn pinned">📌 고정됨</button>
-              </div>
-              <div class="demo-path-box mono">D:\Projects\Assets</div>
-              <div class="demo-file-list">
-                <div class="demo-file-item"><span>📁 Vector_Icons</span><span>폴더</span></div>
-                <div class="demo-file-item"><span>🖼 og-preview.png</span><span>180 KB</span></div>
-              </div>
-            </div>
+          <div class="real-screen-stage zoomable-screen" id="showcaseTrigger"
+               data-lightbox-src="assets/images/screen-quad-dark.png"
+               data-lightbox-caption="4분할 · 다크 모드: 통합 다크 제목 표시줄과 4개 분할 창, 주소 고정(Pin), 실제 Windows 파일 아이콘이 적용된 화면입니다."
+               tabindex="0" role="button" aria-label="선택된 실제 화면 크게 보기">
+            <img id="showcaseScreenImg"
+                 src="assets/images/screen-quad-dark.png"
+                 alt="Quad Explorer 실제 실행 화면"
+                 width="1400" height="840" />
+            <span class="screen-zoom-badge">클릭하여 크게 보기</span>
           </div>
 
           <p class="demo-caption" id="demoCaption">
-            4분할 (십자 연동): 중앙 십자 핸들을 드래그해 4개 창 크기를 동시에 균형 조절합니다.
+            4분할 · 다크 모드: 통합 다크 제목 표시줄과 4개 분할 창, 주소 고정(Pin), 실제 Windows 파일 아이콘이 적용된 화면입니다.
           </p>
         </div>
       </div>
@@ -564,7 +466,7 @@
         <div class="footer-col">
           <h4>둘러보기</h4>
           <ul>
-            <li><a href="#demo">레이아웃 체험</a></li>
+            <li><a href="#demo">실제 화면 보기</a></li>
             <li><a href="#features">6가지 핵심 기능</a></li>
             <li><a href="#shortcuts">단축키 모음</a></li>
             <li><a href="#faq">자주 묻는 질문</a></li>
@@ -641,6 +543,15 @@
         </a>
         <button type="button" class="btn btn-secondary" id="copyEmailBtn">이메일 복사</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox -->
+  <div class="lightbox-backdrop" id="screenLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="확대된 앱 화면 보기">
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="확대 창 닫기">✕</button>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="Quad Explorer 확대 화면" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
     </div>
   </div>
 

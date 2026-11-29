@@ -7,6 +7,8 @@
   const themeToggleBtn = document.getElementById("themeToggleBtn");
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const navDrawer = document.getElementById("navDrawer");
+  const heroScreenImg = document.getElementById("heroScreenImg");
+  const heroFigure = heroScreenImg?.closest(".hero-screenshot-card");
   const toastEl = document.getElementById("toast");
 
   let releaseMeta = {
@@ -26,7 +28,21 @@
     showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 2400);
   }
 
-  // Theme Toggle
+  // Theme Toggle + Sync Hero Real Screenshot
+  function syncHeroScreenshot() {
+    if (!heroScreenImg) return;
+    const isLight = htmlEl.getAttribute("data-theme") === "light";
+    const src = isLight ? "assets/images/screen-quad-light.png" : "assets/images/screen-quad-dark.png";
+    const cap = isLight
+      ? "Quad Explorer 실제 실행 화면 — 4분할 라이트 모드"
+      : "Quad Explorer 실제 실행 화면 — 4분할 다크 모드";
+    heroScreenImg.src = src;
+    if (heroFigure) {
+      heroFigure.setAttribute("data-lightbox-src", src);
+      heroFigure.setAttribute("data-lightbox-caption", cap);
+    }
+  }
+
   function updateThemeIcon() {
     if (!themeToggleBtn) return;
     const isDark = htmlEl.getAttribute("data-theme") !== "light";
@@ -38,10 +54,12 @@
 
   if (themeToggleBtn) {
     updateThemeIcon();
+    syncHeroScreenshot();
     themeToggleBtn.addEventListener("click", () => {
       const next = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light";
       htmlEl.setAttribute("data-theme", next);
       updateThemeIcon();
+      syncHeroScreenshot();
     });
   }
 
@@ -78,68 +96,77 @@
     revealEls.forEach((el) => el.classList.add("visible"));
   }
 
-  // Interactive Split-Layout Demo
-  const demoGrid = document.getElementById("demoCanvasGrid");
+  // Real Screen Showcase Tabs (#demo)
+  const showcaseImg = document.getElementById("showcaseScreenImg");
+  const showcaseTrigger = document.getElementById("showcaseTrigger");
   const demoCaption = document.getElementById("demoCaption");
-  const demoPanes = [
-    document.getElementById("demoPane1"),
-    document.getElementById("demoPane2"),
-    document.getElementById("demoPane3"),
-    document.getElementById("demoPane4")
-  ];
-  const modeDescriptions = {
-    "mode-2v": "2분할 (좌우): 넓은 두 화면을 나란히 배치해 폴더 간 비교·복사에 최적화됩니다.",
-    "mode-2h": "2분할 (상하): 위/아래 넓은 가로 폭으로 긴 파일명이나 날짜·용량 컬럼을 한눈에 확인합니다.",
-    "mode-4h": "4분할 (가로 독립): 상단과 하단의 좌우 비율을 각각 독립적으로 드래그해 조절합니다.",
-    "mode-4v": "4분할 (세로 독립): 좌측과 우측의 상하 높이를 각각 독립적으로 조절합니다.",
-    "mode-4cross": "4분할 (십자 연동): 중앙 십자 핸들을 드래그해 4개 창 크기를 동시에 균형 조절합니다."
-  };
+  const screenTabs = document.querySelectorAll("[data-screen-tab]");
 
-  function setDemoMode(modeClass) {
-    if (!demoGrid) return;
-    demoGrid.classList.remove("mode-2v", "mode-2h", "mode-4h", "mode-4v", "mode-4cross");
-    demoGrid.classList.add(modeClass);
+  screenTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const src = tab.getAttribute("data-src");
+      const caption = tab.getAttribute("data-caption") || "";
 
-    const isDual = modeClass === "mode-2v" || modeClass === "mode-2h";
-    if (demoPanes[2]) demoPanes[2].style.display = isDual ? "none" : "flex";
-    if (demoPanes[3]) demoPanes[3].style.display = isDual ? "none" : "flex";
+      screenTabs.forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
 
-    document.querySelectorAll("[data-demo-mode]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-demo-mode") === modeClass);
-    });
-    if (demoCaption && modeDescriptions[modeClass]) {
-      demoCaption.textContent = modeDescriptions[modeClass];
-    }
-  }
-
-  document.querySelectorAll("[data-demo-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      setDemoMode(btn.getAttribute("data-demo-mode"));
+      if (showcaseImg && src) showcaseImg.src = src;
+      if (showcaseTrigger && src) {
+        showcaseTrigger.setAttribute("data-lightbox-src", src);
+        showcaseTrigger.setAttribute("data-lightbox-caption", caption);
+      }
+      if (demoCaption) demoCaption.textContent = caption;
     });
   });
 
-  const demoResetBtn = document.getElementById("demoResetBtn");
-  if (demoResetBtn && demoGrid) {
-    demoResetBtn.addEventListener("click", () => {
-      setDemoMode("mode-4cross");
-      showToast("1:1:1:1 균등 분할 상태로 리셋했습니다.");
-    });
+  // Lightbox Viewer
+  const lightbox = document.getElementById("screenLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+  const openCurrentLightboxBtn = document.getElementById("openCurrentLightboxBtn");
+
+  function openLightbox(src, caption) {
+    if (!lightbox || !lightboxImg || !src) return;
+    lightboxImg.src = src;
+    if (lightboxCaption) lightboxCaption.textContent = caption || "";
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
   }
 
-  const demoThemeBtn = document.getElementById("demoPreviewThemeBtn");
-  if (demoThemeBtn && demoGrid) {
-    demoThemeBtn.addEventListener("click", () => {
-      const isLight = demoGrid.classList.toggle("preview-light");
-      demoThemeBtn.textContent = isLight ? "미리보기: 라이트" : "미리보기: 다크";
-    });
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
   }
 
-  document.querySelectorAll(".demo-pin-btn").forEach((pinBtn) => {
-    pinBtn.addEventListener("click", () => {
-      const pinned = pinBtn.classList.toggle("pinned");
-      pinBtn.textContent = pinned ? "📌 고정됨" : "📌 주소 고정";
+  document.querySelectorAll(".zoomable-screen").forEach((el) => {
+    el.addEventListener("click", () => {
+      openLightbox(el.getAttribute("data-lightbox-src"), el.getAttribute("data-lightbox-caption"));
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(el.getAttribute("data-lightbox-src"), el.getAttribute("data-lightbox-caption"));
+      }
     });
   });
+
+  if (openCurrentLightboxBtn && showcaseTrigger) {
+    openCurrentLightboxBtn.addEventListener("click", () => {
+      openLightbox(
+        showcaseTrigger.getAttribute("data-lightbox-src"),
+        showcaseTrigger.getAttribute("data-lightbox-caption")
+      );
+    });
+  }
+
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
 
   // FAQ Accordion
   document.querySelectorAll(".faq-question").forEach((btn) => {
@@ -218,7 +245,10 @@
     });
   }
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeDownloadModal();
+    if (e.key === "Escape") {
+      closeDownloadModal();
+      closeLightbox();
+    }
   });
 
   if (copyShaBtn) {
