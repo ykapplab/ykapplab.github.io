@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서비스 이용약관 | RUN 3D (YK App Lab)</title>
+  <meta name="description" content="RUN 3D (com.run3d.app) 안드로이드 앱 공식 서비스 이용약관 — 로컬 퍼스트 저장, 광고 및 선택형 인앱 구독, 야외 운동 안전 수칙 안내." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ykapplab.github.io/run3d/terms.html" />
+  <link rel="icon" type="image/png" href="assets/images/run3d-icon.png" />
+  <link rel="apple-touch-icon" href="assets/images/run3d-icon-square.png" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1F5F9;
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #64748B;
+      --accent: #FC4C02;
+      --accent-soft: #FFF1EB;
+      --sky: #0284C7;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      letter-spacing: -0.015em;
+      padding: 28px 16px 72px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .terms-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--accent-soft);
+      margin-bottom: 24px;
+    }
+
+    .doc-header img {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    .doc-header h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+
+    .doc-header p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    .meta-banner {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .meta-banner strong {
+      color: #C23900;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 30px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    p {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      margin-bottom: 7px;
+      word-break: keep-all;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--bg-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--text-main);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 520px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    td {
+      color: var(--text-sub);
+    }
+
+    .en-summary {
+      margin-top: 34px;
+      padding: 22px 24px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .en-summary h2 {
+      margin-top: 0;
+      border-bottom-color: var(--border);
+    }
+
+    .doc-footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .doc-footer a {
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .doc-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .terms-card {
+        padding: 24px 18px;
+      }
+
+      .doc-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="index.html" class="nav-btn">← RUN 3D 소개로 돌아가기</a>
+      <div class="nav-group">
+        <a href="privacy.html" class="nav-btn">개인정보처리방침</a>
+        <a href="../" class="nav-btn">YK App Lab 메인 포털</a>
+      </div>
+    </div>
+
+    <article class="terms-card">
+      <header class="doc-header">
+        <img src="assets/images/run3d-icon.png" alt="RUN 3D 앱 아이콘" width="56" height="56" />
+        <div>
+          <h1>RUN 3D 서비스 이용약관</h1>
+          <p>YK App Lab (와이케이앱랩) · 패키지명: <code>com.run3d.app</code></p>
+        </div>
+      </header>
+
+      <div class="meta-banner">
+        <div><strong>핵심 요약:</strong> 본 약관은 <strong>RUN 3D</strong> 모바일 애플리케이션의 이용 조건, 로컬 퍼스트 데이터 보관, Google AdMob 광고 및 선택형 광고 제거 구독(<code>run3d_ad_free_monthly</code>), 야외 러닝 안전 수칙 및 면책 사항을 안내합니다.</div>
+        <div style="margin-top: 4px;">시행일자: 2026년 11월 29일</div>
+      </div>
+
+      <h2>제1조 (목적 및 적용 대상)</h2>
+      <p>
+        본 약관은 <strong>와이케이앱랩(YK App Lab, 이하 "운영자")</strong>이 개발·제공하는 안드로이드 애플리케이션 <strong>RUN 3D</strong>(패키지명: <code>com.run3d.app</code>, 이하 "앱") 및 관련 서비스의 이용과 관련하여 운영자와 이용자 간의 권리, 의무 및 책임 사항을 규정함을 목적으로 합니다.
+      </p>
+      <p>
+        이용자가 Google Play 스토어 등을 통해 앱을 다운로드·설치·실행하거나 앱 내 유료 구독 서비스를 이용하는 경우 본 약관에 동의한 것으로 간주됩니다.
+      </p>
+
+      <h2>제2조 (제공하는 서비스의 내용)</h2>
+      <p>운영자는 앱을 통해 이용자에게 다음과 같은 기능을 제공합니다.</p>
+      <ul>
+        <li><strong>3D 입체 지형 리플레이:</strong> 달린 GPS 경로 및 지형 고도(DEM)를 OpenGL ES 기반 3D 지형 위에서 1인칭·3인칭·항공뷰 및 배속 재생으로 시각화하고, 15초 3D 하이라이트 MP4 영상 및 소셜 공유 카드 생성 지원</li>
+        <li><strong>라이브 GPS 트래킹:</strong> 포그라운드 위치 서비스를 통한 실시간 거리, 이동 시간, 페이스, 케이던스(SPM), 고도, 랩(Lap) 기록 및 한국어 음성 안내(TTS)·워크아웃 BGM 재생</li>
+        <li><strong>오운완 워터마크 인증샷:</strong> 러닝 출발(START) 및 완주(FINISH) 시점 사진 촬영 또는 갤러리 이미지 선택, 날짜·거리·페이스 워터마크 합성 및 앱 내 오운완 앨범 관리</li>
+        <li><strong>주변 코스 추천 및 GPX 1.1 지원:</strong> 현재 위치 기반 3K·5K·8K·10K 순환 코스 추천, 코스 이탈 안내, GPX 1.1 파일 가져오기·내보내기 및 오프라인 가상 3D 모드</li>
+        <li><strong>기록 분석 및 기어 관리:</strong> 주간 목표, 월간 누적 통계, 요일별 차트, 개인 최고 기록(PR) 및 러닝화 마일리지 관리</li>
+      </ul>
+
+      <h2>제3조 (로컬 퍼스트 데이터 저장 및 백업 책임)</h2>
+      <ol>
+        <li>본 앱은 별도의 회원가입이나 운영자 중앙 서버 계정을 두지 않으며, 이용자가 생성한 모든 러닝 기록, GPS 경로, 신체 설정(키·몸무게·목표), 러닝화 마일리지 및 인증샷 사진은 <strong>이용자 단말기 내부 저장소(SQLite 데이터베이스 및 앱 전용 내부 디렉터리)</strong>에만 저장됩니다.</li>
+        <li>앱을 삭제(언인스톨)하거나 단말기 초기화, 기기 변경을 진행할 경우 기기 내 저장된 기록과 사진이 함께 삭제될 수 있으므로, 중요한 경로 데이터는 앱 내 <strong>GPX 내보내기</strong> 기능을 통해 미리 별도 백업하시기 바랍니다.</li>
+        <li>운영자는 이용자의 개인 기록을 서버에 보관하지 않으므로, 단말기 분실·파손·OS 업데이트 또는 이용자의 삭제 작업으로 인한 데이터 손실에 대해 복구 의무를 부담하지 않습니다.</li>
+      </ol>
+
+      <h2>제4조 (광고, 선택형 인앱 구독 및 환불 안내)</h2>
+      <p>
+        앱은 기본 기능을 무료로 제공하며, 서비스 운영을 위한 광고 및 선택형 유료 구독(<strong>광고 없는 상시 PRO 패스</strong>)을 제공합니다. (단, 라이브 러닝 측정 및 인증샷 촬영 중에는 광고가 표시되지 않습니다.)
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>이용 방식</th>
+              <th>적용 및 해지 안내</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>무료 이용 + 보상형 PRO 패스</strong></td>
+              <td>홈·코스 탐색 네이티브 광고 및 리플레이 종료 후 빈도 제한 전면 광고 표시 / 선택형 보상형 동영상 광고 시청</td>
+              <td>보상형 광고를 시청하면 12시간 동안 모든 광고 제거 및 PRO 기능(위성 3D, 1인칭 시점, 프리미엄 카드, 15초 하이라이트 MP4, 고급 인사이트, GPX 도구)을 무료로 이용할 수 있습니다.</td>
+            </tr>
+            <tr>
+              <td><strong>광고 제거 월간 구독</strong><br />(<code>run3d_ad_free_monthly</code>)</td>
+              <td>Google Play 인앱 정기 결제 (매월 자동 갱신)</td>
+              <td>구독 기간 종료 24시간 전까지 Google Play 계정 설정에서 취소하지 않으면 다음 결제 주기로 자동 갱신됩니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul>
+        <li><strong>결제 및 가격:</strong> 인앱 구독 결제는 Google Play 결제 시스템을 통해서만 처리되며, 표시 가격은 국가·통화·세금 및 프로모션에 따라 Google Play 스토어 기준을 따릅니다.</li>
+        <li><strong>구독 취소 및 환불:</strong> 정기 결제의 해지는 Google Play 스토어 앱의 <strong>[결제 및 정기 결제 → 정기 결제]</strong> 메뉴에서 이용자가 직접 수행할 수 있으며, 청약철회 및 환불은 <strong>Google Play 환불 정책</strong> 및 관련 소비자 보호 법령에 따라 처리됩니다.</li>
+        <li><strong>구매 내역 복원:</strong> 앱 재설치 또는 기기 변경 시 동일한 Google Play 계정으로 로그인한 상태에서 앱 내 <strong>[구매 복원]</strong> 버튼을 눌러 활성 구독 상태를 다시 동기화할 수 있습니다.</li>
+      </ul>
+
+      <h2>제5조 (외부 지도·고도·경로 서비스 연동)</h2>
+      <p>
+        앱은 네트워크 연결 시 3D 지도 타일(OpenStreetMap, Esri, Google Map Tiles), 지형 고도(AWS Open Data Terrarium DEM), 보행 순환 경로(Valhalla, OSRM) 및 행정 구역명 조회(Android Geocoder) 등 외부 공개 서비스를 활용할 수 있습니다.
+      </p>
+      <p>
+        외부 서비스 제공업체의 서버 점검, API 정책 변경, 트래픽 제한 또는 네트워크 단절로 인해 지도 타일이나 주변 코스 추천이 일시 제한될 수 있으며, 이 경우에도 오프라인 <strong>가상 3D</strong> 모드로 러닝 측정 및 리플레이를 이용할 수 있습니다.
+      </p>
+
+      <h2>제6조 (야외 운동 안전 수칙 및 면책 조항)</h2>
+      <ol>
+        <li><strong>비의료·비안전 보증 기기:</strong> 본 앱이 제공하는 거리, 페이스, 고도, 케이던스, 소모 칼로리 및 추천 코스는 운동 기록·참고용 정보이며, 의학적 진단·치료 목적이나 전문 내비게이션의 안전 보증 수단이 아닙니다.</li>
+        <li><strong>현장 안전 우선:</strong> 야외 러닝 중에는 주변 교통, 보행자, 노면 상태, 기상 악화 및 출입 제한 구역을 항상 우선 확인해야 하며, 주행 중 스마트폰 화면 주시나 무리한 조작으로 인한 사고에 대하여 운영자는 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다.</li>
+        <li><strong>GPS 및 OS 제한:</strong> 도심 고층 건물, 터널, 기상 조건, 단말기 GPS 칩셋 성능 또는 기기의 배터리 절전 정책에 따라 위치 오차나 측정 중단이 발생할 수 있습니다.</li>
+      </ol>
+
+      <h2>제7조 (지식재산권 및 이용자 콘텐츠)</h2>
+      <ol>
+        <li><strong>운영자의 권리:</strong> 앱의 소스 코드, 3D 렌더링 엔진, UI 디자인, 로고, 워터마크 템플릿 등 서비스와 관련된 지식재산권은 운영자 또는 정당한 권리자에게 귀속됩니다.</li>
+        <li><strong>이용자의 권리:</strong> 이용자가 앱 내에서 촬영·저장한 인증샷 사진 및 기록된 GPX 경로 데이터에 대한 권리는 이용자 본인에게 있으며, 운영자는 이를 열람하거나 상업적으로 이용하지 않습니다.</li>
+        <li><strong>금지 행위:</strong> 이용자는 앱의 역공학(리버스 엔지니어링), 무단 복제·재배포, 광고·결제 시스템의 비정상적 우회 또는 변조 행위를 해서는 안 됩니다.</li>
+      </ol>
+
+      <h2>제8조 (약관 개정, 준거법 및 문의처)</h2>
+      <ol>
+        <li>운영자는 관련 법령이나 스토어 정책, 앱 기능 변경을 반영하기 위해 본 약관을 개정할 수 있으며, 변경 시 본 웹페이지를 통해 공지합니다.</li>
+        <li>본 약관과 관련된 분쟁에는 대한민국 법령을 준거법으로 하며, 이용자 거주 국가(예: 유럽경제지역 EEA, 영국 등)에 강행 적용되는 소비자 보호 법령이 있는 경우 해당 법령의 강행 규정이 우선 적용됩니다.</li>
+      </ol>
+      <ul>
+        <li><strong>개발 스튜디오:</strong> YK App Lab (와이케이앱랩)</li>
+        <li><strong>문의 이메일:</strong> <a href="mailto:ykapp.lab@gmail.com" style="color:#0284C7;font-weight:700;">ykapp.lab@gmail.com</a></li>
+        <li><strong>개인정보처리방침:</strong> <a href="privacy.html" style="color:#0284C7;font-weight:700;">https://ykapplab.github.io/run3d/privacy.html</a></li>
+      </ul>
+
+      <section class="en-summary" aria-label="English Terms Summary for Global Users">
+        <h2>English Summary (Terms of Service for Global &amp; EEA/UK Users)</h2>
+        <p>
+          <strong>RUN 3D</strong> (<code>com.run3d.app</code>), developed and operated by <strong>YK App Lab</strong>, is a local-first 3D terrain running tracker and flyover replay application for Android. By downloading or using the App, you agree to these Terms.
+        </p>
+        <ul>
+          <li><strong>Local-First Data &amp; Backup:</strong> All workout tracks, metrics, shoe mileage, and START/FINISH photos are stored strictly locally on your device. No account or developer server exists. You are responsible for backing up routes via the in-app GPX 1.1 export feature before uninstalling or resetting your device.</li>
+          <li><strong>Ads &amp; Optional Subscription:</strong> RUN 3D is free with non-intrusive ads (never shown during active running or photo capture) and offers an optional 12-hour Ad-Free + PRO Pass via rewarded video ads, or an optional auto-renewing monthly subscription (<code>run3d_ad_free_monthly</code>) processed solely through Google Play Billing. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current billing cycle in Google Play Settings. Refunds are governed by Google Play policies and applicable mandatory consumer laws.</li>
+          <li><strong>Health &amp; Outdoor Safety Disclaimer:</strong> Metrics, calorie estimates, and recommended loop courses are provided for informational fitness purposes only and are not medical advice or guaranteed safe navigation. Always prioritize traffic, weather, and real-world road conditions while running.</li>
+          <li><strong>Governing Law &amp; Contact:</strong> Governed by the laws of the Republic of Korea, without prejudice to mandatory consumer protection rights in your jurisdiction (including EEA/UK). Contact: <a href="mailto:ykapp.lab@gmail.com" style="color:#0284C7;font-weight:700;">ykapp.lab@gmail.com</a>.</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="doc-footer">
+      <p>&copy; 2026 YK App Lab (와이케이앱랩) · <a href="index.html">RUN 3D 소개 페이지</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="../">메인 포털</a></p>
+    </footer>
+  </div>
+</body>
+</html>
