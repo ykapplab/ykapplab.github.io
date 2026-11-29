@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 | RUN 3D (YK App Lab)</title>
+  <meta name="description" content="RUN 3D (com.run3d.app) 안드로이드 앱 공식 개인정보처리방침 — 로컬 퍼스트 저장 원칙 및 접근 권한 안내." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ykapplab.github.io/run3d/privacy.html" />
+  <link rel="icon" type="image/png" href="assets/images/run3d-icon.png" />
+  <link rel="apple-touch-icon" href="assets/images/run3d-icon-square.png" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1F5F9;
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #64748B;
+      --accent: #FC4C02;
+      --accent-soft: #FFF1EB;
+      --sky: #0284C7;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      letter-spacing: -0.015em;
+      padding: 28px 16px 72px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--accent-soft);
+      margin-bottom: 24px;
+    }
+
+    .doc-header img {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    .doc-header h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+
+    .doc-header p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    .meta-banner {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .meta-banner strong {
+      color: #C23900;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 30px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    p {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      margin-bottom: 7px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--bg-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--text-main);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 540px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    td {
+      color: var(--text-sub);
+    }
+
+    .en-summary {
+      margin-top: 34px;
+      padding: 22px 24px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .en-summary h2 {
+      margin-top: 0;
+      border-bottom-color: var(--border);
+    }
+
+    .doc-footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .doc-footer a {
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .doc-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .policy-card {
+        padding: 24px 18px;
+      }
+
+      .doc-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="index.html" class="nav-btn">← RUN 3D 소개로 돌아가기</a>
+      <a href="../" class="nav-btn">YK App Lab 메인 포털</a>
+    </div>
+
+    <article class="policy-card">
+      <header class="doc-header">
+        <img src="assets/images/run3d-icon.png" alt="RUN 3D 앱 아이콘" width="56" height="56" />
+        <div>
+          <h1>RUN 3D 개인정보처리방침</h1>
+          <p>YK App Lab (와이케이앱랩) · 패키지명: <code>com.run3d.app</code></p>
+        </div>
+      </header>
+
+      <div class="meta-banner">
+        <div><strong>핵심 요약:</strong> RUN 3D는 회원가입이나 개발자 서버로의 러닝 데이터 수집·저장 없이 <strong>100% 사용자 기기 내부(로컬 저장소)</strong>에 기록과 사진을 보관하며, 앱 내 광고(보상형·네이티브·전면) 제공을 위한 Google AdMob SDK(UMP 동의 관리 포함) 및 선택형 광고 제거 구독을 위한 Google Play 결제를 사용합니다.</div>
+        <div style="margin-top: 4px;">시행일자: 2026년 11월 29일</div>
+      </div>
+
+      <h2>1. 개인정보의 수집 및 저장 원칙</h2>
+      <p>
+        와이케이앱랩(YK App Lab, 이하 "개발자")은 <strong>RUN 3D</strong> 애플리케이션(이하 "앱")을 제공함에 있어 이용자의 개인정보 자기결정권을 최우선으로 존중합니다.
+      </p>
+      <ul>
+        <li>본 앱은 별도의 회원가입, 로그인 절차 및 개발자 운영 백엔드 서버를 두지 않습니다.</li>
+        <li>사용자가 입력하거나 앱 사용 과정에서 생성되는 모든 러닝 데이터(닉네임, 키·몸무게·주간 목표 설정, 러닝화 마일리지, GPS 이동 경로 및 고도 기록, 랩 기록, 출발·완주 오운완 인증샷)는 <strong>사용자 단말기 내부의 SQLite 데이터베이스 및 앱 전용 내부 저장소</strong>에만 보관되며 개발자 서버로 전송되지 않습니다.</li>
+        <li>단, 무료 서비스 유지 및 선택적 PRO 기능 해제를 위해 <strong>Google AdMob SDK(Google UMP 동의 관리 포함)</strong>가 기기의 광고 식별자 등을 처리할 수 있으며, 사용자가 원할 경우 Google Play 스토어의 선택형 광고 제거 구독을 이용할 수 있습니다(자세한 내용은 아래 제4조 참조).</li>
+      </ul>
+
+      <h2>2. 안드로이드 앱 접근 권한 및 이용 목적</h2>
+      <p>앱은 핵심 러닝 기능을 제공하기 위해 아래 권한을 필요한 시점에만 선택적으로 요청합니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>권한 (Android Permission)</th>
+              <th>이용 목적</th>
+              <th>서버 전송 여부</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ACCESS_FINE_LOCATION</code><br /><code>ACCESS_COARSE_LOCATION</code></td>
+              <td>실시간 러닝 거리·페이스·이동 경로 기록, 내 주변 순환 코스 추천, 코스 이탈 안내</td>
+              <td>개발자 서버 전송 없음 (기기 내 저장)</td>
+            </tr>
+            <tr>
+              <td><code>FOREGROUND_SERVICE</code><br /><code>FOREGROUND_SERVICE_LOCATION</code></td>
+              <td>러닝 중 화면이 꺼지거나 다른 앱 전환 시에도 안정적인 GPS 측정 유지</td>
+              <td>개발자 서버 전송 없음</td>
+            </tr>
+            <tr>
+              <td><code>CAMERA</code></td>
+              <td>출발(START) 및 완주(FINISH) 오운완 워터마크 인증샷 촬영</td>
+              <td>개발자 서버 전송 없음 (앱 내부 압축 저장)</td>
+            </tr>
+            <tr>
+              <td><code>ACTIVITY_RECOGNITION</code></td>
+              <td>보행/주행 걸음 수 감지 및 실시간 케이던스(SPM) 계산</td>
+              <td>개발자 서버 전송 없음</td>
+            </tr>
+            <tr>
+              <td><code>POST_NOTIFICATIONS</code></td>
+              <td>라이브 러닝 진행 상태(거리·시간·페이스) 포그라운드 알림 표시</td>
+              <td>해당 없음</td>
+            </tr>
+            <tr>
+              <td><code>WAKE_LOCK</code></td>
+              <td>장시간 러닝 측정 중 화면 켜짐 유지 및 안정적인 GPS 트래킹 지원</td>
+              <td>해당 없음</td>
+            </tr>
+            <tr>
+              <td><code>INTERNET</code><br /><code>ACCESS_NETWORK_STATE</code></td>
+              <td>3D 지도 타일, 지형 고도(DEM) 데이터, 주변 추천 코스 조회, 광고(보상형·네이티브·전면) 로드 및 Google Play 결제 확인</td>
+              <td>타일/경로 요청에 필요한 좌표만 전송 (광고·결제는 Google SDK 처리)</td>
+            </tr>
+            <tr>
+              <td><code>com.google.android.gms.permission.AD_ID</code></td>
+              <td>Google AdMob 광고(보상형·네이티브·전면) 제공, 빈도 제한 및 무효 트래픽 방지</td>
+              <td>개발자 서버 전송 없음 (Google AdMob SDK에서 처리)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. 외부 지도 · 고도 · 경로 서비스 연동 안내</h2>
+      <p>
+        앱은 3D 입체 지도 시각화, 주변 추천 코스 생성 및 위치 지명 표시를 위해 네트워크 연결 시 아래와 같은 외부 공개 지도/경로 서비스에 요청을 보낼 수 있습니다.
+      </p>
+      <ul>
+        <li><strong>지도 타일 (위성 3D / 일반 지도 모드):</strong> OpenStreetMap, Esri World Imagery, Google Map Tiles 등에서 지도 이미지를 불러옵니다.</li>
+        <li><strong>지형 고도 데이터 (DEM):</strong> AWS Open Data Terrarium 고도 타일을 조회해 지형의 입체 높낮이를 구현합니다.</li>
+        <li><strong>주변 추천 코스 생성:</strong> OpenStreetMap 기반 Valhalla 및 OSRM 보행 경로 API를 통해 3·5·8·10K 순환 코스를 계산합니다.</li>
+        <li><strong>지명 표시:</strong> Android 기본 <code>Geocoder</code> API를 통해 시작 지점의 간략한 행정 구역 명칭을 조회합니다.</li>
+      </ul>
+      <p>
+        위 요청에는 지도 타일 좌표나 코스 탐색 기준 좌표만 포함되며, 사용자의 이름, 이메일, 기기 고유 식별자 등 개인을 특정할 수 있는 정보는 전송되지 않습니다. 오프라인 상태에서도 <strong>가상 3D</strong> 모드를 통해 GPS 측정과 리플레이를 이용할 수 있습니다.
+      </p>
+
+      <h2>4. 광고 서비스(Google AdMob · UMP) 및 선택형 인앱 구독 안내</h2>
+      <p>
+        앱은 무료 서비스 운영을 위해 홈/코스 탐색 화면의 <strong>네이티브 광고</strong> 및 리플레이 종료 시점의 빈도 제한된 <strong>전면 광고</strong>를 표시하며, 사용자가 선택적으로 <strong>Google AdMob 보상형 동영상 광고</strong>를 시청하면 12시간 동안 <strong>모든 광고 제거 + PRO 기능</strong>(위성 3D, 1인칭 시점, 투명 PNG 스티커 및 프리미엄 카드, 15초 3D 하이라이트 MP4, 고급 러닝 인사이트, GPX 도구)을 무료로 해제할 수 있습니다. (단, 러닝 측정 및 인증샷 촬영 중에는 어떠한 광고도 노출되지 않습니다.)
+      </p>
+      <ul>
+        <li><strong>수집·처리 항목:</strong> Google AdMob SDK 및 향후 연동 가능한 미디에이션 파트너 SDK는 광고 제공, 빈도/쿨타임 관리 및 부정 행위 방지를 위해 <strong>광고 ID(AD_ID), IP 주소 기반 대략적 위치, 앱 상호작용 정보(광고 노출·시청 여부), 기기 및 진단 정보</strong>를 자동으로 수집·처리할 수 있습니다.</li>
+        <li><strong>동의 관리(Google UMP):</strong> 관련 법령(GDPR 등)이 적용되는 지역의 이용자에게는 최초 실행 시 Google UMP 동의 양식을 통해 맞춤형 광고 동의 여부를 확인하며, 프로필 화면의 <em>광고 개인정보 동의 설정</em>에서 언제든 변경할 수 있습니다.</li>
+        <li><strong>선택형 광고 제거 구독(Google Play Billing):</strong> 이용자는 선택적으로 Google Play 스토어 인앱 구독을 통해 광고 없는 상시 PRO 환경을 이용할 수 있으며, 결제 정보와 구독 상태는 Google Play 결제 시스템에서만 처리되고 개발자 서버에 저장되지 않습니다.</li>
+        <li><strong>개인정보 처리 정책:</strong> Google의 광고 및 데이터 처리에 관한 자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#0284C7;font-weight:700;">Google 개인정보처리방침</a> 및 <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer" style="color:#0284C7;font-weight:700;">Google AdMob 안내 페이지</a>에서 확인할 수 있습니다.</li>
+        <li><strong>맞춤형 광고 거부(Opt-out):</strong> 이용자는 Android 기기의 <strong>[설정 &gt; Google &gt; 광고 &gt; 광고 ID 재설정 또는 삭제 / 광고 맞춤설정 선택 해제]</strong>를 통해 언제든 맞춤형 광고 제공을 제한할 수 있습니다.</li>
+      </ul>
+
+      <h2>5. 이용자의 데이터 통제 및 파기 방법</h2>
+      <ul>
+        <li>사용자는 앱 내에서 개별 러닝 기록, 샘플 데이터, 커스텀 코스 및 인증샷을 언제든 직접 삭제할 수 있으며, GPX 1.1 파일로 내보내 직접 백업할 수 있습니다.</li>
+        <li>단말기의 [설정 &gt; 애플리케이션 &gt; RUN 3D &gt; 저장공간 &gt; 데이터 삭제]를 실행하거나 앱을 삭제(언인스톨)하면 기기 내 저장된 모든 기록과 사진이 즉시 영구 삭제됩니다.</li>
+      </ul>
+
+      <h2>6. 아동의 개인정보 보호</h2>
+      <p>
+        본 앱은 만 14세 미만(또는 각 관할권의 법정 최소 연령 미만) 아동을 대상으로 개인정보를 의도적으로 수집하지 않으며, 회원 데이터베이스를 운영하지 않습니다.
+      </p>
+
+      <h2>7. 개인정보처리방침 변경 및 문의처</h2>
+      <p>
+        법령, 스토어 정책 또는 앱 기능 변경에 따라 본 방침 내용이 수정될 경우 본 페이지를 통해 즉시 공지합니다. 개인정보 보호와 관련한 문의사항은 아래 연락처로 문의해 주세요.
+      </p>
+      <ul>
+        <li><strong>개발 스튜디오:</strong> YK App Lab (와이케이앱랩)</li>
+        <li><strong>이메일:</strong> <a href="mailto:ykapp.lab@gmail.com" style="color:#0284C7;font-weight:700;">ykapp.lab@gmail.com</a></li>
+        <li><strong>공식 포털:</strong> <a href="https://ykapplab.github.io/" style="color:#0284C7;font-weight:700;">https://ykapplab.github.io/</a></li>
+      </ul>
+
+      <section class="en-summary" aria-label="English Summary for Google Play Review">
+        <h2>English Privacy Summary (For Google Play Review)</h2>
+        <p>
+          <strong>RUN 3D</strong> (<code>com.run3d.app</code>), developed by <strong>YK App Lab</strong>, follows a <strong>local-first, zero-developer-server</strong> model for all user workout data while integrating <strong>Google AdMob</strong> (Rewarded, Native, and frequency-capped Interstitial ads with Google UMP consent) and optional <strong>Google Play Billing</strong> ad-free subscriptions.
+        </p>
+        <ul>
+          <li><strong>No Account &amp; No Developer Server Storage:</strong> RUN 3D does not require sign-in and does not transmit or store user profiles, GPS workout tracks, step cadence, or photos on developer servers. All workout logs, body metrics (for calorie estimation), shoe mileage, and compressed START/FINISH photos remain strictly inside the user's device storage (SQLite DB and app-private directory).</li>
+          <li><strong>Permissions Used Only for Active Features:</strong> Location (<code>ACCESS_FINE_LOCATION</code>, <code>FOREGROUND_SERVICE_LOCATION</code>) is used exclusively to track running routes, suggest nearby loops, and alert off-course movement. Camera (<code>CAMERA</code>) is used only when the user captures START/FINISH photos. Activity Recognition (<code>ACTIVITY_RECOGNITION</code>) measures real-time step cadence (SPM).</li>
+          <li><strong>Map Tiles, Elevation &amp; Routing Requests:</strong> When online, the app may request map tiles (OpenStreetMap, Esri, Google), Terrarium elevation DEM tiles (AWS Open Data), pedestrian loop routes (Valhalla / OSRM), and reverse geocoding (Android Geocoder) using only coordinate/tile parameters without personal identifiers.</li>
+          <li><strong>Google AdMob (Rewarded / Native / Interstitial), UMP &amp; Play Billing:</strong> RUN 3D uses Google Mobile Ads SDK (<code>play-services-ads</code>) and Google UMP SDK to manage consent and serve non-intrusive Native/Interstitial ads (never shown during active running or photo capture) plus optional Rewarded Video Ads that grant a 12-hour Ad-Free + PRO Pass (Satellite 3D, 1st-person camera, transparent PNG stickers &amp; themes, 15s highlight MP4, advanced insights, GPX tools). Optional ad-free subscriptions are processed exclusively by Google Play Billing without developer server storage. The AdMob SDK may collect Advertising ID (<code>AD_ID</code>), approximate location (from IP), ad interactions, and diagnostics as described in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#0284C7;font-weight:700;">Google's Privacy Policy</a>. Users can reset or delete their Advertising ID in Android Settings at any time.</li>
+          <li><strong>Data Deletion &amp; Contact:</strong> Users can delete individual or all activities inside the app, or clear/uninstall the app to permanently remove all local data. Contact: <a href="mailto:ykapp.lab@gmail.com" style="color:#0284C7;font-weight:700;">ykapp.lab@gmail.com</a>.</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="doc-footer">
+      <p>&copy; 2026 YK App Lab (와이케이앱랩) · <a href="index.html">RUN 3D 소개 페이지</a> · <a href="../">메인 포털</a></p>
+    </footer>
+  </div>
+</body>
+</html>

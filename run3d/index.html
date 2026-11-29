@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>RUN 3D — 3D 입체 지형 러닝 트래커 & 플라이오버 리플레이 | YK App Lab</title>
+  <meta name="description" content="내가 달린 GPS 경로와 실측 고도 변화를 OpenGL ES 3D 입체 지형 위에서 1인칭·3인칭·항공뷰로 다시 달려보세요. 오운완 워터마크 인증샷, 3·5·8·10K 주변 코스 추천, GPX 1.1 지원 안드로이드 러닝 앱 (Google Play 출시 예정)." />
+  <meta name="keywords" content="RUN 3D, 런3D, 3D 러닝 앱, 러닝 리플레이, GPS 러닝 트래커, 3D 지형 지도, 오운완 인증샷, GPX 러닝, 안드로이드 러닝 앱, YK App Lab, 와이케이앱랩" />
+  <meta name="author" content="YK App Lab (와이케이앱랩)" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#090D16" />
+  <link rel="canonical" href="https://ykapplab.github.io/run3d/" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="assets/images/run3d-icon.png" />
+  <link rel="apple-touch-icon" href="assets/images/run3d-icon-square.png" />
+
+  <!-- Open Graph / KakaoTalk / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="YK App Lab (와이케이앱랩)" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://ykapplab.github.io/run3d/" />
+  <meta property="og:title" content="RUN 3D — 달린 길을 3D 입체 지형으로 다시 달리다" />
+  <meta property="og:description" content="OpenGL ES 3D 입체 지형 위에서 1인칭·3인칭·항공뷰 플라이오버 리플레이와 오운완 인증샷을 남기는 안드로이드 러닝 트래커. Google Play 출시 예정." />
+  <meta property="og:image" content="https://ykapplab.github.io/run3d/assets/images/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RUN 3D — 3D Terrain Running Tracker & Flyover Replay" />
+  <meta name="twitter:description" content="실측 지형 고도 위 3D 플라이오버 리플레이, 오운완 워터마크 인증샷, GPX 코스 가이드까지. Android Google Play 출시 예정." />
+  <meta name="twitter:image" content="https://ykapplab.github.io/run3d/assets/images/og-preview.png" />
+
+  <!-- Schema.org SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RUN 3D",
+    "alternateName": "런 3D",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "HealthApplication",
+    "url": "https://ykapplab.github.io/run3d/",
+    "image": "https://ykapplab.github.io/run3d/assets/images/run3d-icon-square.png",
+    "screenshot": "https://ykapplab.github.io/run3d/assets/images/og-preview.png",
+    "description": "GPS 러닝 경로와 실측 지형 고도를 OpenGL ES 3D 입체 지형 위에서 1인칭·3인칭·항공뷰로 리플레이하고 출발·완주 오운완 인증샷을 기록하는 안드로이드 러닝 앱",
+    "publisher": {
+      "@type": "Organization",
+      "name": "YK App Lab (와이케이앱랩)",
+      "url": "https://ykapplab.github.io/",
+      "email": "ykapp.lab@gmail.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    }
+  }
+  </script>
+
+  <!-- Fonts: Pretendard & JetBrains Mono -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Ambient Glow Backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-blob blob-orange"></div>
+    <div class="ambient-blob blob-sky"></div>
+    <div class="ambient-blob blob-emerald"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="nav-left">
+        <a href="../" class="btn-portal-nav" title="YK App Lab 메인 포털로 이동">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>메인으로</span>
+        </a>
+
+        <a href="#top" class="brand-logo" aria-label="RUN 3D 상단으로 이동">
+          <img src="assets/images/run3d-icon.png" alt="RUN 3D 앱 아이콘" width="34" height="34" />
+          <span class="brand-wordmark">RUN <span class="accent">3D</span></span>
+          <span class="brand-badge">COMING SOON</span>
+        </a>
+      </div>
+
+      <nav aria-label="주요 섹션 이동">
+        <ul class="nav-links">
+          <li><a href="#demo">3D 체험</a></li>
+          <li><a href="#features">핵심 기능</a></li>
+          <li><a href="#screens">앱 화면</a></li>
+          <li><a href="#roadmap">출시 일정</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-icon" id="themeToggleBtn" aria-label="라이트 모드로 전환"></button>
+
+        <button type="button" class="btn-nav-cta" data-launch-cta data-launch-type="notify">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span data-launch-label>출시 알림 신청</span>
+        </button>
+
+        <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="nav-drawer" id="navDrawer">
+      <ul>
+        <li><a href="#demo">3D 플라이오버 체험</a></li>
+        <li><a href="#features">핵심 기능</a></li>
+        <li><a href="#screens">앱 화면 미리보기</a></li>
+        <li><a href="#roadmap">출시 일정</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================================================================
+         1. Hero Section
+         ================================================================== -->
+    <section class="hero">
+      <div class="hero-perspective-grid" aria-hidden="true">
+        <div class="hero-perspective-plane"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pills">
+            <span class="pill-studio">YK APP LAB · ANDROID NATIVE</span>
+            <span class="pill-status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Google Play 출시 예정 (Pre-Launch)
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            내가 달린 길을<br />
+            <span class="gradient-orange">3D 입체 지형</span>으로<br />
+            다시 달리다
+          </h1>
+
+          <p class="hero-subtitle">
+            평면 지도만 보던 러닝 기록은 이제 그만. <strong>RUN 3D</strong>는 달린 GPS 경로와 실제 지형 고도 변화를 OpenGL ES 3D 지형 위에 입체로 그려내어 <strong>1인칭·3인칭·항공뷰</strong> 플라이오버로 리플레이하고, 출발·완주 <strong>오운완 인증샷</strong>까지 함께 보관하는 차세대 안드로이드 러닝 트래커입니다.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-launch-cta data-launch-type="notify">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span data-launch-label>출시 알림 · 베타 참여 신청</span>
+            </button>
+
+            <a href="#demo" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span>3D 리플레이 체험하기</span>
+            </a>
+          </div>
+
+          <div class="hero-specs">
+            <span class="spec-chip"><span class="dot" style="background: #FC4C02;"></span>OpenGL ES 3D 지형 엔진</span>
+            <span class="spec-chip"><span class="dot" style="background: #38BDF8;"></span>Android 8.0+ 네이티브</span>
+            <span class="spec-chip"><span class="dot" style="background: #10B981;"></span>계정 없는 100% 로컬 저장</span>
+          </div>
+        </div>
+
+        <!-- Smartphone Mockup -->
+        <div class="hero-visual">
+          <div class="phone-stage">
+            <div class="phone-frame" aria-label="RUN 3D 모바일 앱 화면 미리보기">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="phone-status-bar">
+                  <span class="mono">07:42</span>
+                  <span>GPS 3D LOCKED</span>
+                </div>
+
+                <div class="phone-3d-viewport">
+                  <div class="phone-cam-pills">
+                    <span class="mini-pill mini-pill-live">● 3D REPLAY</span>
+                    <span class="mini-pill mini-pill-cam">3인칭 추적</span>
+                  </div>
+
+                  <!-- Crisp Isometric 3D Terrain SVG -->
+                  <svg viewBox="0 0 320 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="heroTrailGrad" x1="40" y1="190" x2="275" y2="82" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#10B981" />
+                        <stop offset="38%" stop-color="#F59E0B" />
+                        <stop offset="72%" stop-color="#FC4C02" />
+                        <stop offset="100%" stop-color="#EF4444" />
+                      </linearGradient>
+                    </defs>
+                    <!-- Isometric Grid Surface -->
+                    <path d="M160 58 L296 134 L160 218 L24 134 Z" fill="#0F1B31" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.2" />
+                    <path d="M92 96 L228 176 M58 115 L194 196 M126 77 L262 155" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1" />
+                    <path d="M92 176 L228 96 M58 155 L194 77 M126 196 L262 115" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1" />
+                    <!-- Mountain Elevation Ridge -->
+                    <path d="M72 146 L142 94 L198 118 L248 142 L176 176 Z" fill="#172A4A" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1.2" />
+                    <path d="M142 94 L165 138 L198 118" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1" />
+                    <!-- River Strip -->
+                    <path d="M40 154 C96 176, 134 194, 212 204" stroke="#0EA5E9" stroke-opacity="0.45" stroke-width="10" stroke-linecap="round" />
+                    <!-- Pace Heatmap Trail -->
+                    <path d="M76 164 C112 162, 118 124, 152 108 C184 94, 214 134, 248 122" stroke="url(#heroTrailGrad)" stroke-width="10" stroke-opacity="0.22" stroke-linecap="round" />
+                    <path d="M76 164 C112 162, 118 124, 152 108 C184 94, 214 134, 248 122" stroke="url(#heroTrailGrad)" stroke-width="4.5" stroke-linecap="round" />
+                    <!-- Start & Runner Nodes -->
+                    <circle cx="76" cy="164" r="5.5" fill="#10B981" stroke="#090D16" stroke-width="2" />
+                    <circle cx="248" cy="122" r="12" fill="#FC4C02" fill-opacity="0.28" />
+                    <circle cx="248" cy="122" r="6" fill="#FC4C02" stroke="#FFFFFF" stroke-width="2" />
+                  </svg>
+                </div>
+
+                <div class="phone-telemetry-sheet">
+                  <div class="phone-course-title">
+                    <strong>대전 갑천변 모닝 런</strong>
+                    <span>고도 +84 m</span>
+                  </div>
+
+                  <div class="phone-metrics-grid">
+                    <div class="phone-metric-box">
+                      <span class="label">거리</span>
+                      <span class="val mono">5.24 <small style="font-size:10px;color:#94A3B8;">km</small></span>
+                    </div>
+                    <div class="phone-metric-box">
+                      <span class="label">평균 페이스</span>
+                      <span class="val mono" style="color:#FF7A45;">5:12</span>
+                    </div>
+                    <div class="phone-metric-box">
+                      <span class="label">케이던스</span>
+                      <span class="val mono" style="color:#38BDF8;">176 <small style="font-size:10px;color:#94A3B8;">spm</small></span>
+                    </div>
+                  </div>
+
+                  <div class="phone-replay-bar">
+                    <div class="phone-play-dot" aria-hidden="true">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="#FFFFFF">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                      </svg>
+                    </div>
+                    <div class="phone-progress-track">
+                      <div class="phone-progress-fill"></div>
+                    </div>
+                    <span class="mono" style="font-size:11px;font-weight:800;color:#FF7A45;">4x</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-ootd-badge">
+              <div class="floating-ootd-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </div>
+              <div class="floating-ootd-text">
+                <strong>START · FINISH 오운완</strong>
+                <span>RUN 3D 워터마크 자동 합성</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         2. Interactive 3D Terrain Flyover Demo (#demo)
+         ================================================================== -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">INTERACTIVE 3D FLYOVER DEMO</span>
+          <h2 class="section-title">웹에서 미리 보는 <span class="gradient-orange">3D 지형 리플레이</span></h2>
+          <p class="section-desc">
+            카메라 시점(1인칭·3인칭·항공뷰)과 지도 스타일(가상 3D·위성 3D·일반 지도)을 전환하고, 화면을 마우스나 손가락으로 드래그해 각도를 회전해 보세요.
+          </p>
+        </div>
+
+        <div class="demo-shell reveal">
+          <div class="demo-topbar">
+            <div class="demo-title-group">
+              <span class="mockup-chip orange">5.24 km 코스 시뮬레이션</span>
+              <div>
+                <strong>대전 엑스포 · 갑천변 언덕 루프</strong>
+                <span> · 페이스 히트맵 궤적</span>
+              </div>
+            </div>
+
+            <div class="demo-mode-switches">
+              <div class="segmented-control" role="group" aria-label="카메라 시점 선택">
+                <button type="button" class="seg-btn" data-cam-mode="first" aria-pressed="false">1인칭</button>
+                <button type="button" class="seg-btn active" data-cam-mode="third" aria-pressed="true">3인칭</button>
+                <button type="button" class="seg-btn" data-cam-mode="aerial" aria-pressed="false">항공뷰</button>
+              </div>
+
+              <div class="segmented-control" role="group" aria-label="3D 지도 스타일 선택">
+                <button type="button" class="seg-btn active-sky" data-map-style="procedural" aria-pressed="true">가상 3D</button>
+                <button type="button" class="seg-btn" data-map-style="satellite" aria-pressed="false">위성 3D</button>
+                <button type="button" class="seg-btn" data-map-style="street" aria-pressed="false">일반 지도</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-stage" id="demoStage">
+            <canvas id="terrainDemoCanvas" aria-label="인터랙티브 3D 지형 러닝 리플레이 데모 캔버스"></canvas>
+
+            <div class="demo-hud-overlay">
+              <div class="hud-telemetry-grid">
+                <div class="hud-pill">
+                  <span class="hud-label">이동 거리</span>
+                  <span class="hud-val mono" id="hudDist">1.26 km</span>
+                </div>
+                <div class="hud-pill">
+                  <span class="hud-label">구간 페이스</span>
+                  <span class="hud-val mono" id="hudPace" style="color: #FF7A45;">5:04 /km</span>
+                </div>
+                <div class="hud-pill">
+                  <span class="hud-label">고도</span>
+                  <span class="hud-val mono" id="hudEle" style="color: #38BDF8;">68 m</span>
+                </div>
+                <div class="hud-pill">
+                  <span class="hud-label">케이던스</span>
+                  <span class="hud-val mono" id="hudCadence" style="color: #10B981;">176 spm</span>
+                </div>
+              </div>
+
+              <div class="hud-hint-chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="5 9 2 12 5 15"></polyline>
+                  <polyline points="9 5 12 2 15 5"></polyline>
+                  <polyline points="15 19 12 22 9 19"></polyline>
+                  <polyline points="19 9 22 12 19 15"></polyline>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <line x1="12" y1="2" x2="12" y2="22"></line>
+                </svg>
+                <span>드래그하여 시점 회전 · 더블클릭 초기화</span>
+              </div>
+            </div>
+
+            <!-- START / FINISH OOTD Popup inside Replay -->
+            <div class="demo-photo-popup" id="demoPhotoPopup" aria-live="polite">
+              <div class="demo-photo-thumb" id="demoPhotoBadge">START</div>
+              <div class="demo-photo-meta">
+                <strong id="demoPhotoTitle">출발 오운완 인증샷</strong>
+                <span id="demoPhotoSub">0.00 km · 대전 갑천변 · RUN 3D 워터마크</span>
+              </div>
+            </div>
+
+            <div class="demo-legend">
+              <span class="legend-item"><span class="legend-dot" style="background: #EF4444;"></span>질주</span>
+              <span class="legend-item"><span class="legend-dot" style="background: #FC4C02;"></span>경쾌</span>
+              <span class="legend-item"><span class="legend-dot" style="background: #F59E0B;"></span>보통</span>
+              <span class="legend-item"><span class="legend-dot" style="background: #10B981;"></span>업힐·회복</span>
+            </div>
+          </div>
+
+          <div class="demo-controls">
+            <div class="demo-playback-btns">
+              <button type="button" class="btn-play-circle" id="playPauseBtn" aria-label="일시정지"></button>
+              <button type="button" class="btn-icon" id="resetDemoBtn" aria-label="처음부터 다시 재생" title="처음부터">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="demo-scrubber-wrap">
+              <input type="range" class="demo-scrubber" id="demoScrubber" min="0" max="1000" value="240" aria-label="리플레이 타임라인 탐색" />
+              <span class="demo-progress-label mono" id="demoProgressLabel">24%</span>
+            </div>
+
+            <div class="segmented-control" role="group" aria-label="리플레이 배속 선택">
+              <button type="button" class="seg-btn active" data-replay-speed="1" aria-pressed="true">1x</button>
+              <button type="button" class="seg-btn" data-replay-speed="2" aria-pressed="false">2x</button>
+              <button type="button" class="seg-btn" data-replay-speed="4" aria-pressed="false">4x</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         3. Feature Bento Grid (#features)
+         ================================================================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">CORE ARCHITECTURE</span>
+          <h2 class="section-title">야외 실전 러닝을 위해 설계된 <span class="gradient-orange">6가지 핵심 엔진</span></h2>
+          <p class="section-desc">
+            단순 기록 저장을 넘어, GPS 노이즈 필터링부터 실측 고도 3D 지형 렌더링과 백그라운드 복구까지 실제 러너가 필요로 하는 기능을 모두 담았습니다.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-icon orange" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <h3>3D 입체 지형 &amp; 플라이오버 리플레이</h3>
+              <p>
+                OpenGL ES 기반 3D 엔진으로 위성 3D·일반 지도·가상 3D 레이어를 자유롭게 전환하고, Terrarium DEM 실측 고도 위를 1인칭·3인칭·항공뷰와 0.5x~8x 배속으로 리플레이합니다.
+              </p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">OpenGL ES</span>
+              <span class="bento-tag">DEM 실측 고도</span>
+              <span class="bento-tag">페이스 히트맵 튜브</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-icon sky" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M12 2v3m0 14v3M2 12h3m14 0h3"></path>
+                  <circle cx="12" cy="12" r="8"></circle>
+                </svg>
+              </div>
+              <h3>하이브리드 GPS &amp; 실시간 케이던스</h3>
+              <p>
+                순간 속도 12m/s 이상·오차 60m 초과 GPS 스파이크를 자동 폐기하고, 신호등 대기 시 자동 일시정지합니다. 보폭 센서(SPM)와 포그라운드 자동 복구 체크포인트로 기록 손실을 막습니다.
+              </p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">스파이크 필터링</span>
+              <span class="bento-tag">자동 일시정지</span>
+              <span class="bento-tag">실시간 SPM</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-icon emerald" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                </svg>
+              </div>
+              <h3>주변 코스 자동 추천 &amp; GPX 가이드</h3>
+              <p>
+                현재 위치 주변의 3K·5K·8K·10K 순환 코스를 즉시 생성해 추천합니다. 40m 경로 이탈 감지, 1km 페이스 음성 안내(TTS), 표준 GPX 1.1 가져오기/내보내기까지 완벽히 지원합니다.
+              </p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">3·5·8·10K 루프</span>
+              <span class="bento-tag">1km 음성 TTS</span>
+              <span class="bento-tag">GPX 1.1 호환</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-icon amber" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </div>
+              <h3>출발·완주 오운완 워터마크 인증샷</h3>
+              <p>
+                러닝 시작(START)과 종료(FINISH) 순간 CameraX로 촬영하거나 갤러리에서 사진을 불러와 거리·시간·페이스 워터마크를 입혀 1080px로 자동 압축 저장합니다.
+              </p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">CameraX</span>
+              <span class="bento-tag">1080px 자동 압축</span>
+              <span class="bento-tag">리플레이 팝업</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-icon orange" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <h3>3초 길게 눌러 종료 &amp; 시뮬레이션</h3>
+              <p>
+                주머니 속 오작동 종료를 막기 위해 일시정지 상태에서만 3초 길게 누르기 종료 버튼을 제공합니다. GPS가 약한 실내에서도 데모 코스로 전체 3D 트래킹을 테스트할 수 있습니다.
+              </p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">오작동 방지 UI</span>
+              <span class="bento-tag">실내 시뮬레이터</span>
+              <span class="bento-tag">체크포인트 복구</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div>
+              <div class="bento-icon sky" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+              <h3>기록 분석 · PR · 러닝화 마일리지</h3>
+              <p>
+                주간 목표 달성률과 요일별 차트, 월간·전체 누적 통계, 최고 5K 및 최장 거리 PR 기록을 한눈에 확인하고, 500km 권장 교체 주기 기준 러닝화 마일리지도 함께 관리합니다.
+              </p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">주간/월간 통계</span>
+              <span class="bento-tag">PR 3D 연동</span>
+              <span class="bento-tag">러닝화 500km 추적</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         4. App Screen Showcase (#screens)
+         ================================================================== -->
+    <section class="section" id="screens">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">INSIDE RUN 3D</span>
+          <h2 class="section-title">앱의 주요 화면을 <span class="gradient-orange">미리 둘러보세요</span></h2>
+          <p class="section-desc">
+            Jetpack Compose 기반의 깔끔한 다크 스포츠 인터페이스와 한 손 조작에 최적화된 러닝 플로우를 확인할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="screens-wrapper reveal">
+          <div class="screen-tabs" role="tablist" aria-label="RUN 3D 앱 주요 화면 선택">
+            <button type="button" class="screen-tab-btn active" role="tab" aria-selected="true" data-screen-tab="home">홈 대시보드</button>
+            <button type="button" class="screen-tab-btn" role="tab" aria-selected="false" data-screen-tab="explore">코스 탐색</button>
+            <button type="button" class="screen-tab-btn" role="tab" aria-selected="false" data-screen-tab="live">라이브 러닝</button>
+            <button type="button" class="screen-tab-btn" role="tab" aria-selected="false" data-screen-tab="analytics">기록 분석</button>
+            <button type="button" class="screen-tab-btn" role="tab" aria-selected="false" data-screen-tab="profile">프로필 · 오운완</button>
+          </div>
+
+          <!-- Panel 1: Home -->
+          <div class="screen-panel active" role="tabpanel" data-screen-panel="home">
+            <div class="screen-mockup-box">
+              <div class="mockup-head">
+                <strong>RUN <span style="color:#FC4C02;">3D</span> 대시보드</strong>
+                <span class="mockup-chip emerald">GPS 준비됨</span>
+              </div>
+              <div class="mockup-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                  <span style="color:#CBD5E1;font-weight:700;">이번 주 러닝 목표</span>
+                  <span style="color:#FF7A45;font-weight:800;">74% 달성</span>
+                </div>
+                <div style="margin-top:8px;display:flex;align-items:baseline;gap:6px;">
+                  <strong class="mono" style="font-size:24px;font-weight:900;">22.30</strong>
+                  <span style="font-size:12px;color:#94A3B8;">/ 30 km · 4회 러닝</span>
+                </div>
+                <div class="mockup-bar"><div class="mockup-bar-fill" style="width:74%;"></div></div>
+              </div>
+              <div class="mockup-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span style="font-size:11px;color:#94A3B8;">오늘 오전 07:15 · 오운완</span>
+                  <span class="mockup-chip orange">3D 리플레이</span>
+                </div>
+                <strong style="font-size:14px;display:block;margin-bottom:8px;">대전 전민동 갑천변 5K</strong>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;">
+                  <div><span style="color:#94A3B8;display:block;font-size:10px;">거리</span><strong class="mono">5.24 km</strong></div>
+                  <div><span style="color:#94A3B8;display:block;font-size:10px;">평균 페이스</span><strong class="mono">5:12</strong></div>
+                  <div><span style="color:#94A3B8;display:block;font-size:10px;">시간</span><strong class="mono">27:14</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="screen-detail-col">
+              <h3>한눈에 들어오는 주간 목표와 최근 러닝 피드</h3>
+              <p>
+                앱을 열자마자 이번 주 누적 거리 달성률, GPS 수신 상태, 그리고 최근 달린 코스 썸네일을 바로 확인할 수 있습니다. 비정상 종료된 러닝이 있다면 홈 상단의 복구 카드로 즉시 이어 달리거나 저장할 수 있습니다.
+              </p>
+              <ul class="screen-bullets">
+                <li><span class="bullet-check">✓</span><span>주간 목표 대비 남은 거리 및 소모 칼로리 자동 계산</span></li>
+                <li><span class="bullet-check">✓</span><span>중단된 러닝 체크포인트 원터치 복구 · 이어 달리기</span></li>
+                <li><span class="bullet-check">✓</span><span>최근 활동 카드에서 2D 요약 또는 3D 리플레이 바로 실행</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Panel 2: Explore -->
+          <div class="screen-panel" role="tabpanel" data-screen-panel="explore">
+            <div class="screen-mockup-box">
+              <div class="mockup-head">
+                <strong>3D 코스 탐색</strong>
+                <span class="mockup-chip sky">내 주변 추천</span>
+              </div>
+              <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+                <span class="mockup-chip orange">자동 3·5·8K</span>
+                <span class="mockup-chip" style="background:#141D2F;color:#CBD5E1;">5K 루프</span>
+                <span class="mockup-chip" style="background:#141D2F;color:#CBD5E1;">+ GPX 불러오기</span>
+              </div>
+              <div class="mockup-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:13.5px;">한밭수목원 · 엑스포 순환</strong>
+                  <span style="font-size:11px;color:#38BDF8;font-weight:700;">5.10 km</span>
+                </div>
+                <p style="font-size:11.5px;color:#94A3B8;margin-bottom:10px;">평지 하천변 · 예상 상승고도 +28m</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11.5px;font-weight:700;text-align:center;">
+                  <div style="padding:7px;border-radius:10px;background:#1A253B;color:#E2E8F0;">3D 미리보기</div>
+                  <div style="padding:7px;border-radius:10px;background:#FC4C02;color:#FFFFFF;">이 코스로 달리기</div>
+                </div>
+              </div>
+              <div class="mockup-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:13.5px;">장동 임도 업힐 챌린지</strong>
+                  <span style="font-size:11px;color:#F59E0B;font-weight:700;">7.80 km</span>
+                </div>
+                <p style="font-size:11.5px;color:#94A3B8;margin-top:4px;">업힐 트레이닝 · 상승고도 +215m</p>
+              </div>
+            </div>
+            <div class="screen-detail-col">
+              <h3>지금 내 위치에서 바로 달리는 주변 코스 &amp; GPX 연동</h3>
+              <p>
+                어디로 뛸지 고민될 때 현재 GPS 위치 기준으로 3K, 5K, 8K, 10K 순환 러닝 코스를 자동 추천합니다. 외부에서 받은 GPX 파일을 가져와 나만의 커스텀 코스로 저장하고 3D로 미리 답사할 수도 있습니다.
+              </p>
+              <ul class="screen-bullets">
+                <li><span class="bullet-check">✓</span><span>Valhalla · OSRM 보행 경로 기반 주변 순환 코스 추천</span></li>
+                <li><span class="bullet-check">✓</span><span>달리기 전 3D 지형 위에서 고도와 경사를 미리 플라이오버 확인</span></li>
+                <li><span class="bullet-check">✓</span><span>코스 안내 모드 실행 시 40m 이상 이탈하면 실시간 안내</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Panel 3: Live -->
+          <div class="screen-panel" role="tabpanel" data-screen-panel="live">
+            <div class="screen-mockup-box">
+              <div class="mockup-head">
+                <strong>LIVE TRACKING</strong>
+                <span class="mockup-chip emerald">GPS · 178 SPM</span>
+              </div>
+              <div class="mockup-card" style="background:linear-gradient(180deg,#0F1C33,#141D2F);">
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:#94A3B8;margin-bottom:8px;">
+                  <span>위성 3D · 1인칭</span>
+                  <span style="color:#34D399;">코스 가이드 정상 (이탈 3m)</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;">
+                  <div>
+                    <span style="font-size:10px;color:#94A3B8;">거리</span>
+                    <strong class="mono" style="display:block;font-size:22px;">3.82 km</strong>
+                  </div>
+                  <div>
+                    <span style="font-size:10px;color:#94A3B8;">경과 시간</span>
+                    <strong class="mono" style="display:block;font-size:22px;">19:46</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="mockup-card">
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px;">
+                  <span>현재 페이스 <strong class="mono" style="color:#FF7A45;">5:08 /km</strong></span>
+                  <span>고도 <strong class="mono" style="color:#38BDF8;">64 m</strong></span>
+                </div>
+                <div style="padding:10px;border-radius:12px;background:rgba(239,68,68,0.16);border:1px solid rgba(239,68,68,0.45);text-align:center;font-size:12px;font-weight:800;color:#FCA5A5;">
+                  일시정지됨 · 3초간 길게 눌러 러닝 종료
+                </div>
+              </div>
+            </div>
+            <div class="screen-detail-col">
+              <h3>흔들림 없는 실시간 계기판과 오작동 방지 종료</h3>
+              <p>
+                달리는 중 실시간 3D 지형 위에 내 이동 경로가 주황색 리본으로 그려집니다. 백그라운드 포그라운드 서비스로 화면이 꺼져도 GPS를 놓치지 않으며, 실수로 눌리는 것을 막기 위해 일시정지 후 3초 길게 누를 때만 종료됩니다.
+              </p>
+              <ul class="screen-bullets">
+                <li><span class="bullet-check">✓</span><span>신호등 멈춤 감지 자동 일시정지 &amp; GPS 점프 방지 로직</span></li>
+                <li><span class="bullet-check">✓</span><span>5초 연타 방지 랩(Lap) 버튼 및 1km 단위 한국어 음성 TTS</span></li>
+                <li><span class="bullet-check">✓</span><span>50m 미만 초단거리 종료 시 실수 저장 방지 확인 모달</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Panel 4: Analytics -->
+          <div class="screen-panel" role="tabpanel" data-screen-panel="analytics">
+            <div class="screen-mockup-box">
+              <div class="mockup-head">
+                <strong>기록 분석 · PR</strong>
+                <span class="mockup-chip orange">이번 달 요약</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+                <div class="mockup-card" style="margin:0;">
+                  <span style="font-size:10px;color:#94A3B8;">월간 누적 거리</span>
+                  <strong class="mono" style="display:block;font-size:17px;">84.6 km</strong>
+                </div>
+                <div class="mockup-card" style="margin:0;">
+                  <span style="font-size:10px;color:#94A3B8;">누적 상승 고도</span>
+                  <strong class="mono" style="display:block;font-size:17px;color:#38BDF8;">+642 m</strong>
+                </div>
+              </div>
+              <div class="mockup-card">
+                <span style="font-size:11px;color:#CBD5E1;font-weight:700;">이번 주 요일별 러닝 거리</span>
+                <div class="mockup-bars-row">
+                  <div class="mockup-day-col"><div class="mockup-day-bar" style="height:45%;"></div><span class="mockup-day-label">월</span></div>
+                  <div class="mockup-day-col"><div class="mockup-day-bar dim" style="height:10%;"></div><span class="mockup-day-label">화</span></div>
+                  <div class="mockup-day-col"><div class="mockup-day-bar" style="height:75%;"></div><span class="mockup-day-label">수</span></div>
+                  <div class="mockup-day-col"><div class="mockup-day-bar" style="height:38%;"></div><span class="mockup-day-label">목</span></div>
+                  <div class="mockup-day-col"><div class="mockup-day-bar dim" style="height:10%;"></div><span class="mockup-day-label">금</span></div>
+                  <div class="mockup-day-col"><div class="mockup-day-bar" style="height:92%;"></div><span class="mockup-day-label">토</span></div>
+                  <div class="mockup-day-col"><div class="mockup-day-bar" style="height:56%;"></div><span class="mockup-day-label">일</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="screen-detail-col">
+              <h3>성장을 숫자와 그래프로 확인하는 러닝 애널리틱스</h3>
+              <p>
+                월간 및 전체 누적 거리, 평균 페이스, 누적 상승 고도, 소모 칼로리를 4분할 지표로 요약합니다. 개인 최고 기록(PR: 최고 5K 페이스, 최장 거리)을 터치하면 해당 날의 3D 리플레이로 곧바로 이동합니다.
+              </p>
+              <ul class="screen-bullets">
+                <li><span class="bullet-check">✓</span><span>월간 요약 ↔ 전체 누적 통계 원터치 전환</span></li>
+                <li><span class="bullet-check">✓</span><span>요일별 러닝 볼륨 분포 막대 차트</span></li>
+                <li><span class="bullet-check">✓</span><span>최고 5K · 최장 거리 PR 배지 클릭 시 3D 리플레이 즉시 재생</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Panel 5: Profile & OOTD -->
+          <div class="screen-panel" role="tabpanel" data-screen-panel="profile">
+            <div class="screen-mockup-box">
+              <div class="mockup-head">
+                <strong>프로필 &amp; 오운완 앨범</strong>
+                <span class="mockup-chip sky">로컬 저장</span>
+              </div>
+              <div class="mockup-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                  <strong>메인 러닝화 · 페가수스 41</strong>
+                  <span class="mono" style="color:#10B981;">214 / 500 km</span>
+                </div>
+                <div class="mockup-bar"><div class="mockup-bar-fill" style="width:43%;background:#10B981;"></div></div>
+              </div>
+              <div class="mockup-card">
+                <span style="font-size:11px;color:#CBD5E1;font-weight:700;display:block;margin-bottom:8px;">오운완 START · FINISH 인증샷</span>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div style="height:64px;border-radius:12px;background:linear-gradient(135deg,#1E293B,#0F172A);border:1px solid rgba(252,76,2,0.4);padding:8px;display:flex;flex-direction:column;justify-content:space-between;">
+                    <span style="font-size:9px;font-weight:800;color:#FF7A45;">START</span>
+                    <span style="font-size:10px;color:#E2E8F0;">갑천변 새벽 06:20</span>
+                  </div>
+                  <div style="height:64px;border-radius:12px;background:linear-gradient(135deg,#1E293B,#0F172A);border:1px solid rgba(16,185,129,0.4);padding:8px;display:flex;flex-direction:column;justify-content:space-between;">
+                    <span style="font-size:9px;font-weight:800;color:#34D399;">FINISH</span>
+                    <span style="font-size:10px;color:#E2E8F0;">5.24km 완주 🏅</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="screen-detail-col">
+              <h3>오운완 앨범, 러닝화 수명 관리, 표준 GPX 내보내기</h3>
+              <p>
+                활동별 출발/완주 인증샷을 한데 모아보고, 사진을 누르면 그날의 3D 지형 리플레이로 돌아갑니다. 키·몸무게 기반 칼로리 보정, 기본 3D 카메라 시점, 1km 음성 TTS, GPX 1.1 내보내기까지 프로필에서 손쉽게 설정하세요.
+              </p>
+              <ul class="screen-bullets">
+                <li><span class="bullet-check">✓</span><span>러닝화별 500km 권장 교체 마일리지 자동 누적</span></li>
+                <li><span class="bullet-check">✓</span><span>새벽 러너·업힐 정복·오운완 기록가 등 도전 배지</span></li>
+                <li><span class="bullet-check">✓</span><span>원클릭 GPX 1.1 파일 내보내기 및 다른 앱 공유</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         5. Pre-Launch Roadmap (#roadmap)
+         ================================================================== -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">RELEASE ROADMAP</span>
+          <h2 class="section-title">Google Play 정식 출시까지 <span class="gradient-orange">이렇게 준비 중입니다</span></h2>
+          <p class="section-desc">
+            현재 핵심 안드로이드 앱 개발과 3D 엔진 구현을 완료하고, 실제 야외 필드 테스트와 Google Play 심사를 앞두고 있습니다.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-step reveal">
+            <span class="roadmap-phase done">STEP 1 · 완료</span>
+            <h3>네이티브 앱 &amp; 3D 엔진</h3>
+            <p>Jetpack Compose UI, OpenGL ES 3D 지형 렌더러, 하이브리드 GPS 및 SQLite 로컬 저장소 구축 완료.</p>
+          </div>
+
+          <div class="roadmap-step current reveal">
+            <span class="roadmap-phase active">STEP 2 · 진행 중</span>
+            <h3>필드 QA &amp; 스토어 준비</h3>
+            <p>도심/하천변/산악 구간 GPS 정확도 및 배터리 최적화 검증, Play Console 심사 등록 자료 점검.</p>
+          </div>
+
+          <div class="roadmap-step reveal">
+            <span class="roadmap-phase upcoming">STEP 3 · 예정</span>
+            <h3>비공개 베타 테스트</h3>
+            <p>Google Play 비공개 테스트 트랙을 통해 초기 러너 피드백 반영 및 기기 호환성 최종 안정화.</p>
+          </div>
+
+          <div class="roadmap-step reveal">
+            <span class="roadmap-phase upcoming">STEP 4 · 목표</span>
+            <h3>Google Play v1.0 정식 출시</h3>
+            <p>누구나 무료로 다운로드할 수 있는 정식 버전 공개 및 본 페이지 다운로드 버튼 즉시 활성화.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         6. Local-First Privacy & Trust (#trust)
+         ================================================================== -->
+    <section class="section" id="trust">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">PRIVACY FIRST</span>
+          <h2 class="section-title">서버 가입 없이, <span class="gradient-orange">내 폰에만 안전하게</span></h2>
+          <p class="section-desc">
+            와이케이앱랩(YK App Lab)의 철학을 담아 불필요한 회원가입이나 위치 기록 서버 수집 없이 기기 내부에만 데이터를 보관합니다.
+          </p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card reveal">
+            <h3>100% 기기 내 로컬 저장</h3>
+            <p>
+              GPS 경로, 고도 기록, 오운완 인증샷, 신체 정보(키/몸무게), 러닝화 마일리지는 개발자 서버가 아닌 사용자 단말기 내부 SQLite DB 및 앱 전용 공간에만 저장됩니다.
+            </p>
+          </div>
+
+          <div class="trust-card reveal">
+            <h3>기능 실행 시에만 권한 요청</h3>
+            <p>
+              위치·카메라·신체 활동(케이던스)·알림 권한은 해당 기능을 직접 켤 때만 안내 후 요청하며, 권한을 허용하지 않아도 3D 샘플 리플레이와 GPX 분석은 자유롭게 이용할 수 있습니다.
+            </p>
+          </div>
+
+          <div class="trust-card reveal">
+            <h3>투명한 지도 타일 &amp; 언제든 삭제</h3>
+            <p>
+              위성/일반 지도 타일과 Terrarium DEM 고도 데이터, 주변 코스 경로를 불러올 때 개인 식별자 없이 좌표·타일 정보만 통신합니다. 앱 내 삭제 또는 앱 제거 시 모든 기록이 즉시 지워집니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="trust-link-row reveal">
+          <a href="privacy.html" class="link-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>RUN 3D 개인정보처리방침 전문 보기 (Play Console 제출용)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         7. FAQ Accordion (#faq)
+         ================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">FAQ</span>
+          <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Google Play 스토어에는 언제 출시되나요? 베타 테스트도 참여할 수 있나요?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" style="max-height: 220px;">
+              <div class="faq-answer-inner">
+                현재 RUN 3D는 핵심 기능 구현을 마치고 실제 야외 러닝 환경 테스트와 Google Play 스토어 출시 절차를 밟고 있습니다. 상단 또는 하단의 <strong>출시 알림 · 베타 참여 신청</strong> 버튼을 통해 이메일(<code>ykapp.lab@gmail.com</code>)로 신청해 주시면 비공개 테스트 초대 및 정식 오픈 소식을 가장 먼저 안내해 드립니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>어떤 Android 기기에서 사용할 수 있나요?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Android 8.0(Oreo, API 26) 이상이며 OpenGL ES 2.0 이상을 지원하는 대부분의 안드로이드 스마트폰에서 원활하게 동작합니다. GPS가 잡히지 않는 실내 테스트 환경에서도 하이브리드 시뮬레이션 모드로 3D 지형 주행을 체험하실 수 있습니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>회원가입이나 유료 구독이 필요한가요?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                아니요. RUN 3D는 별도의 계정 생성이나 로그인 없이 설치 즉시 사용할 수 있으며, 모든 러닝 기록과 사진은 사용자 기기 내부에만 안전하게 저장됩니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>3D 지형과 위성 지도는 어떻게 그려지나요? 오프라인에서도 쓸 수 있나요?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                온라인 상태에서는 위성/일반 지도 타일과 Terrarium DEM 고도 타일을 불러와 실제 지형 굴곡을 입체로 렌더링하며, 한 번 불러온 타일과 기록은 로컬에 캐시됩니다. 네트워크 연결이 없는 환경에서도 <strong>가상 3D</strong> 모드를 통해 기록 측정과 3D 리플레이를 문제없이 이용할 수 있습니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>다른 러닝 앱이나 워치에서 기록한 GPX 파일도 3D로 볼 수 있나요?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                네! 코스 탐색 화면의 <strong>GPX 불러오기</strong> 기능을 통해 표준 GPX 1.1 파일을 앱으로 가져와 3D 지형에서 미리 리플레이하거나 가이드 코스로 바로 달릴 수 있습니다. 반대로 RUN 3D에서 달린 기록을 GPX 파일로 내보내 공유하는 것도 가능합니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>오운완 인증샷을 찍으면 원본 사진 용량이 커지지 않나요?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                출발·완주 인증샷은 촬영 또는 선택 직후 가로 최대 1080px 기준으로 자동 리사이징 및 최적화 압축되며, 하단에 <code>RUN 3D</code> 텔레메트리 워터마크를 합성해 앱 전용 공간에 가볍게 저장됩니다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         8. Bottom Pre-Launch Callout (#notify)
+         ================================================================== -->
+    <section class="section" id="notify">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <span class="pill-status" style="margin-bottom: 18px;">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Google Play 출시 준비 중
+          </span>
+          <h2>첫 번째 3D 플라이오버 러너가 되어보세요</h2>
+          <p>
+            Google Play 정식 출시 알림을 받거나, 출시 전 안드로이드 비공개 베타 테스터로 먼저 RUN 3D를 경험해 보실 수 있습니다.
+          </p>
+          <div class="cta-btn-row">
+            <button type="button" class="btn btn-primary" data-launch-cta data-launch-type="notify">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span data-launch-label>출시 알림 신청하기</span>
+            </button>
+
+            <button type="button" class="btn btn-secondary" data-launch-cta data-launch-type="beta">
+              <span>비공개 베타 참여 문의</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       Footer
+       ==================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand-logo">
+            <img src="assets/images/run3d-icon.png" alt="RUN 3D 로고" width="32" height="32" />
+            <span class="brand-wordmark">RUN <span class="accent">3D</span></span>
+          </a>
+          <p>
+            달린 GPS 경로와 고도를 3D 입체 지형 위에서 다시 달리는 안드로이드 러닝 트래커.<br />
+            와이케이앱랩(YK App Lab)에서 독립 개발하고 있습니다.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>둘러보기</h4>
+          <ul>
+            <li><a href="#demo">3D 플라이오버 체험</a></li>
+            <li><a href="#features">6가지 핵심 기능</a></li>
+            <li><a href="#screens">앱 화면 미리보기</a></li>
+            <li><a href="#roadmap">출시 로드맵</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>스튜디오 &amp; 포털</h4>
+          <ul>
+            <li><a href="../">YK App Lab 메인 포털</a></li>
+            <li><a href="#trust">로컬 퍼스트 보안</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>정책 &amp; 문의</h4>
+          <ul>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+            <li><a href="mailto:ykapp.lab@gmail.com">ykapp.lab@gmail.com</a></li>
+            <li><a href="#notify" data-launch-cta data-launch-type="beta">베타 테스터 신청</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> YK App Lab (와이케이앱랩). All rights reserved.</span>
+        <span>RUN 3D (com.run3d.app) · Android 8.0+ · Pre-Launch</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       Pre-Launch Notification & Beta Inquiry Modal
+       ==================================================================== -->
+  <div class="modal-backdrop" id="launchModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="launchModalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="창 닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <span class="pill-status">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Google Play 출시 예정
+      </span>
+
+      <h3 id="launchModalTitle">RUN 3D 출시 소식을 받아보세요</h3>
+      <p>
+        현재 Google Play 스토어 등록을 위한 최종 야외 필드 테스트를 진행 중입니다. 원하시는 신청 유형을 선택해 메일을 보내주시면 빠르게 안내해 드립니다.
+      </p>
+
+      <div class="inquiry-type-group" role="group" aria-label="신청 유형 선택">
+        <button type="button" class="inquiry-type-btn active" data-inquiry-type="notify" aria-pressed="true">정식 출시 알림 신청</button>
+        <button type="button" class="inquiry-type-btn" data-inquiry-type="beta" aria-pressed="false">비공개 베타 참여 신청</button>
+      </div>
+
+      <div class="modal-email-box">
+        <span class="mono">ykapp.lab@gmail.com</span>
+        <button type="button" class="btn-copy-email" id="copyEmailBtn">이메일 복사</button>
+      </div>
+
+      <div class="modal-actions">
+        <a href="mailto:ykapp.lab@gmail.com" class="btn btn-primary" id="modalMailtoBtn">
+          <span>메일 앱으로 바로 신청하기</span>
+        </a>
+        <a href="privacy.html" class="btn btn-secondary" style="padding: 11px 18px; font-size: 13.5px;">
+          <span>개인정보처리방침 확인</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Main Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>
