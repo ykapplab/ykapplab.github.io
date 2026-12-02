@@ -81,6 +81,14 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+h1,
+h2,
+h3,
+.hero-title,
+.section-title {
+  word-break: keep-all;
+}
+
 .mono {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -168,6 +176,8 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .btn-portal-nav {
@@ -181,6 +191,8 @@ button {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   color: var(--text-sub);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -194,16 +206,21 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  min-width: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-logo img {
   border-radius: 8px;
+  flex-shrink: 0;
 }
 
 .brand-wordmark {
   font-weight: 800;
   font-size: 17px;
   letter-spacing: -0.025em;
+  white-space: nowrap;
 }
 
 .brand-wordmark .accent {
@@ -219,6 +236,8 @@ button {
   background: var(--accent-soft);
   color: var(--accent-light);
   border: 1px solid rgba(56, 189, 248, 0.28);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-links {
@@ -232,6 +251,7 @@ button {
   font-size: 13.5px;
   font-weight: 600;
   color: var(--text-muted);
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -243,6 +263,7 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .btn-icon {
@@ -273,6 +294,7 @@ button {
   color: #FFFFFF;
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
   box-shadow: 0 6px 18px -6px rgba(0, 120, 212, 0.7);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
@@ -1382,6 +1404,51 @@ kbd {
 }
 
 @media (max-width: 760px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .navbar-inner {
+    height: 60px;
+    gap: 8px;
+  }
+
+  .nav-left {
+    gap: 8px;
+  }
+
+  .btn-portal-nav {
+    padding: 6px 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .brand-logo {
+    gap: 7px;
+  }
+
+  .brand-logo img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-wordmark {
+    font-size: 15px;
+  }
+
+  .brand-badge {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .btn-icon {
+    width: 34px;
+    height: 34px;
+  }
+
   .nav-links,
   .btn-nav-cta {
     display: none;
@@ -1404,5 +1471,18 @@ kbd {
   .demo-canvas-grid.mode-4cross {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
+  }
+}
+
+@media (max-width: 340px) {
+  .btn-portal-nav {
+    padding: 0;
+    width: 34px;
+    height: 34px;
+    justify-content: center;
+  }
+
+  .btn-portal-nav span {
+    display: none;
   }
 }

@@ -99,6 +99,14 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+h1,
+h2,
+h3,
+.hero-title,
+.section-title {
+  word-break: keep-all;
+}
+
 .mono,
 .tnum {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -235,6 +243,7 @@ input:focus-visible {
   font-weight: 600;
   transition: all 0.2s ease;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .btn-portal-nav:hover {
@@ -247,6 +256,7 @@ input:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
@@ -263,6 +273,7 @@ input:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
 }
 
 .brand-wordmark .accent {
@@ -280,6 +291,8 @@ input:focus-visible {
   color: var(--brand-orange-light);
   border: 1px solid var(--brand-orange-border);
   margin-left: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-links {
@@ -305,6 +318,7 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .btn-icon {
@@ -1939,14 +1953,52 @@ main {
 
 @media (max-width: 768px) {
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
+  }
+
+  .navbar-inner {
+    height: 60px;
+    gap: 8px;
+  }
+
+  .nav-left {
+    gap: 8px;
+  }
+
+  .btn-portal-nav {
+    padding: 6px 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .brand-logo {
+    gap: 7px;
+  }
+
+  .brand-logo img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brand-wordmark {
+    font-size: 16px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .btn-icon {
+    width: 34px;
+    height: 34px;
   }
 
   .section {
     padding: 64px 0;
   }
 
-  .nav-links {
+  .nav-links,
+  .btn-nav-cta {
     display: none;
   }
 
@@ -1984,18 +2036,6 @@ main {
 }
 
 @media (max-width: 480px) {
-  .btn-portal-nav span {
-    display: none;
-  }
-
-  .btn-nav-cta span {
-    display: none;
-  }
-
-  .btn-nav-cta {
-    padding: 9px 12px;
-  }
-
   .hero {
     padding: 40px 0 64px;
   }
@@ -2010,5 +2050,18 @@ main {
 
   .cta-banner {
     padding: 36px 20px;
+  }
+}
+
+@media (max-width: 340px) {
+  .btn-portal-nav {
+    padding: 0;
+    width: 34px;
+    height: 34px;
+    justify-content: center;
+  }
+
+  .btn-portal-nav span {
+    display: none;
   }
 }

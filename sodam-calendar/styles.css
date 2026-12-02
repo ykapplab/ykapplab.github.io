@@ -93,6 +93,10 @@ h1, h2, h3, h4, .serif-font {
   font-feature-settings: "tnum";
 }
 
+h1, h2, h3, .hero-title, .section-title {
+  word-break: keep-all;
+}
+
 .korean-title {
   font-family: 'Noto Serif KR', serif;
   font-weight: 700;
@@ -153,6 +157,14 @@ h1, h2, h3, h4, .serif-font {
   gap: 12px;
   text-decoration: none;
   color: var(--text-main);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-brand > div {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
 }
 
 .brand-icon {
@@ -207,8 +219,8 @@ h1, h2, h3, h4, .serif-font {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
-
 
 .btn-nav-portal {
   display: inline-flex;
@@ -222,6 +234,8 @@ h1, h2, h3, h4, .serif-font {
   font-size: 0.88rem;
   font-weight: 600;
   border: 1px solid #e2ddd5;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all var(--transition-fast);
 }
 
@@ -242,6 +256,8 @@ h1, h2, h3, h4, .serif-font {
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   box-shadow: 0 4px 14px rgba(160, 61, 42, 0.25);
   transition: all var(--transition-fast);
 }
@@ -1388,6 +1404,33 @@ h1, h2, h3, h4, .serif-font {
 }
 
 @media (max-width: 768px) {
+  .nav-container {
+    gap: 8px;
+  }
+
+  .nav-brand {
+    gap: 8px;
+  }
+
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-text {
+    font-size: 1.08rem;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .btn-nav-portal {
+    padding: 6px 11px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+
   .nav-links, .btn-nav-download {
     display: none;
   }
@@ -1433,5 +1476,15 @@ h1, h2, h3, h4, .serif-font {
     flex-direction: column;
     gap: 12px;
     text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .brand-sub {
+    display: none;
   }
 }

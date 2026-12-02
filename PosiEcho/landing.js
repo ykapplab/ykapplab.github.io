@@ -338,7 +338,7 @@ function initMobileMenu() {
       navLinks.style.display = 'flex';
       navLinks.style.flexDirection = 'column';
       navLinks.style.position = 'absolute';
-      navLinks.style.top = '76px';
+      navLinks.style.top = '100%';
       navLinks.style.left = '0';
       navLinks.style.right = '0';
       navLinks.style.background = '#ffffff';
