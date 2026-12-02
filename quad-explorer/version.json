@@ -1,10 +1,10 @@
 {
-  "version": "1.0.0",
-  "releaseDate": "2026-11-29",
-  "downloadUrl": "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.0/QuadExplorerSetup-1.0.0.exe",
-  "fileName": "QuadExplorerSetup-1.0.0.exe",
-  "fileSizeBytes": 51125702,
-  "sha256": "a42a58065ad9e51d127a88dc4daf1b01b9753dfcf22b49424aadbaec9b37c422",
-  "minOs": "Windows 10 / 11 (64-bit)",
-  "releaseNotes": "초기 정식 버전 출시: 2분할·4분할 자유 전환, 창 분리·도킹, NAS/SMB 지원, 주소 고정(Pin), 다크·라이트 통합 제목 표시줄"
+    "version":  "1.0.1",
+    "releaseDate":  "2026-12-02",
+    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.1/QuadExplorerSetup-1.0.1.exe",
+    "fileName":  "QuadExplorerSetup-1.0.1.exe",
+    "fileSizeBytes":  51687259,
+    "sha256":  "f7053fa14b266d7d8bc8136bfb94d7cf3e72ea1dd5d77e99d4ff76aa5b845eaf",
+    "minOs":  "Windows 10 / 11 (64-bit)",
+    "releaseNotes":  "Windows 11 Fluent 3D 고품질 앱 아이콘 업그레이드 및 탐색기 컬럼(이름·수정한 날짜·유형·크기) 너비 조절·자동 저장 기능 추가"
 }
