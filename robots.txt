@@ -1,2 +1,7 @@
+User-agent: *
+Allow: /
+
 User-agent: Yeti
-Allow:/
+Allow: /
+
+Sitemap: https://ykapplab.github.io/sitemap.xml

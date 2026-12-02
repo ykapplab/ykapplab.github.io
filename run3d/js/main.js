@@ -1,13 +1,13 @@
 /**
- * RUN 3D — Pre-Launch Landing Page Script (YK App Lab)
+ * RUN 3D — Official Landing Page Script (YK App Lab)
  * Zero external dependencies. Includes RELEASE_CONFIG toggle and interactive 3D terrain flyover engine.
  */
 
 const RELEASE_CONFIG = {
-  isLaunched: false,
+  isLaunched: true,
   playStoreUrl: 'https://play.google.com/store/apps/details?id=com.run3d.app',
   contactEmail: 'ykapp.lab@gmail.com',
-  appVersion: 'v1.0 Pre-Launch',
+  appVersion: 'v1.0',
 };
 
 /* ============================================================================
@@ -150,7 +150,7 @@ function initLaunchCtasAndModal() {
         });
       }
       const labelEl = el.querySelector('[data-launch-label]');
-      if (labelEl) {
+      if (labelEl && !el.hasAttribute('data-keep-label')) {
         labelEl.textContent = 'Google Play에서 다운로드';
       }
     } else {
