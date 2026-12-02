@@ -1,4 +1,4 @@
-const CACHE_NAME = 'posi-echo-v1.0.14';
+const CACHE_NAME = 'posi-echo-v1.0.15';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -38,19 +38,44 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // 캐시 우선 혹은 네트워크 우선
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        // 캐시 히트 후 백그라운드에서 최신 버전 갱신
-        fetch(event.request).then((networkResponse) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  const isNetworkFirst =
+    req.mode === 'navigate' ||
+    /\.(html?|css|js)(\?|$)/i.test(url.pathname) ||
+    url.pathname.endsWith('/');
+
+  if (isNetworkFirst) {
+    event.respondWith(
+      fetch(req)
+        .then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse));
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
-        }).catch(() => {});
+          return networkResponse;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // 정적 이미지·폰트 등은 캐시 우선 후 백그라운드 갱신
+  event.respondWith(
+    caches.match(req).then((cachedResponse) => {
+      if (cachedResponse) {
+        fetch(req)
+          .then((networkResponse) => {
+            if (networkResponse && networkResponse.status === 200) {
+              caches.open(CACHE_NAME).then((cache) => cache.put(req, networkResponse));
+            }
+          })
+          .catch(() => {});
         return cachedResponse;
       }
-      return fetch(event.request);
+      return fetch(req);
     })
   );
 });

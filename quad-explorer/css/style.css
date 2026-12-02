@@ -68,6 +68,8 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  overflow-x: hidden;
   font-size: 16px;
 }
 
@@ -77,6 +79,7 @@ body {
   color: var(--text-main);
   line-height: 1.65;
   letter-spacing: -0.015em;
+  padding-top: 64px;
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
@@ -155,9 +158,12 @@ button {
 
 /* Navbar */
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 50;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 80;
   background: var(--bg-navbar);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -1404,6 +1410,10 @@ kbd {
 }
 
 @media (max-width: 760px) {
+  body {
+    padding-top: 60px;
+  }
+
   .container {
     padding: 0 16px;
   }

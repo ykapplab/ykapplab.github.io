@@ -86,6 +86,8 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -95,6 +97,7 @@ body {
   color: var(--text-primary);
   line-height: 1.65;
   letter-spacing: -0.015em;
+  padding-top: 68px;
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
@@ -206,9 +209,12 @@ input:focus-visible {
    Navbar
    ========================================================================== */
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 50;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 80;
   background: var(--bg-nav);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -1951,7 +1957,22 @@ main {
   }
 }
 
+@media (max-width: 900px) {
+  .nav-links,
+  .btn-nav-cta {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 768px) {
+  body {
+    padding-top: 60px;
+  }
+
   .container {
     padding: 0 16px;
   }
