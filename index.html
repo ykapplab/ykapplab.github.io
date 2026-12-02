@@ -319,21 +319,21 @@
       <!-- Top Row: Platform Filter + Quick Search -->
       <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
         <!-- Platform Filter Segmented Control -->
-        <div class="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 w-full sm:w-auto" id="platformFilterContainer" role="tablist" aria-label="플랫폼 필터">
-          <button type="button" onclick="filterPlatform('all')" data-platform="all" class="platform-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm">
-            <i class="ph-bold ph-squares-four"></i>
+        <div class="flex flex-nowrap sm:inline-flex items-center gap-1 sm:gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 w-full sm:w-auto" id="platformFilterContainer" role="tablist" aria-label="플랫폼 필터">
+          <button type="button" onclick="filterPlatform('all')" data-platform="all" class="platform-btn flex-auto sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm">
+            <i class="ph-bold ph-squares-four shrink-0"></i>
             <span>전체</span>
-            <span id="countPlatformAll" class="px-1.5 py-0.5 text-[10px] rounded-full bg-white/20 dark:bg-slate-900/15">0</span>
+            <span id="countPlatformAll" class="shrink-0 px-1.5 py-0.5 text-[10px] rounded-full bg-white/20 dark:bg-slate-900/15">0</span>
           </button>
-          <button type="button" onclick="filterPlatform('android')" data-platform="android" class="platform-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800">
-            <i class="ph-fill ph-android-logo text-emerald-500"></i>
+          <button type="button" onclick="filterPlatform('android')" data-platform="android" class="platform-btn flex-auto sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800">
+            <i class="ph-fill ph-android-logo text-emerald-500 shrink-0"></i>
             <span>Android</span>
-            <span id="countPlatformAndroid" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+            <span id="countPlatformAndroid" class="shrink-0 px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
           </button>
-          <button type="button" onclick="filterPlatform('windows')" data-platform="windows" class="platform-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800">
-            <i class="ph-fill ph-windows-logo text-sky-500"></i>
+          <button type="button" onclick="filterPlatform('windows')" data-platform="windows" class="platform-btn flex-auto sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800">
+            <i class="ph-fill ph-windows-logo text-sky-500 shrink-0"></i>
             <span>Windows</span>
-            <span id="countPlatformWindows" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+            <span id="countPlatformWindows" class="shrink-0 px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
           </button>
         </div>
 
@@ -352,16 +352,16 @@
 
       <!-- Second Row: Category Tabs -->
       <div class="flex flex-wrap items-center gap-2 w-full" id="filterContainer">
-        <button type="button" onclick="filterCategory('all')" data-cat="all" class="filter-btn active-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm">
+        <button type="button" onclick="filterCategory('all')" data-cat="all" class="filter-btn active-tab px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-blue-600 text-white shadow-sm">
           전체 카테고리
         </button>
-        <button type="button" onclick="filterCategory('생산성')" data-cat="생산성" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+        <button type="button" onclick="filterCategory('생산성')" data-cat="생산성" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
           생산성 & 캘린더
         </button>
-        <button type="button" onclick="filterCategory('라이프스타일')" data-cat="라이프스타일" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+        <button type="button" onclick="filterCategory('라이프스타일')" data-cat="라이프스타일" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
           라이프스타일 & 루틴
         </button>
-        <button type="button" onclick="filterCategory('유틸리티')" data-cat="유틸리티" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+        <button type="button" onclick="filterCategory('유틸리티')" data-cat="유틸리티" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
           유틸리티 & 도구
         </button>
       </div>
@@ -791,26 +791,26 @@
         const icon = btn.querySelector("i");
         if (p === platform) {
           if (p === "android") {
-            btn.className = "platform-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-emerald-600 text-white shadow-sm";
-            if (icon) icon.className = "ph-fill ph-android-logo text-white";
-            if (countBadge) countBadge.className = "px-1.5 py-0.5 text-[10px] rounded-full bg-white/20 text-white";
+            btn.className = "platform-btn flex-auto sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-emerald-600 text-white shadow-sm";
+            if (icon) icon.className = "ph-fill ph-android-logo text-white shrink-0";
+            if (countBadge) countBadge.className = "shrink-0 px-1.5 py-0.5 text-[10px] rounded-full bg-white/20 text-white";
           } else if (p === "windows") {
-            btn.className = "platform-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-sky-600 text-white shadow-sm";
-            if (icon) icon.className = "ph-fill ph-windows-logo text-white";
-            if (countBadge) countBadge.className = "px-1.5 py-0.5 text-[10px] rounded-full bg-white/20 text-white";
+            btn.className = "platform-btn flex-auto sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-sky-600 text-white shadow-sm";
+            if (icon) icon.className = "ph-fill ph-windows-logo text-white shrink-0";
+            if (countBadge) countBadge.className = "shrink-0 px-1.5 py-0.5 text-[10px] rounded-full bg-white/20 text-white";
           } else {
-            btn.className = "platform-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm";
-            if (icon) icon.className = "ph-bold ph-squares-four";
-            if (countBadge) countBadge.className = "px-1.5 py-0.5 text-[10px] rounded-full bg-white/20 dark:bg-slate-900/15";
+            btn.className = "platform-btn flex-auto sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm";
+            if (icon) icon.className = "ph-bold ph-squares-four shrink-0";
+            if (countBadge) countBadge.className = "shrink-0 px-1.5 py-0.5 text-[10px] rounded-full bg-white/20 dark:bg-slate-900/15";
           }
         } else {
-          btn.className = "platform-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800";
+          btn.className = "platform-btn flex-auto sm:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800";
           if (icon) {
-            if (p === "android") icon.className = "ph-fill ph-android-logo text-emerald-500";
-            else if (p === "windows") icon.className = "ph-fill ph-windows-logo text-sky-500";
-            else icon.className = "ph-bold ph-squares-four";
+            if (p === "android") icon.className = "ph-fill ph-android-logo text-emerald-500 shrink-0";
+            else if (p === "windows") icon.className = "ph-fill ph-windows-logo text-sky-500 shrink-0";
+            else icon.className = "ph-bold ph-squares-four shrink-0";
           }
-          if (countBadge) countBadge.className = "px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+          if (countBadge) countBadge.className = "shrink-0 px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
         }
       });
       renderApps();
@@ -822,9 +822,9 @@
       const buttons = document.querySelectorAll(".filter-btn");
       buttons.forEach(btn => {
         if (btn.getAttribute("data-cat") === cat) {
-          btn.className = "filter-btn active-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm";
+          btn.className = "filter-btn active-tab px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-blue-600 text-white shadow-sm";
         } else {
-          btn.className = "filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+          btn.className = "filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
         }
       });
       renderApps();
