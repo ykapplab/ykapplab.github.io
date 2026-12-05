@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>핸드드립 원두·물 비율 계산기 &amp; 드립 타이머 | 드립메이트 무료 웹 도구</title>
+  <meta name="description" content="하리오 V60, 칼리타, 아이스 드립, 4:6 레시피에 맞는 원두량·물량·얼음량과 뜸들이기 시간을 자동 계산하고 실시간 타이머로 바로 추출해 보세요." />
+  <meta name="keywords" content="핸드드립 비율 계산기, 핸드드립 원두 물 비율, V60 레시피, 아이스 핸드드립 비율, 4:6 레시피 계산기, 드립 타이머, 드립메이트, 홈카페" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ykapplab.github.io/dripmate/calculator.html" />
+  <link rel="icon" type="image/png" href="../icons/dripmate.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="핸드드립 원두·물 비율 계산기 &amp; 실시간 타이머 | 드립메이트" />
+  <meta property="og:description" content="원두량만 입력하면 V60·칼리타·아이스 드립 황금 비율과 단계별 푸어링 타이머를 자동 생성합니다." />
+  <meta property="og:url" content="https://ykapplab.github.io/dripmate/calculator.html" />
+  <meta property="og:image" content="https://ykapplab.github.io/icons/dripmate.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "드립메이트 핸드드립 비율 계산기 & 타이머",
+        "url": "https://ykapplab.github.io/dripmate/calculator.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ko-KR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "publisher": { "@type": "Organization", "name": "YK App Lab (와이케이앱랩)", "url": "https://ykapplab.github.io/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "핸드드립 기본 원두와 물 비율은 얼마인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "가장 대중적인 황금 비율은 1:15~1:16입니다. 예를 들어 원두 18g을 사용할 때 뜨거운 물 270~288ml를 2분 30초 내외로 나누어 추출하면 균형 잡힌 맛을 얻을 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "아이스 핸드드립은 얼음과 물을 몇 대 몇으로 넣나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "총 추출량(원두의 15배 기준) 중 약 40%를 서버에 미리 얼음으로 넣고, 나머지 60%를 뜨거운 물로 진하게 추출해 급랭시키면 향미가 살아있는 아이스 드립 커피가 완성됩니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --coffee: #78350f;
+      --coffee-soft: #fef3c7;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    .nav-links a:hover { color: var(--text); background: #f1f5f9; }
+    .nav-links a.cta-mini {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+    .nav-links a.cta-mini:hover { background: var(--primary-dark); }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    .hero { text-align: center; margin-bottom: 24px; }
+    .pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      word-break: keep-all;
+    }
+    .hero p {
+      margin: 10px auto 0;
+      max-width: 620px;
+      font-size: 14px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .method-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .method-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .method-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .slider-group { margin-bottom: 16px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .slider-val {
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .stat-num { font-size: 18px; font-weight: 800; color: var(--text); margin-top: 2px; }
+
+    .timer-box {
+      text-align: center;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .timer-display {
+      font-size: 46px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+    .timer-stage {
+      font-size: 13px;
+      color: #7dd3fc;
+      font-weight: 700;
+      margin-top: 6px;
+      min-height: 20px;
+    }
+    .timer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-timer {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-start { background: #38bdf8; color: #0f172a; }
+    .btn-reset { background: rgba(255,255,255,0.14); color: #fff; }
+
+    .step-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .step-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+    .step-item.active {
+      border-color: var(--primary);
+      background: #f0f9ff;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+    }
+    .step-time { font-weight: 800; color: var(--primary); min-width: 52px; }
+    .step-desc { flex: 1; font-weight: 600; }
+    .step-ml { font-weight: 800; color: var(--coffee); white-space: nowrap; }
+
+    .app-banner {
+      background: linear-gradient(135deg, #0369a1 0%, #0f172a 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .app-banner h2 { margin: 0 0 6px; font-size: 20px; color: #fff; }
+    .app-banner p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: #7dd3fc; }
+
+    .faq details { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq summary { font-weight: 700; cursor: pointer; font-size: 14px; }
+    .faq details p { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 24px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand">
+        <img src="../icons/dripmate.png" alt="드립메이트 아이콘" />
+        <span>DripMate (드립메이트)</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">앱 소개</a>
+        <a href="../">전체 앱</a>
+        <a href="https://play.google.com/store/apps/details?id=com.dripmate.app" target="_blank" rel="noopener noreferrer" class="cta-mini">앱 무료 설치</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">무료 홈카페 도구 · 설치 없이 바로 추출</span>
+      <h1>핸드드립 원두·물 비율 계산기 &amp; 실시간 타이머</h1>
+      <p>원두량과 추출 방식만 선택하면 <strong>황금 비율 물량, 얼음량, 단계별 푸어링 가이드</strong>를 자동으로 계산해 드립니다.</p>
+    </section>
+
+    <div class="grid-2">
+      <!-- Left: Settings -->
+      <section class="card" style="margin-bottom:0;">
+        <h2>1. 추출 방식 &amp; 원두량 설정</h2>
+        <div class="method-tabs" role="tablist">
+          <button type="button" class="method-btn active" data-method="v60">하리오 V60 (핫)</button>
+          <button type="button" class="method-btn" data-method="kalita">칼리타 웨이브 (핫)</button>
+          <button type="button" class="method-btn" data-method="iced">아이스 급랭 드립</button>
+          <button type="button" class="method-btn" data-method="46">4:6 테츠 레시피</button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <label for="coffeeRange">원두량 (g)</label>
+            <span class="slider-val" id="coffeeVal">18g</span>
+          </div>
+          <input type="range" id="coffeeRange" min="10" max="40" step="1" value="18" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <label for="ratioRange">물 비율 (진하게 1:14 ~ 연하게 1:17)</label>
+            <span class="slider-val" id="ratioVal">1 : 15</span>
+          </div>
+          <input type="range" id="ratioRange" min="14" max="17" step="0.5" value="15" />
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-label" id="waterLabel">총 뜨거운 물</div>
+            <div class="stat-num" id="totalWater">270ml</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" id="subLabel">추천 물 온도</div>
+            <div class="stat-num" id="subStat">92°C</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">목표 추출 시간</div>
+            <div class="stat-num" id="totalTime">2:30</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live Timer & Steps -->
+      <section class="card" style="margin-bottom:0;">
+        <h2>2. 실시간 드립 타이머 &amp; 단계별 가이드</h2>
+        <div class="timer-box">
+          <div class="timer-display" id="timerDisplay">00:00</div>
+          <div class="timer-stage" id="timerStage">시작 버튼을 누르고 뜸들이기를 시작하세요</div>
+          <div class="timer-actions">
+            <button type="button" class="btn-timer btn-start" id="toggleTimerBtn">타이머 시작</button>
+            <button type="button" class="btn-timer btn-reset" id="resetTimerBtn">초기화</button>
+          </div>
+        </div>
+
+        <ul class="step-list" id="stepList"></ul>
+      </section>
+    </div>
+
+    <section class="app-banner">
+      <div>
+        <h2>비싼 저울 없이도, 과추출 알림과 카페 ASMR까지 한 번에</h2>
+        <p><strong>드립메이트 (DripMate)</strong> 앱에서는 비주얼 드립 애니메이션, 나만의 레시피 저장, 과추출 차단 알림을 무료로 제공합니다.</p>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.dripmate.app" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        Google Play에서 드립메이트 설치 →
+      </a>
+    </section>
+
+    <section class="card faq">
+      <h2>핸드드립 추출 자주 묻는 질문 (FAQ)</h2>
+      <details open>
+        <summary>핸드드립이 자꾸 쓰고 떫게 나오는 이유는 무엇인가요?</summary>
+        <p>대부분 ① 원두 분쇄도가 너무 가늘거나, ② 물 온도가 너무 높거나(95°C 이상), ③ 추출 시간이 3분을 넘겨 과추출되었을 때 쓴맛이 강해집니다. 위 타이머에 맞춰 2분 30초 내외로 추출을 마무리해 보세요.</p>
+      </details>
+      <details>
+        <summary>4:6 레시피는 어떤 커피에 잘 어울리나요?</summary>
+        <p>첫 40%의 물로 단맛과 산미의 밸런스를, 나머지 60%의 물로 농도를 조절하는 방식입니다. 약배전·중배전 싱글 오리진 원두의 화사한 향미를 끌어올릴 때 특히 효과적입니다.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    © YK App Lab (와이케이앱랩) · <a href="./">드립메이트 홈</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="../">스튜디오 포털</a>
+  </footer>
+
+  <script>
+    (function () {
+      let method = "v60";
+      let coffee = 18;
+      let ratio = 15;
+      let steps = [];
+      let elapsedSec = 0;
+      let timerId = null;
+
+      const coffeeRange = document.getElementById("coffeeRange");
+      const ratioRange = document.getElementById("ratioRange");
+      const coffeeVal = document.getElementById("coffeeVal");
+      const ratioVal = document.getElementById("ratioVal");
+      const waterLabel = document.getElementById("waterLabel");
+      const totalWaterEl = document.getElementById("totalWater");
+      const subLabel = document.getElementById("subLabel");
+      const subStat = document.getElementById("subStat");
+      const totalTimeEl = document.getElementById("totalTime");
+      const stepList = document.getElementById("stepList");
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerStage = document.getElementById("timerStage");
+      const toggleBtn = document.getElementById("toggleTimerBtn");
+
+      function fmtTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function computeRecipe() {
+        const total = Math.round(coffee * ratio);
+        coffeeVal.textContent = coffee + "g";
+        ratioVal.textContent = "1 : " + ratio;
+
+        if (method === "iced") {
+          const ice = Math.round(total * 0.4);
+          const hot = total - ice;
+          const bloom = Math.round(coffee * 2);
+          const p1 = Math.round(hot * 0.62);
+          waterLabel.textContent = "뜨거운 물";
+          totalWaterEl.textContent = hot + "ml";
+          subLabel.textContent = "서버 얼음량";
+          subStat.textContent = ice + "g";
+          totalTimeEl.textContent = "2:15";
+          steps = [
+            { at: 0, label: "뜸들이기 (얼음 " + ice + "g 서버 대기)", target: bloom },
+            { at: 35, label: "1차 추출 (천천히 중앙부터)", target: p1 },
+            { at: 80, label: "2차 마무리 추출", target: hot },
+            { at: 135, label: "추출 완료 · 얼음과 스월링", target: hot },
+          ];
+        } else if (method === "46") {
+          const first40 = Math.round(total * 0.4);
+          const p1 = Math.round(first40 * 0.5);
+          const p2 = first40;
+          const restEach = Math.round((total - first40) / 3);
+          waterLabel.textContent = "총 뜨거운 물";
+          totalWaterEl.textContent = total + "ml";
+          subLabel.textContent = "추천 물 온도";
+          subStat.textContent = "91°C";
+          totalTimeEl.textContent = "3:00";
+          steps = [
+            { at: 0, label: "1차 푸어 (단맛·산미 밸런스)", target: p1 },
+            { at: 45, label: "2차 푸어 (40% 구간 완료)", target: p2 },
+            { at: 90, label: "3차 푸어 (농도 1단계)", target: p2 + restEach },
+            { at: 125, label: "4차 푸어 (농도 2단계)", target: p2 + restEach * 2 },
+            { at: 155, label: "5차 마무리 푸어", target: total },
+          ];
+        } else if (method === "kalita") {
+          const bloom = Math.round(coffee * 2.2);
+          const p1 = Math.round(total * 0.6);
+          const p2 = Math.round(total * 0.85);
+          waterLabel.textContent = "총 뜨거운 물";
+          totalWaterEl.textContent = total + "ml";
+          subLabel.textContent = "추천 물 온도";
+          subStat.textContent = "90°C";
+          totalTimeEl.textContent = "2:40";
+          steps = [
+            { at: 0, label: "뜸들이기 (평평하게 적시기)", target: bloom },
+            { at: 40, label: "1차 추출 (동심원 그리기)", target: p1 },
+            { at: 85, label: "2차 추출 (수위 유지)", target: p2 },
+            { at: 120, label: "3차 마무리 추출", target: total },
+          ];
+        } else {
+          const bloom = Math.round(coffee * 2.2);
+          const p1 = Math.round(total * 0.6);
+          waterLabel.textContent = "총 뜨거운 물";
+          totalWaterEl.textContent = total + "ml";
+          subLabel.textContent = "추천 물 온도";
+          subStat.textContent = "92°C";
+          totalTimeEl.textContent = "2:30";
+          steps = [
+            { at: 0, label: "뜸들이기 (원두 전체 적시기)", target: bloom },
+            { at: 40, label: "1차 메인 추출", target: p1 },
+            { at: 85, label: "2차 마무리 추출", target: total },
+            { at: 150, label: "추출 완료 · 드리퍼 분리", target: total },
+          ];
+        }
+        renderSteps();
+      }
+
+      function renderSteps() {
+        let activeIdx = -1;
+        if (elapsedSec > 0 || timerId) {
+          for (let i = 0; i < steps.length; i++) {
+            if (elapsedSec >= steps[i].at) activeIdx = i;
+          }
+        }
+        stepList.innerHTML = steps
+          .map(function (st, idx) {
+            return `
+              <li class="step-item ${idx === activeIdx ? "active" : ""}">
+                <span class="step-time">${fmtTime(st.at)}</span>
+                <span class="step-desc">${st.label}</span>
+                <span class="step-ml">누적 ${st.target}ml</span>
+              </li>
+            `;
+          })
+          .join("");
+
+        if (activeIdx >= 0) {
+          timerStage.textContent = "진행 중: " + steps[activeIdx].label + " (목표 " + steps[activeIdx].target + "ml)";
+        } else {
+          timerStage.textContent = "시작 버튼을 누르고 뜸들이기를 시작하세요";
+        }
+      }
+
+      document.querySelectorAll(".method-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".method-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          method = btn.getAttribute("data-method");
+          computeRecipe();
+        });
+      });
+
+      coffeeRange.addEventListener("input", function () {
+        coffee = parseInt(coffeeRange.value, 10);
+        computeRecipe();
+      });
+      ratioRange.addEventListener("input", function () {
+        ratio = parseFloat(ratioRange.value);
+        computeRecipe();
+      });
+
+      toggleBtn.addEventListener("click", function () {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          toggleBtn.textContent = "다시 시작";
+        } else {
+          toggleBtn.textContent = "일시 정지";
+          renderSteps();
+          timerId = setInterval(function () {
+            elapsedSec++;
+            timerDisplay.textContent = fmtTime(elapsedSec);
+            renderSteps();
+          }, 1000);
+        }
+      });
+
+      document.getElementById("resetTimerBtn").addEventListener("click", function () {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        elapsedSec = 0;
+        timerDisplay.textContent = "00:00";
+        toggleBtn.textContent = "타이머 시작";
+        renderSteps();
+      });
+
+      computeRecipe();
+    })();
+  </script>
+  <script src="../shared/growth.js" data-app="dripmate" defer></script>
+</body>
+</html>

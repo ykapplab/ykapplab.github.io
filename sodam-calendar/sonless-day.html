@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026~2027년 손없는 날 달력 &amp; 음력 변환기 | 소담달력 무료 웹 도구</title>
+  <meta name="description" content="2026년·2027년 월별 손없는 날(이사 길일)과 양력·음력 날짜를 설치 없이 무료로 바로 조회하세요. 주말 손없는 날 자동 표시 및 소담달력 공식 음력 달력 웹 도구입니다." />
+  <meta name="keywords" content="손없는 날, 2026년 손없는 날, 2027년 손없는 날, 이사 길일, 음력 달력, 양력 음력 변환기, 주말 손없는 날, 소담달력, 음력 조회" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ykapplab.github.io/sodam-calendar/sonless-day.html" />
+  <link rel="icon" type="image/png" href="./images/favicon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026~2027년 손없는 날 달력 &amp; 음력 변환기 | 소담달력" />
+  <meta property="og:description" content="월별 이사 길일(손없는 날)과 양력·음력 변환을 브라우저에서 바로 확인하세요." />
+  <meta property="og:url" content="https://ykapplab.github.io/sodam-calendar/sonless-day.html" />
+  <meta property="og:image" content="https://ykapplab.github.io/sodam-calendar/images/feature_graphic.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "소담달력 손없는 날 & 음력 조회기",
+        "url": "https://ykapplab.github.io/sodam-calendar/sonless-day.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ko-KR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "publisher": { "@type": "Organization", "name": "YK App Lab (와이케이앱랩)", "url": "https://ykapplab.github.io/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "손없는 날은 어떤 날짜인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "손없는 날은 민속 신앙에서 악귀(손)가 활동하지 않는 길한 날을 뜻하며, 음력 날짜 끝자리가 9 또는 0인 날(음력 9일, 10일, 19일, 20일, 29일, 30일)에 해당합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "이사 날짜를 잡을 때 손없는 날을 꼭 지켜야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "필수는 아니며, 특히 주말 손없는 날은 이사업체 예약이 몰려 비용이 높아지는 경우가 많습니다. 일정과 예산을 함께 고려해 선택하시는 것이 좋습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --border: #e7e2d9;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --accent-dark: #b45309;
+      --sun: #dc2626;
+      --sat: #2563eb;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    .nav-links a:hover { color: var(--text); background: #f3efe8; }
+    .nav-links a.cta-mini {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+    .nav-links a.cta-mini:hover { background: var(--accent-dark); }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      word-break: keep-all;
+    }
+    .hero p {
+      margin: 10px auto 0;
+      max-width: 620px;
+      font-size: 14px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(31, 41, 55, 0.04);
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .month-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-icon {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .btn-icon:hover { background: #f8f5ef; }
+    select, input[type="date"] {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 0;
+      color: var(--muted);
+    }
+    .cal-dow.sun { color: var(--sun); }
+    .cal-dow.sat { color: var(--sat); }
+
+    .cal-cell {
+      min-height: 76px;
+      border: 1px solid #f0ece4;
+      border-radius: 12px;
+      padding: 7px 6px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+    .cal-cell.sonless {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .cal-cell.today {
+      outline: 2px solid #2563eb;
+      outline-offset: -2px;
+    }
+    .cal-day-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .solar-num {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .solar-num.sun { color: var(--sun); }
+    .solar-num.sat { color: var(--sat); }
+    .son-badge {
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 5px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .lunar-txt {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .summary-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .summary-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .summary-chip.weekend {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .converter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .converter-result {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f8f5ef;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .app-banner {
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .app-banner h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .app-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #d1d5db;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: #fbbf24; }
+
+    .faq h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+    .faq details {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .faq summary {
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .faq details p {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .cal-cell { min-height: 62px; padding: 5px 4px; }
+      .son-badge { font-size: 9px; padding: 1px 4px; }
+      .lunar-txt { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand">
+        <img src="./images/icon_192.png" alt="소담달력 아이콘" />
+        <span>소담달력</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">앱 소개</a>
+        <a href="../">전체 앱</a>
+        <a href="https://play.google.com/store/apps/details?id=com.sodam.calendar" target="_blank" rel="noopener noreferrer" class="cta-mini">앱 무료 설치</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">무료 웹 도구 · 설치 없이 바로 조회</span>
+      <h1>2026~2027년 손없는 날 달력 &amp; 음력 변환기</h1>
+      <p>이사·결혼·개업 날짜를 고민 중이신가요? 음력 끝자리가 9·0일인 <strong>손없는 날(이사 길일)</strong>과 주말 여부를 월별로 한눈에 확인해 보세요.</p>
+    </section>
+
+    <section class="card" aria-label="손없는 날 월간 달력">
+      <div class="controls">
+        <div class="month-nav">
+          <button type="button" class="btn-icon" id="prevMonth" aria-label="이전 달">‹</button>
+          <select id="yearSelect" aria-label="연도 선택"></select>
+          <select id="monthSelect" aria-label="월 선택"></select>
+          <button type="button" class="btn-icon" id="nextMonth" aria-label="다음 달">›</button>
+          <button type="button" class="btn-icon" id="todayBtn" title="오늘로 이동" style="width:auto;padding:0 10px;font-size:12px;">오늘</button>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:#f59e0b;"></i>손없는 날</span>
+          <span><i class="dot" style="background:#dc2626;"></i>주말 길일</span>
+        </div>
+      </div>
+
+      <div class="cal-grid" id="calDow">
+        <div class="cal-dow sun">일</div>
+        <div class="cal-dow">월</div>
+        <div class="cal-dow">화</div>
+        <div class="cal-dow">수</div>
+        <div class="cal-dow">목</div>
+        <div class="cal-dow">금</div>
+        <div class="cal-dow sat">토</div>
+      </div>
+      <div class="cal-grid" id="calBody" style="margin-top:6px;"></div>
+
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+        <strong id="summaryTitle" style="font-size:15px;">이달의 손없는 날 요약</strong>
+        <div class="summary-list" id="summaryList"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="양력 음력 즉시 변환기">
+      <h2 style="margin:0 0 12px;font-size:17px;">특정 날짜 양력 → 음력 &amp; 손없는 날 확인</h2>
+      <div class="converter-row">
+        <input type="date" id="singleDateInput" aria-label="날짜 선택" />
+        <div class="converter-result" id="singleDateResult">날짜를 선택하면 음력과 손없는 날 여부를 알려드립니다.</div>
+      </div>
+    </section>
+
+    <section class="app-banner">
+      <div>
+        <h2>홈 화면 위젯으로 음력·24절기·손없는 날을 매일 확인하세요</h2>
+        <p><strong>소담달력</strong> 안드로이드 앱에서는 큰 글씨 모드, 24절기, 음력 생일 알림, 감성 홈 위젯을 모두 무료로 제공합니다.</p>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.sodam.calendar" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        Google Play에서 소담달력 설치 →
+      </a>
+    </section>
+
+    <section class="card faq">
+      <h2>손없는 날 자주 묻는 질문 (FAQ)</h2>
+      <details open>
+        <summary>손없는 날이란 무엇인가요?</summary>
+        <p>전통 민속에서 '손'은 날짜에 따라 동서남북을 옮겨 다니며 사람의 일을 방해하는 악귀를 뜻합니다. 음력 날짜 끝자리가 9 또는 0인 날(9일, 10일, 19일, 20일, 29일, 30일)은 손이 하늘로 올라가 활동하지 않는 날이라 하여 이사·결혼·개업에 좋은 길일로 여깁니다.</p>
+      </details>
+      <details>
+        <summary>주말 손없는 날에 이사하면 비용이 더 비싼가요?</summary>
+        <p>네, 토요일·일요일과 겹치는 손없는 날은 이사업체 수요가 집중되어 평일 대비 20~40%가량 비용이 높게 책정되는 경우가 많습니다. 위 달력에서 평일 손없는 날을 미리 확인해 예산을 절약해 보세요.</p>
+      </details>
+      <details>
+        <summary>음력 날짜 계산 기준이 궁금합니다.</summary>
+        <p>본 도구는 국제 표준 태음태양력(ICU) 기반으로 한국 시간(KST) 기준 음력 월·일을 계산합니다. 24절기와 음력 기념일 관리까지 필요하다면 소담달력 공식 앱을 이용해 보세요.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    © YK App Lab (와이케이앱랩) · <a href="./">소담달력 홈</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="../">스튜디오 포털</a>
+  </footer>
+
+  <script>
+    (function () {
+      const DOW = ["일", "월", "화", "수", "목", "금", "토"];
+      const lunarFormatter = new Intl.DateTimeFormat("en-u-ca-chinese", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "numeric",
+        day: "numeric",
+      });
+
+      function getLunarInfo(date) {
+        const parts = lunarFormatter.formatToParts(date);
+        let monthRaw = "";
+        let dayNum = 0;
+        parts.forEach(function (p) {
+          if (p.type === "month") monthRaw = p.value;
+          if (p.type === "day") dayNum = parseInt(p.value, 10);
+        });
+        const isLeap = /bis/i.test(monthRaw);
+        const monthNum = parseInt(monthRaw, 10);
+        const isSonless = dayNum % 10 === 9 || dayNum % 10 === 0;
+        return {
+          month: monthNum,
+          day: dayNum,
+          isLeap: isLeap,
+          isSonless: isSonless,
+          label: (isLeap ? "윤" : "") + monthNum + "." + dayNum,
+          fullLabel: "음력 " + (isLeap ? "윤" : "") + monthNum + "월 " + dayNum + "일",
+        };
+      }
+
+      const now = new Date();
+      let currentYear = Math.min(Math.max(now.getFullYear(), 2025), 2029);
+      let currentMonth = now.getMonth() + 1;
+
+      const yearSelect = document.getElementById("yearSelect");
+      const monthSelect = document.getElementById("monthSelect");
+      const calBody = document.getElementById("calBody");
+      const summaryTitle = document.getElementById("summaryTitle");
+      const summaryList = document.getElementById("summaryList");
+
+      for (let y = 2025; y <= 2029; y++) {
+        const opt = document.createElement("option");
+        opt.value = y;
+        opt.textContent = y + "년";
+        yearSelect.appendChild(opt);
+      }
+      for (let m = 1; m <= 12; m++) {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m + "월";
+        monthSelect.appendChild(opt);
+      }
+
+      function renderCalendar() {
+        yearSelect.value = currentYear;
+        monthSelect.value = currentMonth;
+        calBody.innerHTML = "";
+        summaryList.innerHTML = "";
+        summaryTitle.textContent = currentYear + "년 " + currentMonth + "월 손없는 날 (이사 길일)";
+
+        const firstDow = new Date(currentYear, currentMonth - 1, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth, 0).getDate();
+        const sonlessDays = [];
+
+        for (let i = 0; i < firstDow; i++) {
+          const empty = document.createElement("div");
+          empty.className = "cal-cell empty";
+          calBody.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(currentYear, currentMonth - 1, d, 12, 0, 0);
+          const dow = dt.getDay();
+          const lunar = getLunarInfo(dt);
+          const isToday =
+            now.getFullYear() === currentYear &&
+            now.getMonth() + 1 === currentMonth &&
+            now.getDate() === d;
+
+          const cell = document.createElement("div");
+          cell.className = "cal-cell" + (lunar.isSonless ? " sonless" : "") + (isToday ? " today" : "");
+
+          const dowClass = dow === 0 ? "sun" : dow === 6 ? "sat" : "";
+          cell.innerHTML = `
+            <div class="cal-day-row">
+              <span class="solar-num ${dowClass}">${d}</span>
+              ${lunar.isSonless ? '<span class="son-badge">손없음</span>' : ""}
+            </div>
+            <div class="lunar-txt">${lunar.label}</div>
+          `;
+          calBody.appendChild(cell);
+
+          if (lunar.isSonless) {
+            sonlessDays.push({ day: d, dow: dow, lunar: lunar });
+          }
+        }
+
+        sonlessDays.forEach(function (item) {
+          const isWeekend = item.dow === 0 || item.dow === 6;
+          const chip = document.createElement("span");
+          chip.className = "summary-chip" + (isWeekend ? " weekend" : "");
+          chip.textContent =
+            currentMonth + "월 " + item.day + "일 (" + DOW[item.dow] + ") · 음력 " + item.lunar.label + (isWeekend ? " ★주말" : "");
+          summaryList.appendChild(chip);
+        });
+      }
+
+      document.getElementById("prevMonth").addEventListener("click", function () {
+        currentMonth--;
+        if (currentMonth < 1) {
+          currentMonth = 12;
+          currentYear = Math.max(2025, currentYear - 1);
+        }
+        renderCalendar();
+      });
+
+      document.getElementById("nextMonth").addEventListener("click", function () {
+        currentMonth++;
+        if (currentMonth > 12) {
+          currentMonth = 1;
+          currentYear = Math.min(2029, currentYear + 1);
+        }
+        renderCalendar();
+      });
+
+      document.getElementById("todayBtn").addEventListener("click", function () {
+        currentYear = Math.min(Math.max(now.getFullYear(), 2025), 2029);
+        currentMonth = now.getMonth() + 1;
+        renderCalendar();
+      });
+
+      yearSelect.addEventListener("change", function () {
+        currentYear = parseInt(yearSelect.value, 10);
+        renderCalendar();
+      });
+      monthSelect.addEventListener("change", function () {
+        currentMonth = parseInt(monthSelect.value, 10);
+        renderCalendar();
+      });
+
+      // 단일 날짜 변환기
+      const singleInput = document.getElementById("singleDateInput");
+      const singleResult = document.getElementById("singleDateResult");
+      const todayIso =
+        now.getFullYear() +
+        "-" +
+        String(now.getMonth() + 1).padStart(2, "0") +
+        "-" +
+        String(now.getDate()).padStart(2, "0");
+      singleInput.value = todayIso;
+
+      function updateSingleDate() {
+        if (!singleInput.value) return;
+        const parts = singleInput.value.split("-").map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+        const lunar = getLunarInfo(dt);
+        const dow = DOW[dt.getDay()];
+        singleResult.innerHTML =
+          `양력 ${parts[0]}년 ${parts[1]}월 ${parts[2]}일 (${dow}) → <strong>${lunar.fullLabel}</strong> · ` +
+          (lunar.isSonless
+            ? `<span style="color:#b45309;font-weight:800;">✨ 손없는 날 (이사 길일)입니다!</span>`
+            : `<span style="color:#6b7280;">일반 날짜입니다.</span>`);
+      }
+
+      singleInput.addEventListener("change", updateSingleDate);
+      renderCalendar();
+      updateSingleDate();
+    })();
+  </script>
+  <script src="../shared/growth.js" data-app="sodam-calendar" defer></script>
+</body>
+</html>

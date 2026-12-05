@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quad Explorer — Free 2-Pane &amp; 4-Pane Windows File Explorer with NAS Support | YK App Lab</title>
+  <meta name="description" content="Manage up to 4 independent file explorer panes in one clean Windows 10/11 window. Instant 2-pane/4-pane toggle, detachable &amp; dockable panes, NAS/SMB network support, and native dark mode." />
+  <meta name="keywords" content="Quad Explorer, 4 pane file explorer windows, multi pane file manager windows 11, QTTabBar alternative, dual pane explorer, NAS file manager windows, free windows file explorer" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ykapplab.github.io/en/quad-explorer.html" />
+  <link rel="alternate" hreflang="ko" href="https://ykapplab.github.io/quad-explorer/" />
+  <link rel="alternate" hreflang="en" href="https://ykapplab.github.io/en/quad-explorer.html" />
+  <link rel="icon" type="image/png" href="../quad-explorer/assets/images/quad-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quad Explorer — 4-Pane Windows File Manager (Free)" />
+  <meta property="og:description" content="Stop juggling 4 separate Explorer windows. Switch between 2-pane and 4-pane layouts with independent splitters, NAS support, and dark mode." />
+  <meta property="og:url" content="https://ykapplab.github.io/en/quad-explorer.html" />
+  <meta property="og:image" content="https://ykapplab.github.io/quad-explorer/assets/images/og-preview.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Quad Explorer",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "url": "https://ykapplab.github.io/en/quad-explorer.html",
+    "downloadUrl": "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.2/QuadExplorerSetup-1.0.2.exe",
+    "softwareVersion": "1.0.2",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "YK App Lab", "url": "https://ykapplab.github.io/en/" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: rgba(255,255,255,0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11,17,32,0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #fff; }
+    .btn-sm { background: var(--primary); color: #0b1120 !important; padding: 7px 14px; border-radius: 10px; font-weight: 800 !important; }
+
+    main { max-width: 1040px; margin: 0 auto; padding: 48px 20px 72px; }
+    .hero { text-align: center; margin-bottom: 40px; }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.14);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+    .hero p { margin: 16px auto 0; max-width: 660px; font-size: 16px; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #0b1120; }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-ghost { border: 1px solid var(--border); color: #fff; background: rgba(255,255,255,0.04); }
+
+    .shot-wrap {
+      margin: 36px 0 48px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .shot-wrap img { width: 100%; display: block; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 820px) { .features { grid-template-columns: 1fr; } }
+    .feat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .feat h3 { margin: 0 0 8px; font-size: 17px; }
+    .feat p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .download-box {
+      background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(30,41,59,0.9));
+      border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 22px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .download-box h2 { margin: 0 0 8px; font-size: 26px; }
+    .download-box p { margin: 0 0 20px; color: #cbd5e1; font-size: 14px; }
+    .meta-note { margin-top: 14px; font-size: 12px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: #7dd3fc; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="./quad-explorer.html" class="brand">
+        <img src="../quad-explorer/assets/images/quad-icon.png" alt="Quad Explorer logo" />
+        <span>Quad Explorer</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">All Apps</a>
+        <a href="../quad-explorer/">한국어</a>
+        <a href="#download" class="btn-sm">Download Free</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">Windows 10 / 11 (64-bit) · Free Desktop Utility</span>
+      <h1>Four File Explorers in One Clean Windows Workspace</h1>
+      <p>Stop alt-tabbing between cluttered Explorer windows. Organize local drives, external SSDs, and NAS network shares effortlessly with instant 2-pane &amp; 4-pane layouts.</p>
+      <div class="cta-row">
+        <a id="heroDownloadBtn" href="https://github.com/ykapplab/quad-explorer/releases/download/v1.0.2/QuadExplorerSetup-1.0.2.exe" class="btn btn-primary" data-download-cta>
+          ⬇ Download for Windows (<span class="qe-ver">v1.0.2</span>)
+        </a>
+        <a href="https://github.com/ykapplab/quad-explorer/releases" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          View GitHub Releases
+        </a>
+      </div>
+    </section>
+
+    <div class="shot-wrap">
+      <img src="../quad-explorer/assets/images/screen-quad-dark.png" alt="Quad Explorer 4-pane dark mode screenshot on Windows 11" />
+    </div>
+
+    <section class="features">
+      <div class="feat">
+        <h3>⚡ Instant 2-Pane &amp; 4-Pane Toggle</h3>
+        <p>Switch seamlessly between dual-pane and quad-pane layouts with independent horizontal &amp; vertical splitters that remember your proportions.</p>
+      </div>
+      <div class="feat">
+        <h3>🌐 Built-In NAS &amp; SMB Support</h3>
+        <p>Browse local folders and Synology/QNAP/SMB network paths side-by-side. Ideal for homelabs, video editors, and heavy file migrations.</p>
+      </div>
+      <div class="feat">
+        <h3>🪟 Detach, Dock &amp; Pin Folders</h3>
+        <p>Pop any pane out onto a second monitor, dock it back anytime, pin your frequent directories, and enjoy true Windows dark titlebars.</p>
+      </div>
+    </section>
+
+    <section class="download-box" id="download">
+      <h2>Upgrade Your Windows File Workflow Today</h2>
+      <p>Free for personal and daily productivity use. Built-in GitHub auto-update check keeps you on the latest release.</p>
+      <a id="bottomDownloadBtn" href="https://github.com/ykapplab/quad-explorer/releases/download/v1.0.2/QuadExplorerSetup-1.0.2.exe" class="btn btn-primary" data-download-cta>
+        ⬇ Download QuadExplorerSetup (<span class="qe-ver">v1.0.2</span>)
+      </a>
+      <div class="meta-note" id="releaseMeta">Windows 10 / 11 (64-bit) · Official GitHub Release Installer</div>
+    </section>
+  </main>
+
+  <footer>
+    © YK App Lab · <a href="./">YK App Lab EN</a> · <a href="../quad-explorer/privacy.html">Privacy Policy</a> · <a href="mailto:ykapp.lab@gmail.com">Feedback</a>
+  </footer>
+
+  <script>
+    fetch("../quad-explorer/version.json")
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !data.downloadUrl) return;
+        document.getElementById("heroDownloadBtn").href = data.downloadUrl;
+        document.getElementById("bottomDownloadBtn").href = data.downloadUrl;
+        document.querySelectorAll(".qe-ver").forEach(function (el) {
+          el.textContent = "v" + data.version;
+        });
+        const mb = data.fileSizeBytes ? (data.fileSizeBytes / 1048576).toFixed(1) + " MB · " : "";
+        document.getElementById("releaseMeta").textContent =
+          (data.minOs || "Windows 10 / 11 (64-bit)") + " · " + mb + "Released " + (data.releaseDate || "");
+      })
+      .catch(function () {});
+  </script>
+  <script src="../shared/growth.js" data-app="quad-explorer" defer></script>
+</body>
+</html>

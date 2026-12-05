@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10초 고민 태우기 — 무료 불멍·마음 정리 웹 체험 | 마음을 태우는 숲</title>
+  <meta name="description" content="오늘의 무거운 고민과 스트레스를 장작에 적어 모닥불에 태워 비워내세요. 서버에 전혀 저장되지 않는 100% 완전 휘발 감정 소각과 힐링 불멍 웹 체험판입니다." />
+  <meta name="keywords" content="고민 태우기, 불멍 사이트, 마음 정리, 스트레스 해소, 감정 쓰레기통, 모닥불 ASMR, 마음을 태우는 숲, 힐링 웹" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ykapplab.github.io/campfire/burn.html" />
+  <link rel="icon" type="image/png" href="./assets/images/play_store_icon_512.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="10초 고민 태우기 — 마음을 태우는 숲 무료 웹 체험" />
+  <meta property="og:description" content="무거운 마음을 장작에 적어 불꽃 속으로 비워내세요. 기록은 어디에도 남지 않고 재가 되어 사라집니다." />
+  <meta property="og:url" content="https://ykapplab.github.io/campfire/burn.html" />
+  <meta property="og:image" content="https://ykapplab.github.io/campfire/assets/images/feature_graphic_1024x500.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "마음을 태우는 숲 — 10초 고민 태우기 웹 체험",
+        "url": "https://ykapplab.github.io/campfire/burn.html",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ko-KR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "publisher": { "@type": "Organization", "name": "YK App Lab (와이케이앱랩)", "url": "https://ykapplab.github.io/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "여기에 적은 고민 내용은 서버에 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 입력하신 텍스트는 외부 서버로 전송되거나 브라우저에 저장되지 않으며, 모닥불에 던지는 순간 메모리에서 즉시 완전히 삭제(휘발)됩니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: rgba(20, 27, 40, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --ember: #f97316;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 25%, #1d1822 0%, #0b0f17 65%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    #emberCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 23, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .nav-links a.cta-mini {
+      background: linear-gradient(135deg, #f97316, #f59e0b);
+      color: #0b0f17;
+      font-weight: 800;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 18px 64px;
+    }
+    .hero { text-align: center; margin-bottom: 28px; }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(249, 115, 22, 0.16);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(25px, 4.5vw, 36px);
+      font-weight: 800;
+      word-break: keep-all;
+    }
+    .hero p {
+      margin: 10px auto 0;
+      max-width: 540px;
+      font-size: 14px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .fire-stage {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .fire-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .flame-orb {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, #f97316 45%, rgba(249, 115, 22, 0) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      animation: flicker 2.2s infinite ease-in-out;
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+    .flame-orb.blazing {
+      transform: scale(1.45);
+      filter: brightness(1.35);
+    }
+    @keyframes flicker {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .sound-toggle {
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sound-toggle.on {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: rgba(249, 115, 22, 0.5);
+      color: #fed7aa;
+    }
+
+    .log-box {
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .log-box.burning {
+      transform: translateY(-70px) scale(0.75);
+      opacity: 0;
+      filter: blur(8px) saturate(2);
+    }
+    textarea {
+      width: 100%;
+      min-height: 128px;
+      resize: vertical;
+      border-radius: 16px;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      padding: 16px;
+      font-size: 15px;
+      font-family: inherit;
+      line-height: 1.6;
+      outline: none;
+    }
+    textarea:focus { border-color: #f97316; box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2); }
+    textarea::placeholder { color: #64748b; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .privacy-note { font-size: 12px; color: #94a3b8; }
+    .btn-burn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f97316 0%, #f59e0b 100%);
+      color: #0b0f17;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.32);
+      transition: transform 0.15s ease;
+    }
+    .btn-burn:hover { transform: translateY(-1px); }
+    .btn-burn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .comfort-card {
+      display: none;
+      text-align: center;
+      padding: 20px 14px 6px;
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .comfort-card.show { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .friend-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
+      margin-bottom: 10px;
+    }
+    .comfort-msg {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: #fef3c7;
+      margin: 0 0 18px;
+      word-break: keep-all;
+    }
+    .btn-again {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .app-banner {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(30, 41, 59, 0.92));
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .app-banner h2 { margin: 0 0 6px; font-size: 19px; color: #fff; }
+    .app-banner p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+    .btn-store {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #f59e0b;
+      color: #0b0f17;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 24px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand">
+        <img src="./assets/images/play_store_icon_512.png" alt="마음을 태우는 숲 아이콘" />
+        <span>마음을 태우는 숲</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">앱 소개</a>
+        <a href="../en/campfire.html">EN</a>
+        <a href="../">전체 앱</a>
+        <a href="https://play.google.com/store/apps/details?id=com.campfire.mindforest" target="_blank" rel="noopener noreferrer" class="cta-mini">앱 무료 설치</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">100% 완전 휘발 · 서버 저장 0%</span>
+      <h1>오늘의 무거운 마음, 모닥불에 태워 비워내세요</h1>
+      <p>누구에게도 말하지 못한 고민이나 스트레스를 장작에 적어 던져보세요. 불꽃과 함께 흔적 없이 사라지고, 숲속 친구가 따뜻한 위로를 건넵니다.</p>
+    </section>
+
+    <section class="fire-stage" aria-label="고민 소각 체험">
+      <div class="fire-visual">
+        <div class="flame-orb" id="flameOrb" aria-hidden="true">🔥</div>
+        <button type="button" class="sound-toggle" id="soundToggle">🔇 모닥불 소리 켜기 (ASMR)</button>
+      </div>
+
+      <div class="log-box" id="logBox">
+        <textarea id="worryInput" maxlength="400" placeholder="예: 오늘 유독 지치고 아무것도 하기 싫어... (여기에 적은 글은 어디에도 저장되지 않습니다)"></textarea>
+        <div class="actions">
+          <span class="privacy-note">🔒 입력한 내용은 태우는 즉시 브라우저 메모리에서 완전 삭제됩니다.</span>
+          <button type="button" class="btn-burn" id="burnBtn">🔥 모닥불에 던져 태우기</button>
+        </div>
+      </div>
+
+      <div class="comfort-card" id="comfortCard">
+        <span class="friend-badge" id="friendBadge">🦊 숲속 여우의 위로</span>
+        <p class="comfort-msg" id="comfortMsg"></p>
+        <button type="button" class="btn-again" id="againBtn">다른 마음도 하나 더 비워내기</button>
+      </div>
+    </section>
+
+    <section class="app-banner">
+      <div>
+        <h2>더 깊은 멀티 레이어 모닥불 ASMR과 숲속 친구들을 앱에서 만나보세요</h2>
+        <p>배너·강제 전면 광고 없이 오직 평온함만 담았습니다. 한국어·영어·일본어 3개국어 지원.</p>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.campfire.mindforest" target="_blank" rel="noopener noreferrer" class="btn-store">
+        Google Play 무료 설치 →
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    © YK App Lab (와이케이앱랩) · <a href="./">마음을 태우는 숲 홈</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="../">스튜디오 포털</a>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Canvas rising embers
+      const canvas = document.getElementById("emberCanvas");
+      const ctx = canvas.getContext("2d");
+      let embers = [];
+      let burstBoost = 0;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function spawnEmber(fromCenter) {
+        return {
+          x: fromCenter ? canvas.width * 0.5 + (Math.random() - 0.5) * 140 : Math.random() * canvas.width,
+          y: fromCenter ? canvas.height * 0.45 + (Math.random() - 0.5) * 40 : canvas.height + 10,
+          r: Math.random() * 2.6 + 1,
+          vy: -(Math.random() * 1.3 + 0.5 + (fromCenter ? 1.8 : 0)),
+          vx: (Math.random() - 0.5) * 0.9,
+          alpha: Math.random() * 0.7 + 0.3,
+        };
+      }
+      for (let i = 0; i < 42; i++) embers.push(spawnEmber(false));
+
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (burstBoost > 0) {
+          for (let k = 0; k < 4; k++) embers.push(spawnEmber(true));
+          burstBoost--;
+        }
+        embers.forEach(function (e, idx) {
+          e.x += e.vx + Math.sin(e.y * 0.015) * 0.3;
+          e.y += e.vy;
+          e.alpha -= 0.004;
+          if (e.alpha <= 0 || e.y < -20) {
+            embers[idx] = spawnEmber(false);
+            return;
+          }
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(251, 146, 60, " + e.alpha.toFixed(2) + ")";
+          ctx.fill();
+        });
+        if (embers.length > 140) embers.length = 140;
+        requestAnimationFrame(tick);
+      }
+      tick();
+
+      // 2. Soft Web Audio API campfire noise
+      let audioCtx = null;
+      let noiseNode = null;
+      let gainNode = null;
+      let soundOn = false;
+      const soundToggle = document.getElementById("soundToggle");
+
+      function toggleSound() {
+        if (!soundOn) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) {
+            audioCtx = new AC();
+            const bufferSize = audioCtx.sampleRate * 2;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            let lastOut = 0;
+            for (let i = 0; i < bufferSize; i++) {
+              const white = Math.random() * 2 - 1;
+              data[i] = (lastOut + 0.02 * white) / 1.02;
+              lastOut = data[i];
+              if (Math.random() < 0.0008) data[i] += (Math.random() - 0.5) * 0.7;
+            }
+            noiseNode = audioCtx.createBufferSource();
+            noiseNode.buffer = buffer;
+            noiseNode.loop = true;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.value = 620;
+
+            gainNode = audioCtx.createGain();
+            gainNode.gain.value = 0.25;
+
+            noiseNode.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            noiseNode.start();
+          } else if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          if (gainNode) gainNode.gain.value = 0.25;
+          soundOn = true;
+          soundToggle.classList.add("on");
+          soundToggle.textContent = "🔊 모닥불 ASMR 재생 중";
+        } else {
+          if (gainNode) gainNode.gain.value = 0;
+          soundOn = false;
+          soundToggle.classList.remove("on");
+          soundToggle.textContent = "🔇 모닥불 소리 켜기 (ASMR)";
+        }
+      }
+      soundToggle.addEventListener("click", toggleSound);
+
+      // 3. Worry burn interaction
+      const COMFORTS = [
+        { friend: "🦊 숲속 여우의 위로", msg: "방금 태운 그 마음은 이제 재가 되어 밤하늘로 흩어졌어요. 오늘 하루도 버텨낸 당신, 정말 고생 많았어요." },
+        { friend: "🦉 밤 부엉이의 위로", msg: "모든 걸 오늘 다 해결하지 않아도 괜찮아요. 잠시 불빛만 바라보며 숨을 크게 한 번 내쉬어 보세요." },
+        { friend: "🦔 아기 고슴도치의 위로", msg: "마음이 뾰족해질 만큼 애썼다는 뜻이니까요. 이제 그 무거운 짐은 모닥불에 맡겨두고 편히 쉬어요." },
+        { friend: "🦌 숲속 사슴의 위로", msg: "흔들렸던 시간도 결국 당신을 단단하게 만들 거예요. 내일의 숲에는 분명 조금 더 가벼운 바람이 불 거예요." },
+        { friend: "✨ 반딧불이의 위로", msg: "아무도 몰라주는 것 같아도, 지금 이 순간 당신의 마음은 충분히 소중해요. 따뜻한 밤 보내세요." },
+      ];
+
+      const worryInput = document.getElementById("worryInput");
+      const burnBtn = document.getElementById("burnBtn");
+      const logBox = document.getElementById("logBox");
+      const flameOrb = document.getElementById("flameOrb");
+      const comfortCard = document.getElementById("comfortCard");
+      const friendBadge = document.getElementById("friendBadge");
+      const comfortMsg = document.getElementById("comfortMsg");
+
+      burnBtn.addEventListener("click", function () {
+        const text = worryInput.value.trim();
+        if (!text) {
+          worryInput.focus();
+          worryInput.placeholder = "태우고 싶은 마음이나 고민을 한 줄만 적어보세요...";
+          return;
+        }
+        burnBtn.disabled = true;
+        logBox.classList.add("burning");
+        flameOrb.classList.add("blazing");
+        burstBoost = 28;
+
+        if (typeof window.ykTrackEvent === "function") {
+          window.ykTrackEvent("campfire_web_burn", { char_length: text.length });
+        }
+
+        setTimeout(function () {
+          worryInput.value = "";
+          logBox.style.display = "none";
+          const pick = COMFORTS[Math.floor(Math.random() * COMFORTS.length)];
+          friendBadge.textContent = pick.friend;
+          comfortMsg.textContent = pick.msg;
+          comfortCard.classList.add("show");
+          flameOrb.classList.remove("blazing");
+        }, 950);
+      });
+
+      document.getElementById("againBtn").addEventListener("click", function () {
+        comfortCard.classList.remove("show");
+        logBox.style.display = "block";
+        requestAnimationFrame(function () {
+          logBox.classList.remove("burning");
+          burnBtn.disabled = false;
+          worryInput.focus();
+        });
+      });
+    })();
+  </script>
+  <script src="../shared/growth.js" data-app="campfire" defer></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YK App Lab — Indie Android &amp; Windows App Studio | Quad Explorer · RUN 3D · Campfire · DripMate</title>
+  <meta name="description" content="YK App Lab is an independent app studio crafting fast, privacy-first Android and Windows apps: Quad Explorer (4-pane Windows file manager), RUN 3D (3D terrain running tracker), Campfire: Mind Forest (healing ASMR), and DripMate (pour-over coffee timer)." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ykapplab.github.io/en/" />
+  <link rel="alternate" hreflang="ko" href="https://ykapplab.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://ykapplab.github.io/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://ykapplab.github.io/en/" />
+  <link rel="icon" type="image/png" href="../icons/logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="YK App Lab — Indie Android &amp; Windows App Studio" />
+  <meta property="og:description" content="Privacy-first, lightweight apps for Windows &amp; Android: Quad Explorer, RUN 3D, Campfire: Mind Forest, and DripMate." />
+  <meta property="og:url" content="https://ykapplab.github.io/en/" />
+  <meta property="og:image" content="https://ykapplab.github.io/icons/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 20px;
+      text-decoration: none;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: var(--primary); }
+    .lang-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 48px 20px 72px; }
+    .hero { text-align: center; max-width: 740px; margin: 0 auto 48px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin: 16px 0 0; font-size: 16px; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #93c5fd; }
+    .card-top { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .card-top img { width: 60px; height: 60px; border-radius: 16px; object-fit: cover; }
+    .plat {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .plat.win { background: #e0f2fe; color: #0369a1; }
+    .plat.and { background: #dcfce7; color: #15803d; }
+    .card h2 { margin: 0; font-size: 20px; font-weight: 800; }
+    .card p { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-sec { background: #f1f5f9; color: var(--text); }
+    .btn-sec:hover { background: #e2e8f0; }
+    .btn-pri { background: var(--primary); color: #fff; }
+    .btn-pri:hover { background: #1d4ed8; }
+    .btn-win { background: #0284c7; color: #fff; }
+    .btn-win:hover { background: #0369a1; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="./" class="brand">yk<span>app</span>lab</a>
+      <nav class="nav-links">
+        <a href="https://play.google.com/store/apps/developer?id=%EC%99%80%EC%9D%B4%EC%BC%80%EC%9D%B4%EC%95%B1%EB%9E%A9%28ykapp+Lab%29" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href="mailto:ykapp.lab@gmail.com">Support</a>
+        <a href="../" class="lang-pill">🇰🇷 한국어</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">INDEPENDENT APP STUDIO · WINDOWS &amp; ANDROID</span>
+      <h1>Lightweight, Privacy-First Apps Built for Everyday Joy</h1>
+      <p>We craft focused utilities and mindful lifestyle apps with zero bloat—from a 4-pane Windows file explorer to 3D terrain running replays and ad-free campfire ASMR.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img src="../icons/quad-explorer.png" alt="Quad Explorer icon" />
+            <div>
+              <span class="plat win">Windows 10 / 11 · Free</span>
+              <h2>Quad Explorer</h2>
+            </div>
+          </div>
+          <p>A fast 2-pane &amp; 4-pane Windows file manager with detachable/dockable panes, pinned addresses, NAS network support, and native dark mode.</p>
+        </div>
+        <div class="btn-row">
+          <a href="./quad-explorer.html" class="btn btn-sec">Learn More</a>
+          <a href="./quad-explorer.html#download" class="btn btn-win">Free Download</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img src="../icons/run3d.png" alt="RUN 3D icon" />
+            <div>
+              <span class="plat and">Android · Health &amp; Fitness</span>
+              <h2>RUN 3D</h2>
+            </div>
+          </div>
+          <p>Replay your GPS running routes and elevation changes on an OpenGL ES 3D terrain map in 1st-person, 3rd-person, or aerial flyover views.</p>
+        </div>
+        <div class="btn-row">
+          <a href="./run3d.html" class="btn btn-sec">Learn More</a>
+          <a href="https://play.google.com/store/apps/details?id=com.run3d.app" target="_blank" rel="noopener noreferrer" class="btn btn-pri">Google Play</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img src="../icons/campfire.png" alt="Campfire: Mind Forest icon" />
+            <div>
+              <span class="plat and">Android · EN / JA / KO</span>
+              <h2>Campfire: Mind Forest</h2>
+            </div>
+          </div>
+          <p>Write heavy thoughts on a wooden log and burn them away forever (100% ephemeral). Enjoy multi-layer campfire ASMR with zero banner or forced ads.</p>
+        </div>
+        <div class="btn-row">
+          <a href="./campfire.html" class="btn btn-sec">Learn More</a>
+          <a href="https://play.google.com/store/apps/details?id=com.campfire.mindforest" target="_blank" rel="noopener noreferrer" class="btn btn-pri">Google Play</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img src="../icons/dripmate.png" alt="DripMate icon" />
+            <div>
+              <span class="plat and">Android · Home Cafe</span>
+              <h2>DripMate</h2>
+            </div>
+          </div>
+          <p>Smart pour-over coffee timer and golden-ratio recipe calculator for V60, Kalita, and iced pour-over with over-extraction alerts and cafe ASMR.</p>
+        </div>
+        <div class="btn-row">
+          <a href="../dripmate/calculator.html" class="btn btn-sec">Web Calculator</a>
+          <a href="https://play.google.com/store/apps/details?id=com.dripmate.app" target="_blank" rel="noopener noreferrer" class="btn btn-pri">Google Play</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    © YK App Lab · Contact: <a href="mailto:ykapp.lab@gmail.com">ykapp.lab@gmail.com</a> · <a href="../">Korean Portal (한국어)</a>
+  </footer>
+
+  <script src="../shared/growth.js" data-app="portal" defer></script>
+</body>
+</html>
