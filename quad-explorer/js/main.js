@@ -12,12 +12,12 @@
   const toastEl = document.getElementById("toast");
 
   let releaseMeta = {
-    version: "1.0.2",
-    releaseDate: "2026-12-05",
-    downloadUrl: "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.2/QuadExplorerSetup-1.0.2.exe",
-    fileName: "QuadExplorerSetup-1.0.2.exe",
-    fileSizeBytes: 52174656,
-    sha256: "7fd02aa4c38d901dcf4019a5dafea8f1b921180e33d0564aee22e93f3ea8739e"
+    version: "1.0.3",
+    releaseDate: "2026-12-06",
+    downloadUrl: "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.3/QuadExplorerSetup-1.0.3.exe",
+    fileName: "QuadExplorerSetup-1.0.3.exe",
+    fileSizeBytes: 52170945,
+    sha256: "5793ce1d177de76749161a4940c4e4625a5b40b0d6d1e36c5886e54fa9dcde0a"
   };
 
   function showToast(msg) {
@@ -199,7 +199,7 @@
 
   function syncModalMetadata() {
     if (modalVersionEl) modalVersionEl.textContent = `v${releaseMeta.version} (${releaseMeta.releaseDate})`;
-    if (modalFileNameEl) modalFileNameEl.textContent = releaseMeta.fileName || "QuadExplorerSetup-1.0.2.exe";
+    if (modalFileNameEl) modalFileNameEl.textContent = releaseMeta.fileName || "QuadExplorerSetup-1.0.3.exe";
     if (modalFileSizeEl) modalFileSizeEl.textContent = formatBytes(releaseMeta.fileSizeBytes);
     if (modalShaEl) modalShaEl.textContent = releaseMeta.sha256 || "배포 패키지 준비 중";
 
