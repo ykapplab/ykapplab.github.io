@@ -16,7 +16,7 @@
     {
       ga4Id: "G-B9PM1Z79FM", // Google Analytics 4 측정 ID (YK App Lab Portal)
       clarityId: "zo52fcjaqs", // Microsoft Clarity 프로젝트 ID (YK App Lab)
-      sponsorUrl: "", // 예: "https://buymeacoffee.com/ykapplab"
+      sponsorUrl: "https://buymeacoffee.com/ykapplab", // Buy Me a Coffee 공식 후원 페이지
       sponsorLabel: "개발자 커피 한 잔 후원하기",
     },
     window.YKAPPLAB_GROWTH_CONFIG || {}
