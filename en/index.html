@@ -76,6 +76,23 @@
       font-size: 12px;
       font-weight: 700;
     }
+    @media (max-width: 640px) {
+      .nav-wrap {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 16px;
+        gap: 10px;
+      }
+      .nav-links {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        font-size: 12.5px;
+      }
+      .nav-links a { white-space: nowrap; }
+    }
 
     main { max-width: 1080px; margin: 0 auto; padding: 48px 20px 72px; }
     .hero { text-align: center; max-width: 740px; margin: 0 auto 48px; }
