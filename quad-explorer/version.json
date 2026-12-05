@@ -1,10 +1,10 @@
 {
-    "version":  "1.0.2",
-    "releaseDate":  "2026-12-05",
-    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.2/QuadExplorerSetup-1.0.2.exe",
-    "fileName":  "QuadExplorerSetup-1.0.2.exe",
-    "fileSizeBytes":  52174656,
-    "sha256":  "7fd02aa4c38d901dcf4019a5dafea8f1b921180e33d0564aee22e93f3ea8739e",
+    "version":  "1.0.3",
+    "releaseDate":  "2026-12-06",
+    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.3/QuadExplorerSetup-1.0.3.exe",
+    "fileName":  "QuadExplorerSetup-1.0.3.exe",
+    "fileSizeBytes":  52170945,
+    "sha256":  "5793ce1d177de76749161a4940c4e4625a5b40b0d6d1e36c5886e54fa9dcde0a",
     "minOs":  "Windows 10 / 11 (64-bit)",
-    "releaseNotes":  "실행 시 GitHub 새 버전 자동 업데이트, 고화질 풀사이즈 앱 아이콘 개선, 분할 창별 7종 보기 옵션 및 마지막 설정 기억 기능 추가"
+    "releaseNotes":  "드라이브 드롭다운 빠른 폴더 이동 오류 수정, 즐겨찾기 추가·삭제 및 사용자 폴더 경로 지정, 숨김 파일 표시(Ctrl+H), 창 분리/도킹 실시간 감시 복구 및 클립보드·업데이트 안정성 개선"
 }
