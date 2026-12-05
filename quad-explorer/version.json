@@ -1,10 +1,10 @@
 {
-    "version":  "1.0.1",
-    "releaseDate":  "2026-12-02",
-    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.1/QuadExplorerSetup-1.0.1.exe",
-    "fileName":  "QuadExplorerSetup-1.0.1.exe",
-    "fileSizeBytes":  51687259,
-    "sha256":  "f7053fa14b266d7d8bc8136bfb94d7cf3e72ea1dd5d77e99d4ff76aa5b845eaf",
+    "version":  "1.0.2",
+    "releaseDate":  "2026-12-05",
+    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.2/QuadExplorerSetup-1.0.2.exe",
+    "fileName":  "QuadExplorerSetup-1.0.2.exe",
+    "fileSizeBytes":  52174656,
+    "sha256":  "7fd02aa4c38d901dcf4019a5dafea8f1b921180e33d0564aee22e93f3ea8739e",
     "minOs":  "Windows 10 / 11 (64-bit)",
-    "releaseNotes":  "Windows 11 Fluent 3D 고품질 앱 아이콘 업그레이드 및 탐색기 컬럼(이름·수정한 날짜·유형·크기) 너비 조절·자동 저장 기능 추가"
+    "releaseNotes":  "실행 시 GitHub 새 버전 자동 업데이트, 고화질 풀사이즈 앱 아이콘 개선, 분할 창별 7종 보기 옵션 및 마지막 설정 기억 기능 추가"
 }
