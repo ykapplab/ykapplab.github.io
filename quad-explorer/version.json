@@ -1,10 +1,10 @@
 {
-    "version":  "1.0.3",
+    "version":  "1.0.4",
     "releaseDate":  "2026-12-06",
-    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.3/QuadExplorerSetup-1.0.3.exe",
-    "fileName":  "QuadExplorerSetup-1.0.3.exe",
-    "fileSizeBytes":  52170945,
-    "sha256":  "5793ce1d177de76749161a4940c4e4625a5b40b0d6d1e36c5886e54fa9dcde0a",
+    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.4/QuadExplorerSetup-1.0.4.exe",
+    "fileName":  "QuadExplorerSetup-1.0.4.exe",
+    "fileSizeBytes":  52177326,
+    "sha256":  "7ffa115458b43400cce34d1b57dd952f059887f95ba568a25c485ddcf2ed1c06",
     "minOs":  "Windows 10 / 11 (64-bit)",
-    "releaseNotes":  "드라이브 드롭다운 빠른 폴더 이동 오류 수정, 즐겨찾기 추가·삭제 및 사용자 폴더 경로 지정, 숨김 파일 표시(Ctrl+H), 창 분리/도킹 실시간 감시 복구 및 클립보드·업데이트 안정성 개선"
+    "releaseNotes":  "패널별 멀티 탭 기능 추가(Ctrl+T 새 탭, Ctrl+W 닫기, Ctrl+Tab 전환, 새 탭에서 열기 및 탭 상태 저장), 사진·동영상·PDF 고화질 썸네일 미리보기 및 동영상 재생 배지 지원"
 }
