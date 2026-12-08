@@ -1,10 +1,10 @@
 {
-    "version":  "1.0.5",
-    "releaseDate":  "2026-12-06",
-    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.5/QuadExplorerSetup-1.0.5.exe",
-    "fileName":  "QuadExplorerSetup-1.0.5.exe",
-    "fileSizeBytes":  52180768,
-    "sha256":  "a30293785d1df0e6d4c5347ef0753e9c2d501a2932da7b9637f4e1034962bf19",
+    "version":  "1.0.6",
+    "releaseDate":  "2026-12-08",
+    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.6/QuadExplorerSetup-1.0.6.exe",
+    "fileName":  "QuadExplorerSetup-1.0.6.exe",
+    "fileSizeBytes":  52180598,
+    "sha256":  "543641408c56b4feb80dde28a26e6b851671e3a92608ac6e1bddf9e8392794d9",
     "minOs":  "Windows 10 / 11 (64-bit)",
-    "releaseNotes":  "멀티 탭 전환 및 탭별 주소 고정(Pin) 시 다른 탭 경로·상태가 덮어씌워지던 버그 수정"
+    "releaseNotes":  "파일 복사/삭제 안정성 강화, 우클릭 메뉴·탭 전환·스플리터 드래그·자동 업데이트 무결성 및 라이트 테마 UI/키보드 버그 수정"
 }
