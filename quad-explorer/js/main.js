@@ -12,12 +12,12 @@
   const toastEl = document.getElementById("toast");
 
   let releaseMeta = {
-    version: "1.0.5",
-    releaseDate: "2026-12-06",
-    downloadUrl: "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.5/QuadExplorerSetup-1.0.5.exe",
-    fileName: "QuadExplorerSetup-1.0.5.exe",
-    fileSizeBytes: 52180768,
-    sha256: "a30293785d1df0e6d4c5347ef0753e9c2d501a2932da7b9637f4e1034962bf19"
+    version: "1.0.6",
+    releaseDate: "2026-12-08",
+    downloadUrl: "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.6/QuadExplorerSetup-1.0.6.exe",
+    fileName: "QuadExplorerSetup-1.0.6.exe",
+    fileSizeBytes: 52180598,
+    sha256: "543641408c56b4feb80dde28a26e6b851671e3a92608ac6e1bddf9e8392794d9"
   };
 
   function showToast(msg) {
@@ -198,8 +198,18 @@
   }
 
   function syncModalMetadata() {
-    if (modalVersionEl) modalVersionEl.textContent = `v${releaseMeta.version} (${releaseMeta.releaseDate})`;
-    if (modalFileNameEl) modalFileNameEl.textContent = releaseMeta.fileName || "QuadExplorerSetup-1.0.5.exe";
+    const verLabel = `v${releaseMeta.version}`;
+    const fileLabel = releaseMeta.fileName || `QuadExplorerSetup-${releaseMeta.version}.exe`;
+
+    document.querySelectorAll(".qe-ver").forEach((el) => {
+      el.textContent = verLabel;
+    });
+    document.querySelectorAll(".qe-filename").forEach((el) => {
+      el.textContent = fileLabel;
+    });
+
+    if (modalVersionEl) modalVersionEl.textContent = `${verLabel} (${releaseMeta.releaseDate})`;
+    if (modalFileNameEl) modalFileNameEl.textContent = fileLabel;
     if (modalFileSizeEl) modalFileSizeEl.textContent = formatBytes(releaseMeta.fileSizeBytes);
     if (modalShaEl) modalShaEl.textContent = releaseMeta.sha256 || "배포 패키지 준비 중";
 
