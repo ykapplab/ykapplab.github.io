@@ -1,10 +1,10 @@
 {
-    "version":  "1.0.7",
+    "version":  "1.0.8",
     "releaseDate":  "2026-12-10",
-    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.7/QuadExplorerSetup-1.0.7.exe",
-    "fileName":  "QuadExplorerSetup-1.0.7.exe",
-    "fileSizeBytes":  52179335,
-    "sha256":  "318b4057ee28044da8f3cc657078c279c9e4d9c8712c81ea105609a5cc154f2a",
+    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.8/QuadExplorerSetup-1.0.8.exe",
+    "fileName":  "QuadExplorerSetup-1.0.8.exe",
+    "fileSizeBytes":  52185594,
+    "sha256":  "3e44ca6bac56a50a500e50e2b9ef17ec7a946d9c57121f40b355570192890604",
     "minOs":  "Windows 10 / 11 (64-bit)",
-    "releaseNotes":  "자동 업데이트 종료 오류 수정, 심볼릭 링크/정션 안전 처리, 파일 충돌·드래그 앤 드롭·NAS 연결 안정화 및 썸네일/메모리 성능 개선"
+    "releaseNotes":  "v1.0.7 시작 시 설정 저장 재귀 호출로 인한 앱 실행 불가 오류(StackOverflowException) 긴급 수정"
 }
