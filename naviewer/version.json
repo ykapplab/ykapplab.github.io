@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "releaseDate": "2026-12-12",
+  "downloadUrl": "https://github.com/ykapplab/NaViewer/releases/download/v1.0.0/NaViewer-1.0.0-setup.exe",
+  "fileName": "NaViewer-1.0.0-setup.exe",
+  "fileSizeBytes": 95605939,
+  "sha256": "8fbb68c97700a57f3046e008f1f60bd6d3d57dcf26d7cbcc452e6c578ab416ef",
+  "minOs": "Windows 10 / 11 (64-bit)",
+  "releaseNotes": "NaViewer v1.0.0 최초 공식 릴리스 - NAS 트리 3단 분할 사진/동영상 뷰어 및 자동 업데이트 지원"
+}

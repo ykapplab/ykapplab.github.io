@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaViewer — Free 3-Pane NAS Photo &amp; Video Viewer for Windows | YK App Lab</title>
+  <meta name="description" content="Browse NAS network drives and UNC shares (\\NAS\photo) effortlessly with a 3-pane folder tree, fast cached thumbnail grid, smooth 4K video streaming, EXIF/GPS inspector, side-by-side compare, and built-in auto-updates." />
+  <meta name="keywords" content="NaViewer, NAS photo viewer windows, 3 pane image viewer, Windows video viewer, EXIF viewer, Synology photo browser, free windows photo viewer, YK App Lab" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ykapplab.github.io/en/naviewer.html" />
+  <link rel="alternate" hreflang="ko" href="https://ykapplab.github.io/naviewer/" />
+  <link rel="alternate" hreflang="en" href="https://ykapplab.github.io/en/naviewer.html" />
+  <link rel="icon" type="image/png" href="../naviewer/assets/images/naviewer-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NaViewer — 3-Pane NAS Photo &amp; Video Viewer for Windows (Free)" />
+  <meta property="og:description" content="Fast 3-pane folder tree, disk-cached thumbnails, 4K Range video streaming, EXIF panel, 2-up photo comparison, and built-in auto-updates." />
+  <meta property="og:url" content="https://ykapplab.github.io/en/naviewer.html" />
+  <meta property="og:image" content="https://ykapplab.github.io/icons/naviewer.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NaViewer",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "MultimediaApplication",
+    "url": "https://ykapplab.github.io/en/naviewer.html",
+    "downloadUrl": "https://github.com/ykapplab/NaViewer/releases/latest",
+    "softwareVersion": "1.0.0",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "YK App Lab", "url": "https://ykapplab.github.io/en/" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: rgba(255,255,255,0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11,17,32,0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #fff; }
+    .btn-sm { background: var(--primary); color: #0b1120 !important; padding: 7px 14px; border-radius: 10px; font-weight: 800 !important; }
+    main { max-width: 1040px; margin: 0 auto; padding: 48px 20px 72px; }
+    .hero { text-align: center; margin-bottom: 44px; }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.14);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; }
+    .hero p { margin: 16px auto 0; max-width: 660px; font-size: 16px; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #0b1120; }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-ghost { border: 1px solid var(--border); color: #fff; background: rgba(255,255,255,0.04); }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+    @media (max-width: 820px) { .features { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .dl-box {
+      margin-top: 48px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(15,23,42,0.9));
+      border: 1px solid rgba(56,189,248,0.28);
+      border-radius: 22px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .dl-box h2 { margin: 0 0 8px; font-size: 24px; }
+    .dl-box p { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="./" class="brand">
+        <img src="../naviewer/assets/images/naviewer-icon.png" alt="NaViewer icon" />
+        <span>NaViewer</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">All Apps</a>
+        <a href="../naviewer/">🇰🇷 한국어</a>
+        <a href="../naviewer/privacy.html">Privacy</a>
+        <a href="#download" class="btn-sm">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">WINDOWS 10 / 11 (64-BIT) · FREE · AUTO-UPDATE</span>
+      <h1>Browse NAS Photos &amp; Videos<br />in One Fast 3-Pane Viewer</h1>
+      <p>
+        NaViewer combines a NAS-ready folder tree, disk-cached thumbnail grid, smooth 4K video Range streaming, EXIF/GPS details, and side-by-side comparison in a clean Windows desktop app.
+      </p>
+      <div class="cta-row">
+        <a id="heroDlBtn" href="https://github.com/ykapplab/NaViewer/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Download for Windows (<span class="nv-ver">v1.0.0</span>)
+        </a>
+        <a href="../naviewer/" class="btn btn-ghost">Korean Page (한국어)</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="card">
+        <h3>NAS &amp; UNC Path Support</h3>
+        <p>Auto-detects mapped Windows network drives (Z:\) and lets you add direct UNC paths like \\NAS\photo or \\192.168.0.10\media.</p>
+      </div>
+      <div class="card">
+        <h3>3-Pane Resizable Layout</h3>
+        <p>Navigate folders, browse cached thumbnails, and inspect full-resolution photos or videos side by side without switching windows.</p>
+      </div>
+      <div class="card">
+        <h3>Fast Disk Thumbnail Cache</h3>
+        <p>Windows native thumbnail generation with local disk caching and lazy loading keeps large NAS folders snappy.</p>
+      </div>
+      <div class="card">
+        <h3>4K Video Range Streaming</h3>
+        <p>Stream MP4, MOV, and WebM videos directly from NAS shares with instant seeking, plus cursor-centered zoom and 90° rotation for images.</p>
+      </div>
+      <div class="card">
+        <h3>EXIF Inspector &amp; 2-Up Compare</h3>
+        <p>View camera, lens, aperture, shutter speed, ISO, and GPS metadata, or select two photos to compare focus and framing side by side.</p>
+      </div>
+      <div class="card">
+        <h3>Built-in Auto-Updater</h3>
+        <p>Automatically checks GitHub Releases on launch and lets you download and install the latest Windows version with one click.</p>
+      </div>
+    </section>
+
+    <section class="dl-box" id="download">
+      <h2>Download NaViewer (<span class="nv-ver">v1.0.0</span>)</h2>
+      <p>Windows 10 / 11 (64-bit) · Free · 100% Local-First · Zero Telemetry &amp; No Ads</p>
+      <a id="bottomDlBtn" href="https://github.com/ykapplab/NaViewer/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Download Windows Installer (.exe)
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <a href="./">YK App Lab</a> · <a href="../naviewer/privacy.html">Privacy Policy</a> · <a href="mailto:ykapp.lab@gmail.com">ykapp.lab@gmail.com</a></p>
+  </footer>
+
+  <script>
+    (() => {
+      const heroBtn = document.getElementById("heroDlBtn");
+      const bottomBtn = document.getElementById("bottomDlBtn");
+      const applyRelease = (ver, url) => {
+        if (ver) document.querySelectorAll(".nv-ver").forEach((el) => (el.textContent = "v" + String(ver).replace(/^v/i, "")));
+        if (url) {
+          if (heroBtn) heroBtn.href = url;
+          if (bottomBtn) bottomBtn.href = url;
+        }
+      };
+      fetch("../naviewer/version.json", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d) applyRelease(d.version, d.downloadUrl); })
+        .catch(() => {})
+        .finally(() => {
+          fetch("https://api.github.com/repos/ykapplab/NaViewer/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((gh) => {
+              if (!gh || !gh.tag_name || !Array.isArray(gh.assets)) return;
+              const asset = gh.assets.find((a) => /setup\.exe$/i.test(a.name)) || gh.assets.find((a) => /\.exe$/i.test(a.name));
+              if (asset) applyRelease(gh.tag_name, asset.browser_download_url);
+            })
+            .catch(() => {});
+        });
+    })();
+  </script>
+</body>
+</html>
