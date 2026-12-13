@@ -1,10 +1,10 @@
 {
-    "version":  "1.0.8",
-    "releaseDate":  "2026-12-10",
-    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.0.8/QuadExplorerSetup-1.0.8.exe",
-    "fileName":  "QuadExplorerSetup-1.0.8.exe",
-    "fileSizeBytes":  52185594,
-    "sha256":  "3e44ca6bac56a50a500e50e2b9ef17ec7a946d9c57121f40b355570192890604",
+    "version":  "1.1.0",
+    "releaseDate":  "2026-12-13",
+    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.1.0/QuadExplorerSetup-1.1.0.exe",
+    "fileName":  "QuadExplorerSetup-1.1.0.exe",
+    "fileSizeBytes":  52211180,
+    "sha256":  "5182ee7f443b89cc00b7405a73abc64f6fd27db881201b2914534348f240f8fc",
     "minOs":  "Windows 10 / 11 (64-bit)",
-    "releaseNotes":  "v1.0.7 시작 시 설정 저장 재귀 호출로 인한 앱 실행 불가 오류(StackOverflowException) 긴급 수정"
+    "releaseNotes":  "워크스페이스 프리셋, 창 간 폴더 비교, 브레드크럼 주소창·자동완성, Space 빠른 미리보기, 다중 파일 일괄 이름 바꾸기, ZIP 압축/풀기, 실행 취소(Ctrl+Z), 폴더 용량 계산, 하위 폴더 검색, 아이콘/타일 가상화 및 드래그 앤 드롭 강화"
 }
