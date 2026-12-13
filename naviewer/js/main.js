@@ -12,12 +12,12 @@
   const GITHUB_LATEST_API = "https://api.github.com/repos/ykapplab/NaViewer/releases/latest";
 
   let releaseMeta = {
-    version: "1.0.0",
-    releaseDate: "2026-12-12",
-    downloadUrl: "https://github.com/ykapplab/NaViewer/releases/download/v1.0.0/NaViewer-1.0.0-setup.exe",
-    fileName: "NaViewer-1.0.0-setup.exe",
-    fileSizeBytes: 95605872,
-    sha256: ""
+    version: "1.1.3",
+    releaseDate: "2026-12-13",
+    downloadUrl: "https://github.com/ykapplab/NaViewer/releases/download/v1.1.3/NaViewer-1.1.3-setup.exe",
+    fileName: "NaViewer-1.1.3-setup.exe",
+    fileSizeBytes: 95621443,
+    sha256: "8f62617dc37501ad65db3a409273a55936236fd6fca74ecd13db512ced3ddab7"
   };
 
   function showToast(msg) {
@@ -103,26 +103,26 @@
   const SAMPLE_MEDIA = {
     sunset: {
       name: "IMG_4821_Jeju_Sunset.jpg",
-      meta: "6000 × 4000 · 8.4 MB · Sony A7 IV",
-      bg: "linear-gradient(135deg, #0f172a 0%, #7c2d12 42%, #f97316 78%, #fde047 100%)",
+      meta: "6000 × 4000 · 8.4 MB · Sony A7 IV · ★5",
+      bg: "url('assets/images/sample-jeju-sunset.jpg') center / cover no-repeat",
       exif: { camera: "ILCE-7M4", lens: "FE 35mm F1.4 GM", exposure: "f/2.0 · 1/1000s · ISO 100", date: "2026-11-18 17:42" }
     },
     forest: {
       name: "DSC_1094_Hallasan_Mist.jpg",
-      meta: "5472 × 3648 · 6.9 MB · Canon R6 II",
-      bg: "linear-gradient(135deg, #052e16 0%, #065f46 45%, #0d9488 80%, #99f6e4 100%)",
+      meta: "5472 × 3648 · 6.9 MB · Canon R6 II · ★4",
+      bg: "url('assets/images/sample-hallasan.jpg') center / cover no-repeat",
       exif: { camera: "EOS R6m2", lens: "RF 24-70mm F2.8L", exposure: "f/4.0 · 1/250s · ISO 400", date: "2026-11-19 08:15" }
     },
     video: {
       name: "MOV_2026_Night_Drive.mp4",
       meta: "3840 × 2160 (4K 60fps) · 142.8 MB · Range Stream",
-      bg: "linear-gradient(135deg, #09090b 0%, #1e1b4b 45%, #2563eb 80%, #38bdf8 100%)",
+      bg: "url('assets/images/sample-night-drive.jpg') center / cover no-repeat",
       exif: { camera: "iPhone 16 Pro", lens: "24mm Main · HEVC", exposure: "4K 60fps · 00:48", date: "2026-11-20 21:05" }
     },
     cafe: {
       name: "IMG_5012_Drip_Coffee.jpg",
-      meta: "4032 × 3024 · 4.2 MB · Fujifilm X-T5",
-      bg: "linear-gradient(135deg, #1c1917 0%, #78350f 48%, #d97706 82%, #fef3c7 100%)",
+      meta: "4032 × 3024 · 4.2 MB · Fujifilm X-T5 · ★5",
+      bg: "url('assets/images/sample-drip-coffee.jpg') center / cover no-repeat",
       exif: { camera: "X-T5", lens: "XF 23mm F1.4 R LM", exposure: "f/1.8 · 1/125s · ISO 320", date: "2026-11-21 10:30" }
     }
   };

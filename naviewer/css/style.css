@@ -1668,6 +1668,9 @@ kbd {
   display: flex;
   align-items: flex-end;
   padding: 4px 5px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .nv-thumb:hover {
@@ -1724,6 +1727,9 @@ kbd {
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.08);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .nv-viewer-overlay {
@@ -1824,6 +1830,9 @@ kbd {
   align-items: flex-end;
   padding: 8px;
   border: 1px solid rgba(255, 255, 255, 0.14);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 @media (max-width: 900px) {
