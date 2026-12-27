@@ -89,76 +89,80 @@
     revealEls.forEach((el) => el.classList.add("visible"));
   }
 
-  // Interactive Season & Action Preview (#demo)
-  const demoStage = document.getElementById("starDemoStage");
+  // Real App Screenshot Tabs & Lightbox (#demo + Hero)
+  const showcaseImg = document.getElementById("showcaseScreenImg");
+  const showcaseTrigger = document.getElementById("showcaseTrigger");
   const demoCaption = document.getElementById("demoCaption");
-  const demoParticleLayer = document.getElementById("starDemoParticles");
-  const demoBubbleBoy = document.getElementById("demoBubbleBoy");
-  const demoBubbleGirl = document.getElementById("demoBubbleGirl");
-  const demoSeasonBadge = document.getElementById("demoSeasonBadge");
-  const seasonTabs = document.querySelectorAll("[data-season-tab]");
+  const screenTabs = document.querySelectorAll("[data-screen-tab]");
+  const openCurrentLightboxBtn = document.getElementById("openCurrentLightboxBtn");
 
-  const SEASON_CONFIG = {
-    spring: {
-      badge: "🌸 봄 — 벚꽃 · 베이지 & 핑크 가디건",
-      boyCoat: "#D4C0A6",
-      girlCoat: "#F6BCCA",
-      boyText: "오늘 날씨 좋다!",
-      girlText: "같이 걸을까? ♥",
-      particle: "🌸",
-      caption: "봄 테마: 베이지·핑크 가디건과 리본 스타일에 맞춰 벚꽃잎이 은은하게 흩날리며 창 테두리 위를 산책합니다."
-    },
-    summer: {
-      badge: "☀️ 여름 — 스카이 반팔셔츠 & 포니테일 원피스",
-      boyCoat: "#8EBCE4",
-      girlCoat: "#98C6EA",
-      boyText: "잠깐 쉬어가자!",
-      girlText: "시원한 커피 어때? ♥",
-      particle: "✨",
-      caption: "여름 테마: 산뜻한 반팔 셔츠와 포니테일 원피스 조합으로 작업 중 소소한 활력을 더해줍니다."
-    },
-    autumn: {
-      badge: "🍂 가을 — 네이비 & 카멜 트렌치 코트",
-      boyCoat: "#3A4A66",
-      girlCoat: "#D6B290",
-      boyText: "오늘도 수고했어",
-      girlText: "토닥토닥 ♥",
-      particle: "🍁",
-      caption: "가을 테마: 클래식한 트렌치 코트 차림으로 낙엽이 떨어지는 창 위에서 만나 토닥이며 안아줍니다."
-    },
-    winter: {
-      badge: "❄️ 겨울 — 코트 & 머플러 · 베레모 · 산타 에디션",
-      boyCoat: "#444852",
-      girlCoat: "#F6F0E8",
-      boyText: "따뜻하게 입어!",
-      girlText: "눈 온다 ♥",
-      particle: "❄️",
-      caption: "겨울 테마: 목도리·비니·베레모 차림과 눈송이 파티클, 그리고 스페셜 산타 에디션까지 자유롭게 조합할 수 있습니다."
-    }
-  };
+  const lightbox = document.getElementById("screenLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
 
-  function applySeasonPreview(key) {
-    const cfg = SEASON_CONFIG[key];
-    if (!cfg) return;
-    seasonTabs.forEach((t) => t.classList.toggle("active", t.getAttribute("data-season-tab") === key));
-    if (demoStage) {
-      demoStage.style.setProperty("--boy-coat", cfg.boyCoat);
-      demoStage.style.setProperty("--girl-coat", cfg.girlCoat);
-      demoStage.setAttribute("data-season", key);
-    }
-    if (demoSeasonBadge) demoSeasonBadge.textContent = cfg.badge;
-    if (demoBubbleBoy) demoBubbleBoy.textContent = cfg.boyText;
-    if (demoBubbleGirl) demoBubbleGirl.textContent = cfg.girlText;
-    if (demoCaption) demoCaption.textContent = cfg.caption;
-    if (demoParticleLayer) {
-      demoParticleLayer.querySelectorAll(".sa-particle").forEach((p) => {
-        p.textContent = cfg.particle;
-      });
-    }
+  function openLightbox(src, caption) {
+    if (!lightbox || !lightboxImg || !src) return;
+    lightboxImg.src = src;
+    if (lightboxCaption) lightboxCaption.textContent = caption || "";
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
   }
 
-  seasonTabs.forEach((tab) => {
-    tab.addEventListener("click", () => applySeasonPreview(tab.getAttribute("data-season-tab")));
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+  }
+
+  screenTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const src = tab.getAttribute("data-src") || "";
+      const caption = tab.getAttribute("data-caption") || "";
+      screenTabs.forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      if (showcaseImg && src) showcaseImg.src = src;
+      if (showcaseTrigger && src) {
+        showcaseTrigger.setAttribute("data-lightbox-src", src);
+        showcaseTrigger.setAttribute("data-lightbox-caption", caption);
+      }
+      if (demoCaption) demoCaption.textContent = caption;
+    });
+  });
+
+  document.querySelectorAll(".zoomable-screen").forEach((el) => {
+    const trigger = () => {
+      openLightbox(
+        el.getAttribute("data-lightbox-src"),
+        el.getAttribute("data-lightbox-caption")
+      );
+    };
+    el.addEventListener("click", trigger);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        trigger();
+      }
+    });
+  });
+
+  if (openCurrentLightboxBtn && showcaseTrigger) {
+    openCurrentLightboxBtn.addEventListener("click", () => {
+      openLightbox(
+        showcaseTrigger.getAttribute("data-lightbox-src"),
+        showcaseTrigger.getAttribute("data-lightbox-caption")
+      );
+    });
+  }
+
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
   });
 
   // FAQ Accordion
