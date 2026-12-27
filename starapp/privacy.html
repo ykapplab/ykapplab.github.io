@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 | StarApp (YK App Lab)</title>
+  <meta name="description" content="StarApp (창 위를 걷는 데스크톱 커플 오버레이) 공식 개인정보처리방침 — 100% 로컬 설정 저장 및 개인정보 미수집 원칙 안내." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ykapplab.github.io/starapp/privacy.html" />
+  <link rel="icon" type="image/png" href="assets/images/starapp-icon.png" />
+  <link rel="apple-touch-icon" href="assets/images/starapp-icon-square.png" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1F5F9;
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #64748B;
+      --accent: #E11D48;
+      --accent-soft: #FFF1F2;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      letter-spacing: -0.015em;
+      padding: 28px 16px 72px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .nav-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+    }
+    .doc-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--accent-soft);
+      margin-bottom: 24px;
+    }
+    .doc-header img { width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0; }
+    .doc-header h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.025em; }
+    .doc-header p { font-size: 13.5px; color: var(--text-sub); margin-top: 3px; }
+    .meta-banner {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+    h2 { font-size: 17.5px; font-weight: 800; margin: 26px 0 10px; color: var(--text-main); }
+    p, li { font-size: 14.5px; color: var(--text-sub); }
+    ul { padding-left: 20px; margin: 8px 0 14px; display: flex; flex-direction: column; gap: 6px; }
+    code { background: var(--bg-soft); padding: 2px 6px; border-radius: 6px; font-size: 13px; color: var(--text-main); }
+    .footer-note {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="./" class="nav-btn">← StarApp 소개로 돌아가기</a>
+      <a href="../" class="nav-btn">YK App Lab 메인 포털</a>
+    </div>
+
+    <main class="policy-card">
+      <div class="doc-header">
+        <img src="assets/images/starapp-icon-square.png" alt="StarApp 아이콘" />
+        <div>
+          <h1>StarApp 개인정보처리방침</h1>
+          <p>YK App Lab (와이케이앱랩) · Windows 데스크톱 애플리케이션</p>
+        </div>
+      </div>
+
+      <div class="meta-banner">
+        <strong>핵심 원칙:</strong> StarApp은 회원가입, 로그인, 광고 SDK, 분석 추적(Telemetry) 없이 사용자의 Windows PC 내부에서만 동작하는 오프라인 우선(Local-First) 데스크톱 앱입니다. 화면 내용이나 개인정보를 외부 서버로 수집·전송하지 않습니다.
+      </div>
+
+      <h2>1. 수집하는 개인정보 항목</h2>
+      <p>StarApp은 사용자의 개인정보, 키보드 입력, 활성 창의 문서·제목 내용을 저장하거나 외부 서버로 전송하지 않습니다. 활성 창 위치(좌표)와 크기 정보는 캐릭터가 창 테두리 위를 걷고 전체화면 영상/게임 시 자동 숨김을 처리하는 용도로만 메모리에서 실시간 계산됩니다.</p>
+
+      <h2>2. PC 내 로컬 저장 정보</h2>
+      <p>사용자가 선택한 테마와 캐릭터 옵션을 유지하기 위해 아래 파일만 PC 로컬에 저장됩니다.</p>
+      <ul>
+        <li>설정 저장 위치: <code>%AppData%\StarApp\settings.json</code></li>
+        <li>저장 내용: 계절 테마, 남녀 캐릭터 프리셋 및 헤어·스타일 옵션, 크기·속도, 이동 위치(활성창/작업표시줄), 상호작용 및 자동 업데이트 여부</li>
+        <li>Windows 시작 시 자동 실행 옵션을 켠 경우에만 <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> 레지스트리에 실행 경로가 등록되며, 옵션을 끄거나 앱 제거 시 삭제됩니다.</li>
+      </ul>
+
+      <h2>3. 자동 업데이트 확인 통신</h2>
+      <p>최신 버전 안내 및 자동 업그레이드를 위해 앱 실행 시 또는 사용자가 트레이 메뉴에서 '지금 업데이트 확인'을 클릭할 때 GitHub Releases API(<code>api.github.com/repos/ykapplab/StarApp/releases/latest</code>)를 조회합니다. 이 과정에서 사용자의 개인 식별 정보는 전송되지 않으며, 트레이 메뉴의 '자동 업데이트 확인'에서 언제든 비활성화할 수 있습니다.</p>
+
+      <h2>4. 제3자 제공 및 외부 통신</h2>
+      <p>StarApp은 어떠한 사용자 데이터도 제3자에게 제공하거나 위탁하지 않습니다.</p>
+
+      <h2>5. 문의처</h2>
+      <p>개인정보 보호 및 제품 관련 문의는 아래 연락처로 보내주시기 바랍니다.</p>
+      <ul>
+        <li>개발 스튜디오: YK App Lab (와이케이앱랩)</li>
+        <li>이메일: <a href="mailto:ykapp.lab@gmail.com" style="color: var(--accent); font-weight: 700;">ykapp.lab@gmail.com</a></li>
+        <li>공식 웹사이트: <a href="https://ykapplab.github.io/" style="color: var(--accent); font-weight: 700;">https://ykapplab.github.io/</a></li>
+      </ul>
+
+      <p class="footer-note">시행일자: 2026년 12월 27일 · Copyright © 2026 YKAppLab. All rights reserved.</p>
+    </main>
+  </div>
+</body>
+</html>

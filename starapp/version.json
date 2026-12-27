@@ -1,0 +1,10 @@
+{
+  "version": "1.1.1",
+  "releaseDate": "2026-12-27",
+  "downloadUrl": "https://github.com/ykapplab/StarApp/releases/download/v1.1.1/StarAppSetup-v1.1.1.exe",
+  "fileName": "StarAppSetup-v1.1.1.exe",
+  "fileSizeBytes": 66783520,
+  "sha256": "c889fa19033cf990a2b261099b4138ba06e4cc4480740e13723064e06b39e154",
+  "minOs": "Windows 10 / 11 (64-bit)",
+  "releaseNotes": "StarApp v1.1.1: 활성창·작업표시줄 위를 걷는 데스크톱 커플 오버레이, 사계절 테마 및 캐릭터 프리셋(남 5종·여 6종), 헤어·선글라스·콧수염 커스터마이징, 손잡고 걷기·토닥이며 안아주기·창 끝 손 흔들기·클릭 반응, 전체화면 자동 숨김, GitHub Releases 자동 업데이트 지원"
+}

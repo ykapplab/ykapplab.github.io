@@ -57,6 +57,12 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://ykapplab.github.io/starapp/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 
   <!-- Free Interactive Web Tools (SEO Lead Magnets) -->
   <url>
@@ -94,6 +100,12 @@
   <url>
     <loc>https://ykapplab.github.io/en/naviewer.html</loc>
     <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ykapplab.github.io/en/starapp.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -188,6 +200,12 @@
   <url>
     <loc>https://ykapplab.github.io/naviewer/privacy.html</loc>
     <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ykapplab.github.io/starapp/privacy.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
