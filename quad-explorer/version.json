@@ -1,10 +1,10 @@
 {
-    "version":  "1.1.1",
+    "version":  "1.1.2",
     "releaseDate":  "2026-12-29",
-    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.1.1/QuadExplorerSetup-1.1.1.exe",
-    "fileName":  "QuadExplorerSetup-1.1.1.exe",
-    "fileSizeBytes":  52209318,
-    "sha256":  "1e000598568aabb016cc00fea9ccabcf1dbef81859ffb5f50fd436509bf81f8e",
+    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.1.2/QuadExplorerSetup-1.1.2.exe",
+    "fileName":  "QuadExplorerSetup-1.1.2.exe",
+    "fileSizeBytes":  52225967,
+    "sha256":  "6c9b5ffccb0d3a3194ab017b52b291934f5c50d46c81d783ea16786e034fa83e",
     "minOs":  "Windows 10 / 11 (64-bit)",
-    "releaseNotes":  "버그 수정 및 안정성 개선: 가상화 WrapPanel 안정화, Ctrl+Z 실행 취소 보강(대소문자·다중 이동·복사/전송 기록·드라이브 루트 새로고침), ZIP 심볼릭 링크 무한 재귀 방지 및 원자적 생성, 일괄 이름 바꾸기 기존 파일 충돌 감지 및 2단계 안전 변경, 주소창 자동완성 비동기화, 빠른 미리보기 고해상도 이미지 메모리 최적화·CP949 인코딩 폴백·미디어 오류 안내, 하위 폴더 검색 정렬·상대경로 표시 개선"
+    "releaseNotes":  "UI/UX 개선: 다크/라이트 테마 연동 모던 슬림 스크롤바 적용, 4분할·좁은 창 반응형 툴바(Compact 모드), 폴더 비교 결과 배지(고유/최신/이전/크기다름) 표시, 검색창 플레이스홀더·빠른 지우기(✕)·하위 폴더 검색 테두리 강조, 빈 폴더/검색 결과 없음 안내 화면, 브레드크럼 마우스 휠 가로 스크롤, 라이트 테마 아이콘 대비 보강, 일괄 이름 바꾸기 상태 색상 구분 및 전역 CheckBox/자동완성 팝업 스타일 통일"
 }
