@@ -1,10 +1,10 @@
 {
-    "version":  "1.1.0",
-    "releaseDate":  "2026-12-13",
-    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.1.0/QuadExplorerSetup-1.1.0.exe",
-    "fileName":  "QuadExplorerSetup-1.1.0.exe",
-    "fileSizeBytes":  52211180,
-    "sha256":  "5182ee7f443b89cc00b7405a73abc64f6fd27db881201b2914534348f240f8fc",
+    "version":  "1.1.1",
+    "releaseDate":  "2026-12-29",
+    "downloadUrl":  "https://github.com/ykapplab/quad-explorer/releases/download/v1.1.1/QuadExplorerSetup-1.1.1.exe",
+    "fileName":  "QuadExplorerSetup-1.1.1.exe",
+    "fileSizeBytes":  52209318,
+    "sha256":  "1e000598568aabb016cc00fea9ccabcf1dbef81859ffb5f50fd436509bf81f8e",
     "minOs":  "Windows 10 / 11 (64-bit)",
-    "releaseNotes":  "워크스페이스 프리셋, 창 간 폴더 비교, 브레드크럼 주소창·자동완성, Space 빠른 미리보기, 다중 파일 일괄 이름 바꾸기, ZIP 압축/풀기, 실행 취소(Ctrl+Z), 폴더 용량 계산, 하위 폴더 검색, 아이콘/타일 가상화 및 드래그 앤 드롭 강화"
+    "releaseNotes":  "버그 수정 및 안정성 개선: 가상화 WrapPanel 안정화, Ctrl+Z 실행 취소 보강(대소문자·다중 이동·복사/전송 기록·드라이브 루트 새로고침), ZIP 심볼릭 링크 무한 재귀 방지 및 원자적 생성, 일괄 이름 바꾸기 기존 파일 충돌 감지 및 2단계 안전 변경, 주소창 자동완성 비동기화, 빠른 미리보기 고해상도 이미지 메모리 최적화·CP949 인코딩 폴백·미디어 오류 안내, 하위 폴더 검색 정렬·상대경로 표시 개선"
 }
