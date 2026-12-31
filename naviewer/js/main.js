@@ -12,12 +12,12 @@
   const GITHUB_LATEST_API = "https://api.github.com/repos/ykapplab/NaViewer/releases/latest";
 
   let releaseMeta = {
-    version: "1.1.3",
-    releaseDate: "2026-12-13",
-    downloadUrl: "https://github.com/ykapplab/NaViewer/releases/download/v1.1.3/NaViewer-1.1.3-setup.exe",
-    fileName: "NaViewer-1.1.3-setup.exe",
-    fileSizeBytes: 95621443,
-    sha256: "8f62617dc37501ad65db3a409273a55936236fd6fca74ecd13db512ced3ddab7"
+    version: "1.1.6",
+    releaseDate: "2026-12-31",
+    downloadUrl: "https://github.com/ykapplab/NaViewer/releases/download/v1.1.6/NaViewer-1.1.6-setup.exe",
+    fileName: "NaViewer-1.1.6-setup.exe",
+    fileSizeBytes: 95627602,
+    sha256: "b71f978f896922411743a39c69964d6d48d4a20bf2940dacee3ab6287613b7c2"
   };
 
   function showToast(msg) {

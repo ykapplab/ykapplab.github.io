@@ -1,10 +1,10 @@
 {
-  "version": "1.1.3",
-  "releaseDate": "2026-12-13",
-  "downloadUrl": "https://github.com/ykapplab/NaViewer/releases/download/v1.1.3/NaViewer-1.1.3-setup.exe",
-  "fileName": "NaViewer-1.1.3-setup.exe",
-  "fileSizeBytes": 95621443,
-  "sha256": "8f62617dc37501ad65db3a409273a55936236fd6fca74ecd13db512ced3ddab7",
+  "version": "1.1.6",
+  "releaseDate": "2026-12-31",
+  "downloadUrl": "https://github.com/ykapplab/NaViewer/releases/download/v1.1.6/NaViewer-1.1.6-setup.exe",
+  "fileName": "NaViewer-1.1.6-setup.exe",
+  "fileSizeBytes": 95627602,
+  "sha256": "b71f978f896922411743a39c69964d6d48d4a20bf2940dacee3ab6287613b7c2",
   "minOs": "Windows 10 / 11 (64-bit)",
-  "releaseNotes": "NaViewer v1.1.3: 새 폴더 생성·실행 취소(Ctrl+Z)·하위 폴더 포함 보기(Flatten)·일괄 이름 변경·외부 앱 드래그 아웃·별점/컬러 라벨 필터·슬라이더 비교 모드·동영상 배속/프레임 탐색/스냅샷·실제 회전 저장/리사이즈 내보내기·EXIF 촬영일 정렬 & RGB 히스토그램·SHA-256 중복 파일 찾기·LRU 캐시 용량 제한·GPS 사진 지도"
+  "releaseNotes": "NaViewer v1.1.6: 앱 시작 및 폴더 전환 시 이전 파일 대신 현재 정렬 기준 최상단(최신) 파일이 자동 선택되도록 개선"
 }
