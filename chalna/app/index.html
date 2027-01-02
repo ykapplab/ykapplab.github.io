@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko" class="h-full" data-theme="LIGHT" data-font="PRETENDARD">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>찰나 (CHALNA) - 웹 &amp; Windows 앱</title>
+
+  <!-- PWA 매니페스트 & 아이콘 -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/chalna-icon.svg" />
+  <meta name="theme-color" content="#7c3aed" />
+
+  <!-- 웹 폰트: Pretendard + Google Fonts (고운바탕, 노토세리프, 나눔고딕, 손글씨체) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Nanum+Gothic:wght@400;700;800&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Leaflet 지도 CSS/JS (머문곳 탭) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- EXIF GPS 파서 (사진 위치 자동 추출) -->
+  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
+
+  <!-- Google Identity Services (GIS) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- 찰나 7종 감성 테마 & 커스텀 스타일 -->
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body class="t-bg t-text min-h-full flex flex-col">
+
+  <!-- 상단 글로벌 네비게이션 헤더 -->
+  <header class="sticky top-0 z-40 t-header backdrop-blur-md border-b">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+
+      <!-- 로고 및 서비스명 -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-2xl t-accent-bg flex items-center justify-center font-black text-xl shadow-md">
+          찰
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-black text-lg tracking-tight t-text">CHALNA</span>
+            <span id="platform-badge" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded t-accent-soft">WEB</span>
+          </div>
+          <p id="header-subtitle" class="text-[11px] t-text-muted -mt-0.5 hidden sm:block">내 일상의 모든 찰나 기록</p>
+        </div>
+      </div>
+
+      <!-- 중앙 5대 뷰 네비게이션 탭 (안드로이드 4대 탭 + 갤러리) -->
+      <nav class="hidden md:flex items-center t-segment p-1 rounded-2xl border text-xs lg:text-sm font-semibold gap-0.5">
+        <button data-view="timeline" class="tab-btn tab-btn-active px-3.5 py-1.5 rounded-xl transition-all">
+          ⏱️ <span data-i18n="tabTimeline">찰나</span>
+        </button>
+        <button data-view="map" class="tab-btn px-3.5 py-1.5 rounded-xl transition-all t-text-muted hover:opacity-80">
+          🗺️ <span data-i18n="tabMap">머문곳</span>
+        </button>
+        <button data-view="calendar" class="tab-btn px-3.5 py-1.5 rounded-xl transition-all t-text-muted hover:opacity-80">
+          📅 <span data-i18n="tabCalendar">그날들</span>
+        </button>
+        <button data-view="gallery" class="tab-btn px-3.5 py-1.5 rounded-xl transition-all t-text-muted hover:opacity-80">
+          🖼️ <span data-i18n="tabGallery">갤러리</span>
+        </button>
+        <button data-view="recap" class="tab-btn px-3.5 py-1.5 rounded-xl transition-all t-text-muted hover:opacity-80">
+          🌌 <span data-i18n="tabRecap">이음</span>
+        </button>
+      </nav>
+
+      <!-- 우측 컨트롤 영역 -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- 새 찰나 작성 버튼 -->
+        <button id="btn-new-record" title="새 찰나 기록 (Alt+N)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl t-accent-bg text-xs font-bold shadow-sm transition">
+          <span>✍️</span>
+          <span class="hidden sm:inline" data-i18n="newRecord">새 찰나</span>
+        </button>
+
+        <!-- 동기화 버튼 -->
+        <button id="btn-sync" title="Google Drive 양방향 동기화" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl t-chip text-xs font-semibold hover:opacity-85 transition">
+          <span id="sync-icon" class="inline-block">🔄</span>
+          <span class="hidden lg:inline" data-i18n="sync">동기화</span>
+        </button>
+
+        <!-- 테마 빠른 전환 -->
+        <button id="btn-theme-toggle" title="다크/라이트 빠른 전환" class="w-9 h-9 rounded-xl flex items-center justify-center t-chip text-sm hover:opacity-85 transition">
+          🌙
+        </button>
+
+        <!-- 설정 버튼 -->
+        <button id="btn-settings" title="설정 (테마·폰트·언어·PIN·백업)" class="w-9 h-9 rounded-xl flex items-center justify-center t-chip text-sm hover:opacity-85 transition">
+          ⚙️
+        </button>
+
+        <!-- 구글 로그인 상태 -->
+        <div id="auth-logged-out">
+          <button id="btn-google-login" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/>
+            </svg>
+            <span class="hidden sm:inline" data-i18n="googleConnect">Google 연동</span>
+          </button>
+        </div>
+
+        <div id="auth-logged-in" class="hidden flex items-center gap-1.5">
+          <img id="user-avatar" class="w-8 h-8 rounded-full border-2 t-accent-border" src="" alt="프로필" />
+          <span id="user-email" class="text-xs font-medium t-text-secondary hidden xl:inline truncate max-w-[110px]"></span>
+          <button id="btn-logout" title="로그아웃" class="text-xs text-rose-500 hover:underline px-1">
+            <span data-i18n="logout">해제</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 모바일/좁은 창 하단 탭 바 -->
+    <div class="flex md:hidden border-t t-border t-header px-1.5 py-1.5 justify-around text-[11px] font-semibold gap-1">
+      <button data-view="timeline" class="tab-btn tab-btn-active flex-1 py-1.5 rounded-lg text-center">⏱️ 찰나</button>
+      <button data-view="map" class="tab-btn flex-1 py-1.5 rounded-lg text-center t-text-muted">🗺️ 머문곳</button>
+      <button data-view="calendar" class="tab-btn flex-1 py-1.5 rounded-lg text-center t-text-muted">📅 그날들</button>
+      <button data-view="gallery" class="tab-btn flex-1 py-1.5 rounded-lg text-center t-text-muted">🖼️ 갤러리</button>
+      <button data-view="recap" class="tab-btn flex-1 py-1.5 rounded-lg text-center t-text-muted">🌌 이음</button>
+    </div>
+  </header>
+
+  <!-- 검색 & 필터 & 상태 배너 -->
+  <section id="search-section" class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-5 pb-2 space-y-2.5">
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 t-card p-3 rounded-2xl border">
+      <!-- 검색창 -->
+      <div class="relative flex-1">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 t-text-muted text-sm">🔍</span>
+        <input id="search-input" type="text" placeholder="기록 내용, 태그(#일상), 장소, 댓글 검색..."
+          class="w-full pl-10 pr-4 py-2 t-input rounded-xl text-sm border outline-none focus:ring-2 focus:ring-purple-500" />
+      </div>
+
+      <!-- 상태 표시 및 데모 전환 -->
+      <div class="flex items-center justify-between sm:justify-end gap-3 text-xs t-text-muted px-1 shrink-0">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="sync-status-text">준비 완료</span>
+        </div>
+
+        <div id="demo-mode-indicator" class="hidden">
+          <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/30">
+            💡 데모 모드
+          </span>
+        </div>
+
+        <button id="btn-toggle-demo" class="text-xs t-accent-text hover:underline font-semibold">
+          데모 샘플
+        </button>
+      </div>
+    </div>
+
+    <!-- 타임라인 타입 / 기간 필터 바 -->
+    <div id="timeline-filter-bar" class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5" id="type-filter-group">
+        <button data-type-filter="ALL" class="type-filter-btn px-3 py-1 rounded-xl text-xs font-bold t-accent-bg transition">전체</button>
+        <button data-type-filter="TEXT" class="type-filter-btn px-3 py-1 rounded-xl text-xs font-semibold t-chip transition">📝 글</button>
+        <button data-type-filter="PHOTO" class="type-filter-btn px-3 py-1 rounded-xl text-xs font-semibold t-chip transition">📷 사진</button>
+        <button data-type-filter="VIDEO" class="type-filter-btn px-3 py-1 rounded-xl text-xs font-semibold t-chip transition">🎥 영상</button>
+        <button data-type-filter="VOICE" class="type-filter-btn px-3 py-1 rounded-xl text-xs font-semibold t-chip transition">🎙️ 음성</button>
+        <button data-type-filter="TODO" class="type-filter-btn px-3 py-1 rounded-xl text-xs font-semibold t-chip transition">☑️ 할 일</button>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <select id="period-filter-select" class="px-3 py-1 rounded-xl text-xs font-semibold t-input border outline-none">
+          <option value="ALL">전체 기간</option>
+          <option value="TODAY">오늘</option>
+          <option value="WEEK">이번 주</option>
+          <option value="MONTH">이번 달</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 활성 날짜 / 태그 필터 배너 -->
+    <div id="active-filter-banner" class="hidden flex items-center justify-between t-accent-soft border t-accent-border px-4 py-2 rounded-xl text-xs font-semibold">
+      <span id="active-filter-label"></span>
+      <button id="btn-clear-filters" class="font-extrabold underline hover:opacity-80">필터 초기화</button>
+    </div>
+  </section>
+
+  <!-- 메인 컨텐츠 영역 -->
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 pt-5 pb-24">
+    <div id="main-content">
+      <div class="flex flex-col items-center justify-center py-24 t-text-muted">
+        <div class="w-8 h-8 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+        <p class="text-sm font-medium">찰나 데이터를 불러오는 중입니다...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- 우측 하단 플로팅 빠른 기록 버튼 (FAB) -->
+  <button id="fab-new-record" title="새 찰나 기록하기 (Alt+N)"
+    class="fixed bottom-6 right-6 z-30 w-14 h-14 rounded-2xl t-accent-bg shadow-xl flex items-center justify-center text-2xl font-bold hover:scale-105 active:scale-95 transition-transform">
+    +
+  </button>
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 대화면 미디어 라이트박스 (줌 + 다운로드 + 다중 슬라이더 + 오디오/비디오) -->
+  <div id="image-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-3 sm:p-6 backdrop-blur-md">
+    <!-- 상단 툴바 -->
+    <div class="absolute top-4 right-4 z-50 flex items-center gap-2">
+      <button id="modal-zoom-out" title="축소" class="text-white/85 hover:text-white text-sm font-bold px-3 h-10 rounded-full bg-white/10 hover:bg-white/20">－</button>
+      <button id="modal-zoom-reset" title="원래 크기" class="text-white/85 hover:text-white text-xs font-bold px-3 h-10 rounded-full bg-white/10 hover:bg-white/20">100%</button>
+      <button id="modal-zoom-in" title="확대" class="text-white/85 hover:text-white text-sm font-bold px-3 h-10 rounded-full bg-white/10 hover:bg-white/20">＋</button>
+      <button id="modal-download" title="원본 저장" class="text-white/85 hover:text-white text-xs font-bold px-3.5 h-10 rounded-full bg-white/10 hover:bg-white/20">⬇️ 저장</button>
+      <button id="modal-close" class="text-white/85 hover:text-white text-xl w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20">✕</button>
+    </div>
+
+    <button id="modal-prev-btn" class="hidden absolute left-4 top-1/2 -translate-y-1/2 z-50 text-white/80 hover:text-white text-3xl w-12 h-12 flex items-center justify-center rounded-full bg-black/50 hover:bg-black/80">‹</button>
+    <button id="modal-next-btn" class="hidden absolute right-4 top-1/2 -translate-y-1/2 z-50 text-white/80 hover:text-white text-3xl w-12 h-12 flex items-center justify-center rounded-full bg-black/50 hover:bg-black/80">›</button>
+
+    <div class="relative max-w-4xl w-full flex flex-col items-center justify-center flex-1 min-h-0 overflow-hidden">
+      <img id="modal-img" src="" alt="확대 사진" class="hidden max-w-full max-h-[65vh] sm:max-h-[72vh] object-contain rounded-2xl shadow-2xl select-none transition-transform duration-150" />
+      <video id="modal-video" src="" controls autoplay playsinline class="hidden max-w-full max-h-[65vh] sm:max-h-[72vh] rounded-2xl shadow-2xl bg-black"></video>
+
+      <div id="modal-audio-container" class="hidden w-full max-w-md bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 p-6 sm:p-8 rounded-3xl border border-purple-500/30 shadow-2xl flex flex-col items-center">
+        <div class="w-16 h-16 rounded-2xl bg-purple-500/20 text-purple-300 border border-purple-400/30 flex items-center justify-center text-3xl mb-5">🎙️</div>
+        <div class="w-full flex items-center justify-center gap-1.5 h-14 mb-6">
+          <span class="w-1.5 bg-purple-400/70 rounded-full h-4 eq-bar"></span>
+          <span class="w-1.5 bg-purple-400/90 rounded-full h-8 eq-bar" style="animation-delay:0.1s"></span>
+          <span class="w-1.5 bg-purple-300 rounded-full h-12 eq-bar" style="animation-delay:0.2s"></span>
+          <span class="w-1.5 bg-indigo-300 rounded-full h-14 eq-bar" style="animation-delay:0.3s"></span>
+          <span class="w-1.5 bg-purple-200 rounded-full h-10 eq-bar" style="animation-delay:0.4s"></span>
+          <span class="w-1.5 bg-indigo-400 rounded-full h-12 eq-bar" style="animation-delay:0.25s"></span>
+          <span class="w-1.5 bg-purple-400 rounded-full h-7 eq-bar" style="animation-delay:0.15s"></span>
+        </div>
+        <audio id="modal-audio" src="" controls class="w-full"></audio>
+      </div>
+
+      <div id="modal-counter" class="hidden mt-2 px-3 py-1 rounded-full bg-white/15 text-white/90 text-xs font-semibold">1 / 1</div>
+    </div>
+
+    <div class="max-w-2xl w-full text-center mt-3 px-4 select-text">
+      <div id="modal-meta" class="text-xs text-slate-400 mb-1"></div>
+      <p id="modal-caption" class="text-white/95 text-sm sm:text-base font-medium max-h-24 overflow-y-auto leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- PIN 잠금 오버레이 -->
+  <div id="pin-lock-overlay" class="hidden fixed inset-0 z-[100] t-bg flex flex-col items-center justify-center p-6">
+    <div class="t-card border rounded-3xl p-8 w-full max-w-xs text-center shadow-2xl">
+      <div class="w-14 h-14 rounded-2xl t-accent-bg flex items-center justify-center text-2xl mx-auto mb-4 shadow-md">🔒</div>
+      <h2 class="text-lg font-extrabold t-text mb-1">찰나 잠금 해제</h2>
+      <p class="text-xs t-text-muted mb-5">설정한 4자리 PIN 번호를 입력하세요</p>
+      <input id="pin-unlock-input" type="password" maxlength="4" inputmode="numeric" placeholder="••••"
+        class="w-full text-center tracking-[0.6em] text-2xl font-bold py-3 rounded-2xl border t-input outline-none focus:ring-2 focus:ring-purple-500 mb-3" />
+      <p id="pin-unlock-error" class="text-xs text-rose-500 font-semibold h-4 mb-3"></p>
+      <button id="btn-pin-unlock" class="w-full py-2.5 rounded-2xl t-accent-bg text-sm font-bold">잠금 해제</button>
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="mt-auto border-t t-border py-5 text-center text-xs t-text-muted">
+    <p id="footer-platform-note">찰나(CHALNA) Web &amp; Windows App • Google Drive AppData 양방향 LWW 무손실 동기화</p>
+  </footer>
+
+  <!-- HEIC/HEIF 변환 지원 -->
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+
+  <!-- 메인 앱 모듈 -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

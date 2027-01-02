@@ -1,0 +1,335 @@
+/* 찰나(CHALNA) Windows App - 7종 안드로이드 감성 테마 & 폰트 시스템 */
+
+:root,
+[data-theme="LIGHT"] {
+  --bg: #f1f5f9;
+  --surface: #f8fafc;
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --segment-bg: #e2e8f0;
+  --segment-border: #cbd5e1;
+  --modal-bg: #ffffff;
+  --modal-surface: #f1f5f9;
+  --modal-border: #e2e8f0;
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-soft: rgba(124, 58, 237, 0.12);
+  --input-bg: #f8fafc;
+  --chip-bg: #f1f5f9;
+  --shadow-color: rgba(15, 23, 42, 0.06);
+  --grass-0: #f1f5f9;
+  --grass-1: #bbf7d0;
+  --grass-2: #4ade80;
+  --grass-3: #16a34a;
+  --grass-4: #15803d;
+  --grass-text-high: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="DARK"] {
+  --bg: #030712;
+  --surface: #070b19;
+  --header-bg: rgba(15, 23, 42, 0.88);
+  --card-bg: #131c31;
+  --card-border: #1e293b;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --segment-bg: #0f172a;
+  --segment-border: #1e293b;
+  --modal-bg: #0f172a;
+  --modal-surface: rgba(30, 41, 59, 0.72);
+  --modal-border: #334155;
+  --accent: #8b5cf6;
+  --accent-hover: #7c3aed;
+  --accent-soft: rgba(139, 92, 246, 0.18);
+  --input-bg: #0b1120;
+  --chip-bg: #1e293b;
+  --shadow-color: rgba(0, 0, 0, 0.35);
+  --grass-0: #0f172a;
+  --grass-1: #064e3b;
+  --grass-2: #047857;
+  --grass-3: #10b981;
+  --grass-4: #34d399;
+  --grass-text-high: #022c22;
+  color-scheme: dark;
+}
+
+[data-theme="SAGE_MOSS"] {
+  --bg: #f4f7f4;
+  --surface: #eaf1eb;
+  --header-bg: rgba(222, 233, 223, 0.9);
+  --card-bg: #ffffff;
+  --card-border: #d4e2d5;
+  --text-primary: #1e3a2b;
+  --text-secondary: #2e5c43;
+  --text-muted: #5f8571;
+  --segment-bg: #eaf1eb;
+  --segment-border: #d4e2d5;
+  --modal-bg: #f4f7f4;
+  --modal-surface: #eaf1eb;
+  --modal-border: #d4e2d5;
+  --accent: #2e7d32;
+  --accent-hover: #1b5e20;
+  --accent-soft: rgba(46, 125, 50, 0.12);
+  --input-bg: #f4f7f4;
+  --chip-bg: #eaf1eb;
+  --shadow-color: rgba(30, 58, 43, 0.06);
+  --grass-0: #eaf1eb;
+  --grass-1: #c8e6c9;
+  --grass-2: #81c784;
+  --grass-3: #43a047;
+  --grass-4: #1b5e20;
+  --grass-text-high: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="LINEN_PAPER"] {
+  --bg: #fdfbf7;
+  --surface: #f6f1e7;
+  --header-bg: rgba(238, 230, 214, 0.9);
+  --card-bg: #ffffff;
+  --card-border: #e5dac6;
+  --text-primary: #3e2d1e;
+  --text-secondary: #5e4632;
+  --text-muted: #8d735c;
+  --segment-bg: #f6f1e7;
+  --segment-border: #e5dac6;
+  --modal-bg: #fdfbf7;
+  --modal-surface: #f6f1e7;
+  --modal-border: #e5dac6;
+  --accent: #b46a3c;
+  --accent-hover: #96532a;
+  --accent-soft: rgba(180, 106, 60, 0.13);
+  --input-bg: #fdfbf7;
+  --chip-bg: #f6f1e7;
+  --shadow-color: rgba(62, 45, 30, 0.06);
+  --grass-0: #f6f1e7;
+  --grass-1: #fde68a;
+  --grass-2: #f59e0b;
+  --grass-3: #d97706;
+  --grass-4: #92400e;
+  --grass-text-high: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="SAKURA_BLOSSOM"] {
+  --bg: #fff7f9;
+  --surface: #fdeef2;
+  --header-bg: rgba(251, 221, 230, 0.9);
+  --card-bg: #ffffff;
+  --card-border: #f9cfdc;
+  --text-primary: #4a1a2d;
+  --text-secondary: #83294c;
+  --text-muted: #b55d7f;
+  --segment-bg: #fdeef2;
+  --segment-border: #f9cfdc;
+  --modal-bg: #fff7f9;
+  --modal-surface: #fdeef2;
+  --modal-border: #f9cfdc;
+  --accent: #e84375;
+  --accent-hover: #c92a5b;
+  --accent-soft: rgba(232, 67, 117, 0.12);
+  --input-bg: #fff7f9;
+  --chip-bg: #fdeef2;
+  --shadow-color: rgba(74, 26, 45, 0.06);
+  --grass-0: #fdeef2;
+  --grass-1: #fbcfe8;
+  --grass-2: #f472b6;
+  --grass-3: #db2777;
+  --grass-4: #9d174d;
+  --grass-text-high: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="RETRO"] {
+  --bg: #1c1917;
+  --surface: #292524;
+  --header-bg: rgba(50, 45, 41, 0.92);
+  --card-bg: #3f3833;
+  --card-border: #574d45;
+  --text-primary: #fef3c7;
+  --text-secondary: #fde68a;
+  --text-muted: #a8a29e;
+  --segment-bg: #322d29;
+  --segment-border: #574d45;
+  --modal-bg: #292524;
+  --modal-surface: #3f3833;
+  --modal-border: #574d45;
+  --accent: #f59e0b;
+  --accent-hover: #d97706;
+  --accent-soft: rgba(245, 158, 11, 0.18);
+  --input-bg: #1c1917;
+  --chip-bg: #292524;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --grass-0: #292524;
+  --grass-1: #78350f;
+  --grass-2: #b45309;
+  --grass-3: #f59e0b;
+  --grass-4: #fcd34d;
+  --grass-text-high: #1c1917;
+  color-scheme: dark;
+}
+
+[data-theme="WATERCOLOR"] {
+  --bg: #faf5ff;
+  --surface: #f3e8ff;
+  --header-bg: rgba(233, 213, 255, 0.9);
+  --card-bg: #ffffff;
+  --card-border: #e9d5ff;
+  --text-primary: #4a154b;
+  --text-secondary: #7e22ce;
+  --text-muted: #a855f7;
+  --segment-bg: #f3e8ff;
+  --segment-border: #ddd6fe;
+  --modal-bg: #faf5ff;
+  --modal-surface: #f3e8ff;
+  --modal-border: #ddd6fe;
+  --accent: #d946ef;
+  --accent-hover: #c026d3;
+  --accent-soft: rgba(217, 70, 239, 0.12);
+  --input-bg: #faf5ff;
+  --chip-bg: #f3e8ff;
+  --shadow-color: rgba(74, 21, 75, 0.06);
+  --grass-0: #f3e8ff;
+  --grass-1: #e9d5ff;
+  --grass-2: #c084fc;
+  --grass-3: #9333ea;
+  --grass-4: #6b21a8;
+  --grass-text-high: #ffffff;
+  color-scheme: light;
+}
+
+/* 폰트 패밀리 */
+[data-font="PRETENDARD"] {
+  --app-font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+[data-font="GOWUN_BATANG"] {
+  --app-font: 'Gowun Batang', Georgia, serif;
+}
+[data-font="NANUM_GOTHIC"] {
+  --app-font: 'Nanum Gothic', 'Pretendard', sans-serif;
+}
+[data-font="NANUM_PEN"] {
+  --app-font: 'Hi Melody', 'Gamja Flower', 'Pretendard', cursive;
+}
+[data-font="NOTO_SERIF"] {
+  --app-font: 'Noto Serif KR', Georgia, serif;
+}
+[data-font="SYSTEM"] {
+  --app-font: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  font-family: var(--app-font, 'Pretendard', sans-serif);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* 시맨틱 유틸리티 클래스 */
+.t-bg { background-color: var(--bg); }
+.t-surface { background-color: var(--surface); }
+.t-header { background-color: var(--header-bg); border-color: var(--card-border); }
+.t-card {
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: 0 2px 10px var(--shadow-color);
+}
+.t-border { border-color: var(--card-border); }
+.t-text { color: var(--text-primary); }
+.t-text-secondary { color: var(--text-secondary); }
+.t-text-muted { color: var(--text-muted); }
+.t-segment { background-color: var(--segment-bg); border-color: var(--segment-border); }
+.t-modal { background-color: var(--modal-bg); border-color: var(--modal-border); }
+.t-modal-surface { background-color: var(--modal-surface); border-color: var(--modal-border); }
+.t-input {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--card-border);
+}
+.t-chip { background-color: var(--chip-bg); color: var(--text-secondary); }
+.t-accent-bg { background-color: var(--accent); color: #ffffff; }
+.t-accent-bg:hover { background-color: var(--accent-hover); }
+.t-accent-text { color: var(--accent); }
+.t-accent-soft { background-color: var(--accent-soft); color: var(--accent); }
+.t-accent-border { border-color: var(--accent); }
+
+.tab-btn-active {
+  background-color: var(--accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px var(--accent-soft);
+}
+
+/* 커스텀 스크롤바 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--segment-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* 이퀄라이저 애니메이션 */
+@keyframes eqWave {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqWave 1.2s ease-in-out infinite;
+}
+
+/* 캘린더 잔디 농도 클래스 */
+.grass-0 { background-color: var(--grass-0); color: var(--text-secondary); }
+.grass-1 { background-color: var(--grass-1); color: var(--text-primary); }
+.grass-2 { background-color: var(--grass-2); color: var(--text-primary); }
+.grass-3 { background-color: var(--grass-3); color: var(--grass-text-high); }
+.grass-4 { background-color: var(--grass-4); color: var(--grass-text-high); }
+
+/* 체크리스트 항목 */
+.todo-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+.todo-checkbox {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.2rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.todo-done {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+/* Leaflet 지도 다크/커스텀 핀 스타일 */
+.chalna-map-container {
+  width: 100%;
+  height: 540px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  z-index: 1;
+}
+.chalna-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+  transition: transform 0.15s ease;
+}
+.chalna-pin:hover { transform: scale(1.12); }
+
+/* 인쇄 / PDF 포켓북 모드 */
+@media print {
+  header, footer, #search-section, #fab-new-record, #toast-container { display: none !important; }
+  body { background: #ffffff !important; color: #111827 !important; }
+}
