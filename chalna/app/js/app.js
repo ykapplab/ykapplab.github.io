@@ -49,8 +49,10 @@ class ChalnaApp {
     this.autoSyncTimer = null;
     this._authRefreshAttempted = false;
 
-    // PWA 설치 프롬프트 상태
+    // PWA 설치 프롬프트 및 데스크톱 자동 업데이트 상태
     this.deferredInstallPrompt = null;
+    this.updateState = null;
+    this.updateBannerDismissedVersion = '';
   }
 
   async init() {
@@ -94,12 +96,23 @@ class ChalnaApp {
           regs.forEach((r) => r.unregister().catch(() => {}));
         }).catch(() => {});
       } else {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                this.showToast('✨ 새 웹 버전이 준비되었습니다. 새로고침하면 최신 버전으로 적용됩니다.');
+              }
+            });
+          });
+        }).catch(() => {});
       }
     }
 
-    // 7. PWA 설치 프롬프트 및 플랫폼 안내 초기화
+    // 7. PWA 설치 프롬프트 및 데스크톱 자동 업데이트 브리지 초기화
     this.setupPwaInstallHandlers();
+    this.setupDesktopUpdaterBridge();
 
     // 8. URL 파라미터(?action=new / ?oauthPortFallback=1) 처리
     const params = new URLSearchParams(window.location.search);
@@ -143,6 +156,114 @@ class ChalnaApp {
     } else {
       btn.classList.remove('hidden');
     }
+  }
+
+  _escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  setupDesktopUpdaterBridge() {
+    const bridge = window.chalnaDesktop;
+    if (!bridge?.isElectron) return;
+    bridge.getUpdateState().then((st) => {
+      if (st) this.handleUpdateState(st);
+    }).catch(() => {});
+    bridge.onUpdateState((st) => {
+      if (st) this.handleUpdateState(st);
+    });
+  }
+
+  getUpdateStatusLabel(st) {
+    if (!st) return '업데이트 확인 전';
+    if (st.status === 'checking') return '새 버전 확인 중...';
+    if (st.status === 'up-to-date') return `최신 버전 (v${st.currentVersion})`;
+    if (st.status === 'available') return `새 버전 v${st.latestVersion} 사용 가능`;
+    if (st.status === 'downloading') return `업데이트 다운로드 중... ${st.progress || 0}%`;
+    if (st.status === 'verifying') return 'SHA-256 무결성 검증 중...';
+    if (st.status === 'ready-to-install') return `v${st.latestVersion} 설치 준비 완료 (앱 재시작)`;
+    if (st.status === 'error') return `오류: ${st.error || '확인 실패'}`;
+    return `현재 버전 v${st.currentVersion}`;
+  }
+
+  handleUpdateState(state) {
+    this.updateState = state;
+    this.renderUpdateBanner(state);
+
+    const statusEl = document.getElementById('set-update-status');
+    const actionBtn = document.getElementById('set-update-install');
+    const checkBtn = document.getElementById('set-update-check');
+    if (statusEl) {
+      const checkedSuffix = state.lastCheckedAt ? ` · 최근 확인 ${this.formatSyncTime(new Date(state.lastCheckedAt).getTime())}` : '';
+      statusEl.innerText = `${this.getUpdateStatusLabel(state)}${checkedSuffix}`;
+    }
+    if (checkBtn) {
+      checkBtn.disabled = state.status === 'checking' || state.status === 'downloading' || state.status === 'verifying';
+    }
+    if (actionBtn) {
+      if (state.status === 'available') {
+        actionBtn.classList.remove('hidden');
+        actionBtn.disabled = false;
+        actionBtn.innerText = `v${state.latestVersion} 업데이트`;
+      } else if (state.status === 'downloading' || state.status === 'verifying') {
+        actionBtn.classList.remove('hidden');
+        actionBtn.disabled = true;
+        actionBtn.innerText = state.status === 'verifying' ? '검증 중...' : `${state.progress || 0}%`;
+      } else {
+        actionBtn.classList.add('hidden');
+      }
+    }
+  }
+
+  renderUpdateBanner(state) {
+    const existing = document.getElementById('chalna-update-banner');
+    const showStatuses = new Set(['available', 'downloading', 'verifying', 'ready-to-install']);
+    if (!state || !showStatuses.has(state.status) || (state.status === 'available' && this.updateBannerDismissedVersion === state.latestVersion)) {
+      existing?.remove();
+      return;
+    }
+
+    const banner = existing || document.createElement('div');
+    banner.id = 'chalna-update-banner';
+    banner.className = 'fixed bottom-6 left-6 z-40 w-[330px] max-w-[calc(100vw-2rem)] t-card border-2 t-accent-border rounded-2xl p-4 shadow-2xl space-y-2.5';
+
+    const pct = Math.max(0, Math.min(100, Number(state.progress) || 0));
+    const isBusy = state.status === 'downloading' || state.status === 'verifying' || state.status === 'ready-to-install';
+    const safeNotes = this._escapeHtml((state.releaseNotes || '').slice(0, 140));
+
+    banner.innerHTML = `
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="text-xs font-black t-text">🚀 찰나 v${this._escapeHtml(state.latestVersion)} 업데이트</div>
+          <div class="text-[11px] t-text-muted">${this._escapeHtml(this.getUpdateStatusLabel(state))}</div>
+        </div>
+        ${state.status === 'available' ? '<button id="upd-banner-dismiss" class="text-xs t-text-muted hover:opacity-80 px-1">✕</button>' : ''}
+      </div>
+      ${safeNotes ? `<p class="text-[11px] t-text-secondary leading-relaxed">${safeNotes}</p>` : ''}
+      ${isBusy ? `<div class="w-full h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden"><div class="h-full t-accent-bg transition-all" style="width:${pct}%"></div></div>` : ''}
+      ${state.status === 'available' ? `
+        <div class="flex gap-2">
+          <button id="upd-banner-install" class="flex-1 py-2 rounded-xl t-accent-bg text-xs font-bold">지금 다운로드 &amp; 설치</button>
+          <button id="upd-banner-release" class="px-3 py-2 rounded-xl t-chip text-xs font-semibold">정보</button>
+        </div>
+      ` : ''}
+    `;
+
+    if (!existing) document.body.appendChild(banner);
+    banner.querySelector('#upd-banner-dismiss')?.addEventListener('click', () => {
+      this.updateBannerDismissedVersion = state.latestVersion;
+      banner.remove();
+    });
+    banner.querySelector('#upd-banner-install')?.addEventListener('click', () => {
+      window.chalnaDesktop?.downloadAndInstallUpdate();
+    });
+    banner.querySelector('#upd-banner-release')?.addEventListener('click', () => {
+      window.chalnaDesktop?.openReleasePage();
+    });
   }
 
   showToast(message) {
@@ -843,13 +964,18 @@ class ChalnaApp {
           </div>
         </div>
 
-        <!-- 7. 앱 버전 및 Windows 앱 설치 안내 -->
-        <div class="p-4 rounded-2xl t-modal-surface border t-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <!-- 7. 앱 버전 및 자동 업데이트 / Windows 설치 안내 -->
+        <div class="p-4 rounded-2xl t-modal-surface border t-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div>
-            <h4 class="text-xs font-extrabold t-text">${this.isElectronEnv() ? '🪟 찰나 Windows 데스크톱 앱 v2.2.0' : '💻 Windows 데스크톱 앱 설치 / 다운로드 (v2.2.0)'}</h4>
-            <p class="text-[11px] t-text-muted">${this.isElectronEnv() ? '창을 닫아도 시스템 트레이에서 실행됩니다. Ctrl+Shift+N으로 빠른 기록을 열 수 있어요.' : '초경량 PWA 설치 또는 트레이·전역 단축키 포함 독립 .exe 버전을 선택할 수 있습니다.'}</p>
+            <h4 class="text-xs font-extrabold t-text">${this.isElectronEnv() ? `🪟 찰나 Windows 데스크톱 앱 v2.2.1 ${this.updateState?.isPortable ? '(Portable)' : '(설치형)'}` : '💻 Windows 데스크톱 앱 설치 / 다운로드 (v2.2.1)'}</h4>
+            <p id="set-update-status" class="text-[11px] t-text-muted">${this.isElectronEnv() ? `${this._escapeHtml(this.getUpdateStatusLabel(this.updateState))} · 트레이 상주 & Ctrl+Shift+N` : '초경량 PWA 설치 또는 트레이·자동 업데이트 포함 독립 .exe 버전을 선택할 수 있습니다.'}</p>
           </div>
-          ${this.isElectronEnv() ? '' : '<button id="set-open-install" class="px-3.5 py-2 rounded-xl t-accent-bg text-xs font-bold shrink-0">설치 방법 보기</button>'}
+          ${this.isElectronEnv()
+            ? `<div class="flex gap-2 shrink-0">
+                 <button id="set-update-check" class="px-3 py-2 rounded-xl t-chip text-xs font-bold">업데이트 확인</button>
+                 <button id="set-update-install" class="${this.updateState?.status === 'available' ? '' : 'hidden'} px-3 py-2 rounded-xl t-accent-bg text-xs font-bold">${this.updateState?.status === 'available' ? `v${this._escapeHtml(this.updateState.latestVersion)} 업데이트` : '업데이트'}</button>
+               </div>`
+            : '<button id="set-open-install" class="px-3.5 py-2 rounded-xl t-accent-bg text-xs font-bold shrink-0">설치 방법 보기</button>'}
         </div>
       </div>
     `;
@@ -978,6 +1104,16 @@ class ChalnaApp {
       wrapper.remove();
       this.openInstallModal();
     });
+    document.getElementById('set-update-check')?.addEventListener('click', async () => {
+      if (!window.chalnaDesktop?.checkForUpdates) return;
+      const st = await window.chalnaDesktop.checkForUpdates();
+      if (st?.status === 'up-to-date') this.showToast(`✅ 현재 최신 버전(v${st.currentVersion})입니다.`);
+      else if (st?.status === 'available') this.showToast(`🚀 새 버전 v${st.latestVersion}을 찾았습니다!`);
+      else if (st?.status === 'error') this.showToast(`⚠️ 업데이트 확인 실패: ${st.error || '네트워크 확인'}`);
+    });
+    document.getElementById('set-update-install')?.addEventListener('click', () => {
+      window.chalnaDesktop?.downloadAndInstallUpdate();
+    });
 
     document.getElementById('set-clear-cache')?.addEventListener('click', async () => {
       if (!confirm('로컬 미디어 캐시를 비우시겠습니까? (구글 드라이브 동기화 시 다시 불러옵니다)')) return;
@@ -1025,15 +1161,15 @@ class ChalnaApp {
         <div class="p-4 rounded-2xl t-modal-surface border t-border space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h4 class="text-sm font-extrabold t-text">🪟 독립 Windows 앱 (.exe · 설치/무설치)</h4>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full t-chip">v2.2.0</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full t-chip">v2.2.1</span>
           </div>
-          <p class="text-xs t-text-muted leading-relaxed">시스템 트레이 상주, 전역 빠른 기록 단축키(<strong>Ctrl+Shift+N</strong>), 오프라인 실행 라이브러리가 포함된 데스크톱 앱입니다.</p>
+          <p class="text-xs t-text-muted leading-relaxed">시스템 트레이 상주, 전역 빠른 기록 단축키(<strong>Ctrl+Shift+N</strong>), <strong>자동 업데이트</strong>, 오프라인 라이브러리가 포함된 데스크톱 앱입니다.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <a href="https://github.com/ykapplab/ykapplab.github.io/releases/download/chalna-v2.2.0/CHALNA-2.2.0-Setup.exe" target="_blank" rel="noopener noreferrer"
+            <a href="https://github.com/ykapplab/ykapplab.github.io/releases/download/chalna-v2.2.1/CHALNA-2.2.1-Setup.exe" target="_blank" rel="noopener noreferrer"
               class="block w-full text-center py-2.5 rounded-xl t-accent-bg text-xs font-bold hover:opacity-90 transition">
               설치형 받기 (Setup.exe) ↗
             </a>
-            <a href="https://github.com/ykapplab/ykapplab.github.io/releases/download/chalna-v2.2.0/CHALNA-2.2.0-Portable.exe" target="_blank" rel="noopener noreferrer"
+            <a href="https://github.com/ykapplab/ykapplab.github.io/releases/download/chalna-v2.2.1/CHALNA-2.2.1-Portable.exe" target="_blank" rel="noopener noreferrer"
               class="block w-full text-center py-2.5 rounded-xl t-chip text-xs font-bold hover:opacity-85 transition">
               무설치 받기 (Portable.exe) ↗
             </a>

@@ -1,0 +1,15 @@
+{
+  "version": "2.2.1",
+  "releaseDate": "2027-01-02",
+  "downloadUrl": "https://github.com/ykapplab/ykapplab.github.io/releases/download/chalna-v2.2.1/CHALNA-2.2.1-Setup.exe",
+  "fileName": "CHALNA-2.2.1-Setup.exe",
+  "fileSizeBytes": 82456636,
+  "sha256": "6fd46ce873f958d092dbd8dd0bf6641ba8de28311ba9fc1548f17d0f9de329f0",
+  "portableUrl": "https://github.com/ykapplab/ykapplab.github.io/releases/download/chalna-v2.2.1/CHALNA-2.2.1-Portable.exe",
+  "portableFileName": "CHALNA-2.2.1-Portable.exe",
+  "portableSizeBytes": 82167360,
+  "portableSha256": "60b55df9bf136d2372903dabe409dea9308969f397b9c615cc80fca0acb34b45",
+  "releasePageUrl": "https://github.com/ykapplab/ykapplab.github.io/releases/tag/chalna-v2.2.1",
+  "minOs": "Windows 10 / 11 (64-bit)",
+  "releaseNotes": "CHALNA v2.2.1: Windows 자동 업데이트 모듈 탑재 (시작 시/6시간 주기/트레이·설정 수동 확인, HTTPS·SHA-256 무결성 검증, 설치형 및 무설치 Portable 원클릭 업데이트 지원)"
+}

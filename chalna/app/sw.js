@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chalna-web-v5';
+const CACHE_NAME = 'chalna-web-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
