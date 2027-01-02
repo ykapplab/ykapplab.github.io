@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>개인정보처리방침 | BreakMate (YK App Lab)</title>
-  <meta name="description" content="BreakMate (캐릭터 휴식 알림) 공식 개인정보처리방침 — 100% 오프라인 로컬 저장, 외부 통신 0건, 전역 단축키 일시 등록 및 라이선스 고지." />
+  <meta name="description" content="BreakMate (캐릭터 휴식 알림) 공식 개인정보처리방침 — 로컬 설정 저장, 선택적 자동 업데이트 확인(SHA-256 검증), 무광고·무텔레메트리, 전역 단축키 일시 등록 및 라이선스 고지." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ykapplab.github.io/breakmate/privacy.html" />
   <link rel="icon" type="image/png" href="assets/images/breakmate-icon.png" />
@@ -119,20 +119,25 @@
         <img src="assets/images/breakmate-icon.png" alt="BreakMate 아이콘" />
         <div>
           <h1>BreakMate 개인정보처리방침</h1>
-          <p>YK App Lab (와이케이앱랩) · Windows 데스크톱 애플리케이션 (v1.3.2)</p>
+          <p>YK App Lab (와이케이앱랩) · Windows 데스크톱 애플리케이션 (v1.3.4)</p>
         </div>
       </div>
 
       <div class="meta-banner">
-        <strong>핵심 원칙:</strong> BreakMate는 회원가입, 로그인, 자체 서버 연동, 광고 SDK, 분석(Analytics), 텔레메트리, 자동 업데이트, 외부 크래시 리포트 기능이 없는 <strong>100% 오프라인 로컬(Local-First)</strong> Windows 앱입니다. 앱 본체는 어떠한 외부 네트워크 요청도 발생시키지 않습니다.
+        <strong>핵심 원칙:</strong> BreakMate는 회원가입, 로그인, 자체 서버 연동, 광고 SDK, 분석(Analytics), 텔레메트리, 외부 크래시 리포트 기능이 없는 <strong>로컬 우선(Local-First)</strong> Windows 앱입니다. 외부 통신은 <strong>새 버전 확인(자동 업데이트 확인 옵션, 기본 ON · 설정에서 해제 가능)</strong>에 한해 읽기 전용으로만 수행되며, 사용자 개인정보나 앱 설정·사용 이력은 절대 전송하지 않습니다.
       </div>
 
       <section>
-        <h2>1. 개인정보 처리 원칙 (완전 오프라인 · 서버 전송 없음)</h2>
+        <h2>1. 개인정보 처리 원칙 (로컬 저장 · 사용자 데이터 전송 없음)</h2>
         <p>
           <strong>BreakMate</strong>(이하 "앱")는 YK App Lab(와이케이앱랩)이 제작·배포하는 Windows 데스크톱 휴식 알림 애플리케이션입니다.
-          앱은 <strong>회원가입, 로그인, 자체 서버 연동, 광고 SDK, 분석(Analytics), 텔레메트리, 자동 업데이트, 외부 크래시 리포트 기능을 일절 포함하지 않으며, 어떠한 외부 네트워크 요청도 발생시키지 않습니다.</strong>
+          앱은 <strong>회원가입, 로그인, 자체 서버 연동, 광고 SDK, 분석(Analytics), 텔레메트리, 외부 크래시 리포트 기능을 일절 포함하지 않습니다.</strong>
           모든 설정 정보는 이용자의 PC 내부에만 저장되며 개발자에게 전송되지 않습니다.
+        </p>
+        <p style="margin-top: 8px;">
+          <strong>자동 업데이트 확인 네트워크 안내 (v1.3.4~):</strong>
+          앱 시작 시 자동 업데이트 확인 옵션(<em>"앱 시작 시 자동 업데이트 확인"</em>, 설정에서 끌 수 있음)이 켜져 있거나 사용자가 직접 <em>"업데이트 확인"</em> 버튼을 누른 경우에만, 최신 버전 번호·해시 정보를 읽기 위해 <code>https://ykapplab.github.io/breakmate/version.json</code> 및 <code>https://api.github.com/repos/ykapplab/BreakMate/releases/latest</code>에 <strong>단순 조회(HTTP GET)</strong> 요청을 보냅니다.
+          요청 시 개인정보·설정값·기기 식별자는 전송되지 않으며(표준 User-Agent <code>BreakMate-Updater/&lt;버전&gt;</code>만 포함), 사용자가 직접 업데이트를 승인한 경우에만 신뢰된 HTTPS GitHub 도메인에서 설치 파일을 내려받아 <strong>SHA-256 무결성 검증</strong> 후 실행합니다. 호스팅 제공자(GitHub)의 표준 접속 로그 처리 정책이 적용될 수 있습니다.
         </p>
       </section>
 
@@ -152,7 +157,7 @@
               <tr>
                 <td>사용자 설정 파일</td>
                 <td><code>%APPDATA%\BreakMate\settings.json</code><br />(저장 시 임시 파일 <code>settings.json.tmp</code> 교체)</td>
-                <td>집중/휴식 시간, 선택 캐릭터 ID, 걷기 거리·방향·속도, 모니터 선택, 효과음·전체화면 대기·프레임 모드, 커스텀 대사 문구, 전역 단축키 설정 등 앱 환경설정</td>
+                <td>집중/휴식 시간, 선택 캐릭터 ID, 랜덤 모드/제외 목록, 걷기 거리·방향·속도, 모니터 선택, 효과음·전체화면 대기·프레임 모드, 자동 업데이트 확인 여부·건너뛴 버전, 커스텀 대사 문구, 전역 단축키 설정 등 앱 환경설정</td>
                 <td>없음</td>
               </tr>
               <tr>
@@ -223,7 +228,7 @@
       <section>
         <h2>6. 보안 경고(Windows Defender SmartScreen) 및 무결성 안내</h2>
         <p>
-          현재 BreakMate 설치 파일(<code>BreakMateSetup-v1.3.2.exe</code>) 및 포터블 ZIP에는 별도의 상용 코드 서명(Authenticode) 인증서가 적용되어 있지 않아, 초기 실행 시 Windows Defender SmartScreen에서 <em>"Windows의 PC 보호(알 수 없는 게시자)"</em> 경고가 표시될 수 있습니다.
+          현재 BreakMate 설치 파일(<code>BreakMateSetup-v1.3.4.exe</code>) 및 포터블 ZIP에는 별도의 상용 코드 서명(Authenticode) 인증서가 적용되어 있지 않아, 초기 실행 시 Windows Defender SmartScreen에서 <em>"Windows의 PC 보호(알 수 없는 게시자)"</em> 경고가 표시될 수 있습니다.
         </p>
         <ul>
           <li>반드시 <strong>공식 배포처(<code>ykapplab.github.io/breakmate</code> 또는 <code>github.com/ykapplab/BreakMate/releases</code>)</strong>에서 내려받고, 게시된 <strong>SHA-256 해시 값</strong>을 비교해 파일 무결성을 확인해 주세요.</li>
@@ -234,7 +239,7 @@
       <section>
         <h2>7. 오픈소스 · 런타임 및 에셋 라이선스 고지</h2>
         <ul>
-          <li><strong>.NET 8 Desktop Runtime (Microsoft Corporation):</strong> 설치 파일(<code>BreakMateSetup-v1.3.2.exe</code>)에는 self-contained 배포를 통해 .NET 8 Desktop Runtime이 자체 포함되어 있습니다. .NET 소스 코드는 MIT 라이선스이나, 동봉되는 Microsoft 공식 런타임 바이너리는 <strong>Microsoft .NET Library License</strong>(Distributable Code 조항)의 적용을 받으며 본 앱과 분리하여 단독 재배포할 수 없습니다. 본 앱은 Microsoft와 제휴되거나 보증되지 않습니다.</li>
+          <li><strong>.NET 8 Desktop Runtime (Microsoft Corporation):</strong> 설치 파일(<code>BreakMateSetup-v1.3.4.exe</code>)에는 self-contained 배포를 통해 .NET 8 Desktop Runtime이 자체 포함되어 있습니다. .NET 소스 코드는 MIT 라이선스이나, 동봉되는 Microsoft 공식 런타임 바이너리는 <strong>Microsoft .NET Library License</strong>(Distributable Code 조항)의 적용을 받으며 본 앱과 분리하여 단독 재배포할 수 없습니다. 본 앱은 Microsoft와 제휴되거나 보증되지 않습니다.</li>
           <li><strong>Inno Setup 6 (Jordan Russell / Martijn Laan):</strong> Windows 설치 마법사는 Inno Setup 6으로 패키징되었으며, Inno Setup 라이선스 조건(<code>LICENSE.TXT</code>, 저작권 및 출처 고지 보존)에 따라 사용되었습니다.</li>
           <li><strong>서드파티 NuGet 패키지 및 폰트:</strong> 별도의 서드파티 NuGet 패키지나 동봉 폰트를 포함하지 않으며, Windows 시스템 기본 폰트를 사용합니다.</li>
           <li><strong>캐릭터 에셋 및 가상 인물 고지:</strong> 앱 내 캐릭터는 생성형 AI로 제작된 <strong>가상의 오리지널 캐릭터</strong>이며, 어떠한 실존 인물·연예인·브랜드와도 공식적으로 제휴되거나 관련되지 않습니다. 배경 제거 후처리에는 로컬 환경에서 BRIA AI의 <code>RMBG-2.0</code> 모델(비상업적 CC BY-NC 4.0)이 사용되었습니다. 에셋 무단 추출·별도 재배포를 삼가 주세요.</li>

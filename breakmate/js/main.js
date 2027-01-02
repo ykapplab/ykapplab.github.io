@@ -12,20 +12,20 @@
   const GITHUB_LATEST_API = "https://api.github.com/repos/ykapplab/BreakMate/releases/latest";
 
   let releaseMeta = {
-    version: "1.3.2",
+    version: "1.3.4",
     releaseDate: "2027-01-02",
-    downloadUrl: "https://github.com/ykapplab/BreakMate/releases/download/v1.3.2/BreakMateSetup-v1.3.2.exe",
-    fileName: "BreakMateSetup-v1.3.2.exe",
-    fileSizeBytes: 72893363,
-    sha256: "a0b202ae832f583862d13b69320088ebe8b2d3eafab9208eb5dbea83a90df979",
-    portableUrl: "https://github.com/ykapplab/BreakMate/releases/download/v1.3.2/BreakMate-v1.3.2-win-x64.zip",
-    portableFileName: "BreakMate-v1.3.2-win-x64.zip",
-    portableSizeBytes: 23604478,
-    portableSha256: "c96334c02c765274b052a0c44f7e154dfeb4c4c29f319dbfa5758868c38d767b",
-    releasePageUrl: "https://github.com/ykapplab/BreakMate/releases/tag/v1.3.2"
+    downloadUrl: "https://github.com/ykapplab/BreakMate/releases/download/v1.3.4/BreakMateSetup-v1.3.4.exe",
+    fileName: "BreakMateSetup-v1.3.4.exe",
+    fileSizeBytes: 74032561,
+    sha256: "ddcc1e6fe125153f0eced66e9bf590737b94c62dd6709e5522b85619d9421541",
+    portableUrl: "https://github.com/ykapplab/BreakMate/releases/download/v1.3.4/BreakMate-v1.3.4-win-x64.zip",
+    portableFileName: "BreakMate-v1.3.4-win-x64.zip",
+    portableSizeBytes: 24749881,
+    portableSha256: "0c4a737186fded4d5f8f5bf73017ac6a7e4665626d6dd285397d2eecbe683371",
+    releasePageUrl: "https://github.com/ykapplab/BreakMate/releases/tag/v1.3.4"
   };
 
-  // v1.3.2 actual bundled 10 characters (public display keeps neutral original persona labels per Legal review)
+  // v1.3.4 actual bundled 10 characters (public display keeps neutral original persona labels per Legal review)
   const CHARACTERS = [
     { id: "navy_suit", name: "지우", role: "팀 리더", desc: "네이비 수트 · 당당한 포즈", hasWalk: true, hasTurn: true },
     { id: "fight_girl", name: "하나", role: "화이팅 리더", desc: "화이트 오프숄더 · 파이팅 포즈", hasWalk: true, hasTurn: true },
@@ -179,9 +179,9 @@
   const charGrid = document.getElementById("charGrid");
 
   let activeChar = CHARACTERS[0];
-  let direction = "right"; // right -> left default (v1.3.2)
-  let heightPct = 20; // v1.3.2 default 20% (mapped visually to legible min in mini monitor)
-  let distPct = 10; // v1.3.2 default 10%
+  let direction = "right"; // right -> left default (v1.3.4)
+  let heightPct = 20; // v1.3.4 default 20% (mapped visually to legible min in mini monitor)
+  let distPct = 10; // v1.3.4 default 10%
   let fpsMode = 60;
   let animRaf = 0;
   let timerInterval = 0;
