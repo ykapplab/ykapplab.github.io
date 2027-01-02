@@ -12,12 +12,12 @@
   const toastEl = document.getElementById("toast");
 
   let releaseMeta = {
-    version: "1.1.2",
-    releaseDate: "2026-12-29",
-    downloadUrl: "https://github.com/ykapplab/quad-explorer/releases/download/v1.1.2/QuadExplorerSetup-1.1.2.exe",
-    fileName: "QuadExplorerSetup-1.1.2.exe",
-    fileSizeBytes: 52225967,
-    sha256: "6c9b5ffccb0d3a3194ab017b52b291934f5c50d46c81d783ea16786e034fa83e"
+    version: "1.1.3",
+    releaseDate: "2027-01-02",
+    downloadUrl: "https://github.com/ykapplab/quad-explorer/releases/download/v1.1.3/QuadExplorerSetup-1.1.3.exe",
+    fileName: "QuadExplorerSetup-1.1.3.exe",
+    fileSizeBytes: 52214994,
+    sha256: "fa08c5b56e9e14caba0706ddec271bf8774794aba24d132925c9af3f425834dc"
   };
 
   function showToast(msg) {
