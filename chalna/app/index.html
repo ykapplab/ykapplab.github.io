@@ -7,7 +7,9 @@
 
   <!-- PWA 매니페스트 & 아이콘 -->
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="assets/chalna-icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <meta name="theme-color" content="#7c3aed" />
 
   <!-- 웹 폰트: Pretendard + Google Fonts (고운바탕, 노토세리프, 나눔고딕, 손글씨체) -->
@@ -16,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Nanum+Gothic:wght@400;700;800&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS (오프라인 내장) -->
+  <script src="vendor/tailwindcss.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -31,12 +33,12 @@
     };
   </script>
 
-  <!-- Leaflet 지도 CSS/JS (머문곳 탭) -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Leaflet 지도 CSS/JS (머문곳 탭 · 오프라인 내장) -->
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <script src="vendor/leaflet/leaflet.js"></script>
 
-  <!-- EXIF GPS 파서 (사진 위치 자동 추출) -->
-  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
+  <!-- EXIF GPS 파서 (사진 위치 자동 추출 · 오프라인 내장) -->
+  <script src="vendor/exifr.lite.umd.js"></script>
 
   <!-- Google Identity Services (GIS) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -100,6 +102,12 @@
         <!-- 테마 빠른 전환 -->
         <button id="btn-theme-toggle" title="다크/라이트 빠른 전환" class="w-9 h-9 rounded-xl flex items-center justify-center t-chip text-sm hover:opacity-85 transition">
           🌙
+        </button>
+
+        <!-- Windows 앱 설치 / .exe 다운로드 (웹 환경에서만 노출) -->
+        <button id="btn-install-app" title="Windows 앱 설치 / .exe 다운로드" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl t-chip text-xs font-semibold hover:opacity-85 transition">
+          <span>💻</span>
+          <span class="hidden lg:inline" data-i18n="installApp">앱 설치</span>
         </button>
 
         <!-- 설정 버튼 -->
@@ -269,11 +277,11 @@
 
   <!-- 푸터 -->
   <footer class="mt-auto border-t t-border py-5 text-center text-xs t-text-muted">
-    <p id="footer-platform-note">찰나(CHALNA) Web &amp; Windows App • Google Drive AppData 양방향 LWW 무손실 동기화</p>
+    <p id="footer-platform-note">찰나(CHALNA) v2.2.0 • Windows Desktop(.exe) &amp; PWA • Google Drive AppData 양방향 LWW 무손실 동기화</p>
   </footer>
 
-  <!-- HEIC/HEIF 변환 지원 -->
-  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+  <!-- HEIC/HEIF 변환 지원 (오프라인 내장) -->
+  <script src="vendor/heic2any.min.js"></script>
 
   <!-- 메인 앱 모듈 -->
   <script type="module" src="js/app.js"></script>

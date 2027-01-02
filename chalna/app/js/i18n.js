@@ -90,7 +90,10 @@ const STRINGS = {
     settingsLang: '언어 (Language)',
     settingsSecurity: 'PIN 잠금 보안',
     settingsBackup: '로컬 백업 & 복원',
-    settingsCache: '로컬 저장소 관리'
+    settingsCache: '로컬 저장소 관리',
+    installApp: '앱 설치',
+    installModalTitle: 'Windows 앱 설치 & 다운로드',
+    installModalDesc: '찰나를 PC에서 앱처럼 더 빠르게 실행하세요. 경량 PWA와 독립 .exe 버전을 모두 지원합니다.'
   },
   EN: {
     appName: 'CHALNA',
@@ -178,7 +181,10 @@ const STRINGS = {
     settingsLang: 'Language',
     settingsSecurity: 'PIN Lock Security',
     settingsBackup: 'Local Backup & Restore',
-    settingsCache: 'Local Storage'
+    settingsCache: 'Local Storage',
+    installApp: 'Install App',
+    installModalTitle: 'Install Windows App & Download',
+    installModalDesc: 'Run CHALNA like a native desktop app. Both lightweight PWA and standalone .exe builds are available.'
   },
   ES: {
     appName: 'CHALNA',
@@ -266,7 +272,10 @@ const STRINGS = {
     settingsLang: 'Idioma',
     settingsSecurity: 'Bloqueo PIN',
     settingsBackup: 'Copia Local',
-    settingsCache: 'Almacenamiento'
+    settingsCache: 'Almacenamiento',
+    installApp: 'Instalar',
+    installModalTitle: 'Instalar App de Windows',
+    installModalDesc: 'Usa CHALNA como app de escritorio. Disponible como PWA ligera y ejecutable .exe.'
   }
 };
 

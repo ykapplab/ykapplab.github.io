@@ -48,6 +48,9 @@ class ChalnaApp {
     this.lastSyncAttemptAt = 0;
     this.autoSyncTimer = null;
     this._authRefreshAttempted = false;
+
+    // PWA 설치 프롬프트 상태
+    this.deferredInstallPrompt = null;
   }
 
   async init() {
@@ -84,15 +87,61 @@ class ChalnaApp {
     auth.init(() => this.setupAuthListeners());
     this.setupAutoSyncTriggers();
 
-    // 6. PWA 서비스 워커 등록
+    // 6. PWA 서비스 워커 등록 (Electron 데스크톱 앱은 asar 내장 파일 직접 사용)
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      if (this.isElectronEnv()) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((r) => r.unregister().catch(() => {}));
+        }).catch(() => {});
+      } else {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
     }
 
-    // 7. URL 파라미터(?action=new)로 빠른 기록 창 바로 열기 지원 (Windows 단축키/트레이용)
+    // 7. PWA 설치 프롬프트 및 플랫폼 안내 초기화
+    this.setupPwaInstallHandlers();
+
+    // 8. URL 파라미터(?action=new / ?oauthPortFallback=1) 처리
     const params = new URLSearchParams(window.location.search);
+    if (params.get('oauthPortFallback') === '1') {
+      setTimeout(() => {
+        this.showToast('ℹ️ 5173 포트가 사용 중이라 임시 포트로 열렸습니다. Google 연동 대신 ZIP 백업을 이용하거나 5173 앱 종료 후 재실행해 주세요.');
+      }, 450);
+    }
     if (params.get('action') === 'new') {
       setTimeout(() => this.composer.open(null, 'TEXT'), 250);
+    }
+  }
+
+  isElectronEnv() {
+    return /Electron/i.test(navigator.userAgent || '') || new URLSearchParams(window.location.search).get('mode') === 'win';
+  }
+
+  isStandalonePwa() {
+    return Boolean(window.matchMedia?.('(display-mode: standalone)').matches || window.navigator?.standalone);
+  }
+
+  setupPwaInstallHandlers() {
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      this.deferredInstallPrompt = e;
+      this.updateInstallButtonVisibility();
+    });
+    window.addEventListener('appinstalled', () => {
+      this.deferredInstallPrompt = null;
+      this.updateInstallButtonVisibility();
+      this.showToast('✅ 찰나 Windows 앱(PWA) 설치가 완료되었습니다!');
+    });
+    this.updateInstallButtonVisibility();
+  }
+
+  updateInstallButtonVisibility() {
+    const btn = document.getElementById('btn-install-app');
+    if (!btn) return;
+    if (this.isElectronEnv() || this.isStandalonePwa()) {
+      btn.classList.add('hidden');
+    } else {
+      btn.classList.remove('hidden');
     }
   }
 
@@ -118,9 +167,10 @@ class ChalnaApp {
     if (searchInput) searchInput.placeholder = t('searchPlaceholder');
     const sub = document.getElementById('header-subtitle');
     if (sub) sub.innerText = t('appSubtitle');
-    const isElectron = /Electron/i.test(navigator.userAgent || '') || new URLSearchParams(window.location.search).get('mode') === 'win';
+    const isElectron = this.isElectronEnv();
     const badge = document.getElementById('platform-badge');
     if (badge) badge.innerText = isElectron ? 'WIN' : t('desktopBadge');
+    this.updateInstallButtonVisibility();
   }
 
   checkPinLockOnStartup() {
@@ -320,6 +370,7 @@ class ChalnaApp {
       if (this.currentView === 'map') this.renderCurrentView();
     });
     document.getElementById('btn-settings')?.addEventListener('click', () => this.openSettingsModal());
+    document.getElementById('btn-install-app')?.addEventListener('click', () => this.openInstallModal());
 
     // 라이트박스 모달 제어 (닫기, 슬라이드, 줌, 다운로드)
     const modal = document.getElementById('image-modal');
@@ -791,6 +842,15 @@ class ChalnaApp {
             <button id="set-clear-cache" class="w-full py-2 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold hover:bg-rose-500/25">미디어 캐시 비우기</button>
           </div>
         </div>
+
+        <!-- 7. 앱 버전 및 Windows 앱 설치 안내 -->
+        <div class="p-4 rounded-2xl t-modal-surface border t-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h4 class="text-xs font-extrabold t-text">${this.isElectronEnv() ? '🪟 찰나 Windows 데스크톱 앱 v2.2.0' : '💻 Windows 데스크톱 앱 설치 / 다운로드 (v2.2.0)'}</h4>
+            <p class="text-[11px] t-text-muted">${this.isElectronEnv() ? '창을 닫아도 시스템 트레이에서 실행됩니다. Ctrl+Shift+N으로 빠른 기록을 열 수 있어요.' : '초경량 PWA 설치 또는 트레이·전역 단축키 포함 독립 .exe 버전을 선택할 수 있습니다.'}</p>
+          </div>
+          ${this.isElectronEnv() ? '' : '<button id="set-open-install" class="px-3.5 py-2 rounded-xl t-accent-bg text-xs font-bold shrink-0">설치 방법 보기</button>'}
+        </div>
       </div>
     `;
 
@@ -914,11 +974,88 @@ class ChalnaApp {
       }
     });
 
+    document.getElementById('set-open-install')?.addEventListener('click', () => {
+      wrapper.remove();
+      this.openInstallModal();
+    });
+
     document.getElementById('set-clear-cache')?.addEventListener('click', async () => {
       if (!confirm('로컬 미디어 캐시를 비우시겠습니까? (구글 드라이브 동기화 시 다시 불러옵니다)')) return;
       await db.clearMediaBlobs();
       drive.revokeAllBlobUrls();
       this.showToast('🧹 미디어 캐시가 정리되었습니다.');
+      wrapper.remove();
+    });
+  }
+
+  // ── Windows 앱 설치 / .exe 다운로드 모달 ──
+  openInstallModal() {
+    document.getElementById('install-modal')?.remove();
+    const canPrompt = Boolean(this.deferredInstallPrompt);
+    const wrapper = document.createElement('div');
+    wrapper.id = 'install-modal';
+    wrapper.className = 'fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4';
+    wrapper.innerHTML = `
+      <div class="t-card border rounded-3xl w-full max-w-lg p-6 shadow-2xl space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="assets/icon-192.png" alt="CHALNA" class="w-11 h-11 rounded-2xl shadow-sm border t-border" />
+            <div>
+              <h3 class="text-base font-black t-text">${t('installModalTitle')}</h3>
+              <p class="text-xs t-text-muted">${t('installModalDesc')}</p>
+            </div>
+          </div>
+          <button id="install-close" class="w-8 h-8 rounded-full t-chip text-sm font-bold shrink-0">✕</button>
+        </div>
+
+        <!-- 옵션 1: 경량 PWA -->
+        <div class="p-4 rounded-2xl t-modal-surface border-2 t-accent-border space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold t-text">⚡ 경량 Windows 앱 설치 (PWA · 권장)</h4>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full t-accent-soft">보안 경고 없음</span>
+          </div>
+          <p class="text-xs t-text-muted leading-relaxed">수 MB 초경량 용량으로 시작 메뉴·작업 표시줄에 추가되며 항상 최신 버전으로 자동 유지됩니다.</p>
+          ${canPrompt
+            ? '<button id="btn-trigger-pwa-install" class="w-full py-2.5 rounded-xl t-accent-bg text-xs font-bold shadow-sm">지금 Windows에 설치하기</button>'
+            : '<p class="text-[11px] t-text-secondary bg-black/5 dark:bg-white/5 rounded-xl p-2.5 leading-relaxed">Edge 또는 Chrome 주소창 오른쪽의 <strong>앱 설치(🖥️/⊕)</strong> 아이콘을 클릭하거나, 메뉴 → <strong>앱 → 이 사이트를 앱으로 설치</strong>를 선택해 주세요.</p>'
+          }
+        </div>
+
+        <!-- 옵션 2: Electron 독립 .exe -->
+        <div class="p-4 rounded-2xl t-modal-surface border t-border space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold t-text">🪟 독립 Windows 앱 (.exe · 설치/무설치)</h4>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full t-chip">v2.2.0</span>
+          </div>
+          <p class="text-xs t-text-muted leading-relaxed">시스템 트레이 상주, 전역 빠른 기록 단축키(<strong>Ctrl+Shift+N</strong>), 오프라인 실행 라이브러리가 포함된 데스크톱 앱입니다.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <a href="https://github.com/ykapplab/ykapplab.github.io/releases/download/chalna-v2.2.0/CHALNA-2.2.0-Setup.exe" target="_blank" rel="noopener noreferrer"
+              class="block w-full text-center py-2.5 rounded-xl t-accent-bg text-xs font-bold hover:opacity-90 transition">
+              설치형 받기 (Setup.exe) ↗
+            </a>
+            <a href="https://github.com/ykapplab/ykapplab.github.io/releases/download/chalna-v2.2.0/CHALNA-2.2.0-Portable.exe" target="_blank" rel="noopener noreferrer"
+              class="block w-full text-center py-2.5 rounded-xl t-chip text-xs font-bold hover:opacity-85 transition">
+              무설치 받기 (Portable.exe) ↗
+            </a>
+          </div>
+          <p class="text-[10px] t-text-muted leading-relaxed">※ 미서명 배포 파일은 최초 실행 시 Windows SmartScreen 안내가 뜰 수 있으며, <em>추가 정보 → 실행</em>으로 실행할 수 있습니다.</p>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrapper);
+    wrapper.addEventListener('click', (e) => { if (e.target === wrapper) wrapper.remove(); });
+    document.getElementById('install-close')?.addEventListener('click', () => wrapper.remove());
+    document.getElementById('btn-trigger-pwa-install')?.addEventListener('click', async () => {
+      if (!this.deferredInstallPrompt) return;
+      this.deferredInstallPrompt.prompt();
+      try {
+        const choice = await this.deferredInstallPrompt.userChoice;
+        if (choice?.outcome === 'accepted') {
+          this.showToast('✨ 찰나 Windows 앱 설치를 시작합니다.');
+        }
+      } catch (_err) {}
+      this.deferredInstallPrompt = null;
+      this.updateInstallButtonVisibility();
       wrapper.remove();
     });
   }

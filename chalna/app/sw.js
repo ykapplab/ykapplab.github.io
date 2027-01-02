@@ -1,10 +1,21 @@
-const CACHE_NAME = 'chalna-web-v4';
+const CACHE_NAME = 'chalna-web-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/themes.css',
   './assets/chalna-icon.svg',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/icon-maskable-512.png',
+  './vendor/tailwindcss.js',
+  './vendor/leaflet/leaflet.css',
+  './vendor/leaflet/leaflet.js',
+  './vendor/leaflet/images/marker-icon.png',
+  './vendor/leaflet/images/marker-icon-2x.png',
+  './vendor/leaflet/images/marker-shadow.png',
+  './vendor/exifr.lite.umd.js',
+  './vendor/heic2any.min.js',
   './js/config.js',
   './js/i18n.js',
   './js/settings.js',
