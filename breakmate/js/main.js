@@ -36,7 +36,7 @@
     { id: "legal_advisor", name: "하은", role: "법률 어드바이저", desc: "하늘색 재킷 · 스카프 오피스", hasWalk: true, hasTurn: false },
     { id: "sns_creator", name: "예린", role: "SNS 크리에이터", desc: "핑크 시스루 · 브라운 스커트", hasWalk: true, hasTurn: false },
     { id: "rose_knit", name: "다은", role: "니트 원피스 모델", desc: "로즈베이지 니트 원피스", hasWalk: false, hasTurn: false },
-    { id: "karina_ai", name: "AI 오퍼레이터", role: "가상 오퍼레이터 (앱 내 포함)", desc: "헤드셋 · 홀로그램 인터페이스", hasWalk: true, hasTurn: true }
+    { id: "ai_operator", name: "아라", role: "AI 오퍼레이터", desc: "헤드셋 · 홀로그램 인터페이스", hasWalk: true, hasTurn: true }
   ];
 
   // Sample lines matching BreakMate.Models.MessageLibrary
