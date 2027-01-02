@@ -1,15 +1,15 @@
 {
-  "version": "1.3.4",
+  "version": "1.3.5",
   "releaseDate": "2027-01-02",
-  "downloadUrl": "https://github.com/ykapplab/BreakMate/releases/download/v1.3.4/BreakMateSetup-v1.3.4.exe",
-  "fileName": "BreakMateSetup-v1.3.4.exe",
-  "fileSizeBytes": 74032561,
-  "sha256": "ddcc1e6fe125153f0eced66e9bf590737b94c62dd6709e5522b85619d9421541",
-  "portableUrl": "https://github.com/ykapplab/BreakMate/releases/download/v1.3.4/BreakMate-v1.3.4-win-x64.zip",
-  "portableFileName": "BreakMate-v1.3.4-win-x64.zip",
-  "portableSizeBytes": 24749881,
-  "portableSha256": "0c4a737186fded4d5f8f5bf73017ac6a7e4665626d6dd285397d2eecbe683371",
-  "releasePageUrl": "https://github.com/ykapplab/BreakMate/releases/tag/v1.3.4",
+  "downloadUrl": "https://github.com/ykapplab/BreakMate/releases/download/v1.3.5/BreakMateSetup-v1.3.5.exe",
+  "fileName": "BreakMateSetup-v1.3.5.exe",
+  "fileSizeBytes": 74037692,
+  "sha256": "6fc6d364d32f6b84488c447f118d0f9192c3efb8860305d967849f58dd8cd49d",
+  "portableUrl": "https://github.com/ykapplab/BreakMate/releases/download/v1.3.5/BreakMate-v1.3.5-win-x64.zip",
+  "portableFileName": "BreakMate-v1.3.5-win-x64.zip",
+  "portableSizeBytes": 24749959,
+  "portableSha256": "9a9b7411fe39907eabe00f13f0e48aefbe2b702d6851e7f73d302d2eb6a9a74b",
+  "releasePageUrl": "https://github.com/ykapplab/BreakMate/releases/tag/v1.3.5",
   "minOs": "Windows 10 / 11 (64-bit)",
-  "releaseNotes": "BreakMate v1.3.4: SHA-256 무결성 검증 기반 자동 업데이트 모듈(ykapplab 홈페이지·GitHub Releases 듀얼 조회, 설치본 무음 업데이트·자동 재실행, 트레이/헤더 업데이트 확인, 시작 시 자동 확인 ON/OFF) 추가 + v1.3.3 7종 캐릭터 ~55~60° 중간 턴 스프라이트 4단계 자연 회전 포함"
+  "releaseNotes": "BreakMate v1.3.5: AI 오퍼레이터 캐릭터 명칭·식별자 중립화(아라 / ai_operator), 첫 실행 기본 캐릭터 지우(navy_suit) 변경, 기존 v1.3.4 사용자 설정(SelectedCharacterId · RandomExcludedCharacterIds) 자동 마이그레이션 지원"
 }
