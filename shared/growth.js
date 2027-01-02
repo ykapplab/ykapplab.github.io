@@ -96,17 +96,26 @@
       path: "quad-explorer/",
       icon: "icons/quad-explorer.png",
     },
+    breakmate: {
+      id: "breakmate",
+      name: "BreakMate",
+      sub: "캐릭터가 걸어 나와 쉬는 시간을 챙겨주는 휴식 알림",
+      badge: "Windows · 무료",
+      path: "breakmate/",
+      icon: "icons/breakmate.png",
+    },
   };
 
   // 앱별 맥락에 맞는 연관 추천 3종
   const RECOMMENDATIONS = {
-    "sodam-calendar": ["chalna", "PosiEcho", "quad-explorer"],
+    "sodam-calendar": ["chalna", "PosiEcho", "breakmate"],
     dripmate: ["campfire", "sodam-calendar", "PosiEcho"],
     PosiEcho: ["campfire", "chalna", "sodam-calendar"],
-    chalna: ["sodam-calendar", "run3d", "PosiEcho"],
+    chalna: ["sodam-calendar", "run3d", "breakmate"],
     campfire: ["PosiEcho", "dripmate", "run3d"],
     run3d: ["chalna", "campfire", "sodam-calendar"],
-    "quad-explorer": ["chalna", "sodam-calendar", "run3d"],
+    "quad-explorer": ["breakmate", "chalna", "sodam-calendar"],
+    breakmate: ["quad-explorer", "chalna", "PosiEcho"],
   };
 
   // -------------------------------------------------------------------------
@@ -223,6 +232,14 @@
       badge: "Windows · Free",
       path: "en/quad-explorer.html",
       icon: "icons/quad-explorer.png",
+    },
+    breakmate: {
+      id: "breakmate",
+      name: "BreakMate",
+      sub: "Gentle character break timer for Windows (100% local)",
+      badge: "Windows · Free",
+      path: "en/breakmate.html",
+      icon: "icons/breakmate.png",
     },
     run3d: {
       id: "run3d",
@@ -447,7 +464,7 @@
             <span class="yk-cp-eyebrow">YK APP LAB STUDIO</span>
             <h2 class="yk-cp-title">${isEn ? "More Lightweight Apps from YK App Lab" : "함께 쓰면 더 좋은 와이케이앱랩의 다른 앱"}</h2>
           </div>
-          <a class="yk-cp-all" href="${basePath}${isEn ? "en/" : ""}">${isEn ? "View All Apps →" : "전체 앱 7종 보기 →"}</a>
+          <a class="yk-cp-all" href="${basePath}${isEn ? "en/" : ""}">${isEn ? "View All Apps →" : "전체 앱 10종 보기 →"}</a>
         </div>
         <div class="yk-cp-grid">${cardsHtml}</div>
         ${sponsorHtml}

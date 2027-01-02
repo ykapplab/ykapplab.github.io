@@ -1,0 +1,15 @@
+{
+  "version": "1.3.2",
+  "releaseDate": "2027-01-02",
+  "downloadUrl": "https://github.com/ykapplab/BreakMate/releases/download/v1.3.2/BreakMateSetup-v1.3.2.exe",
+  "fileName": "BreakMateSetup-v1.3.2.exe",
+  "fileSizeBytes": 72893363,
+  "sha256": "a0b202ae832f583862d13b69320088ebe8b2d3eafab9208eb5dbea83a90df979",
+  "portableUrl": "https://github.com/ykapplab/BreakMate/releases/download/v1.3.2/BreakMate-v1.3.2-win-x64.zip",
+  "portableFileName": "BreakMate-v1.3.2-win-x64.zip",
+  "portableSizeBytes": 23604478,
+  "portableSha256": "c96334c02c765274b052a0c44f7e154dfeb4c4c29f319dbfa5758868c38d767b",
+  "releasePageUrl": "https://github.com/ykapplab/BreakMate/releases/tag/v1.3.2",
+  "minOs": "Windows 10 / 11 (64-bit)",
+  "releaseNotes": "BreakMate v1.3.2: 신규 캐릭터 3종(하은·예린·다은) 추가 및 중복 정리(총 10종 5×2 그리드), 휴식 세트당 중복 방지 랜덤 캐릭터 모드 출시, v1.3.1 기본값(높이 20%·거리 10%·표준 60 FPS) 유지"
+}

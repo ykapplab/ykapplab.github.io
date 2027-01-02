@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>BreakMate — 화면으로 걸어 나와 쉬는 시간을 챙겨주는 Windows 휴식 알림 | YK App Lab</title>
+  <meta name="description" content="일하다 보면 놓치기 쉬운 쉬는 시간, 10종의 가상 캐릭터가 모니터 한쪽에서 아담하게(기본 높이 20%, 거리 10%) 걸어 나와 다정하게 챙겨주는 Windows 10/11 무료 휴식 타이머. 랜덤 캐릭터 모드, 표준 60 FPS·30/60/120 FPS 전환, 12px 무지개 타임바, 위트 있는 랜덤 대사 40종, 전역 단축키(Ctrl+Alt+E/H/W)를 광고 없이 100% 로컬로 제공합니다." />
+  <meta name="keywords" content="BreakMate, 브레이크메이트, Windows 휴식 알림, 휴식 타이머, 눈 휴식 프로그램, 스트레칭 알림, 뽀모도로 타이머 Windows, 데스크톱 캐릭터, 직장인 건강 관리 앱, 무료 윈도우 유틸리티, YK App Lab, 와이케이앱랩" />
+  <meta name="author" content="YK App Lab (와이케이앱랩)" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#0B1120" />
+  <link rel="canonical" href="https://ykapplab.github.io/breakmate/" />
+  <link rel="alternate" hreflang="ko" href="https://ykapplab.github.io/breakmate/" />
+  <link rel="alternate" hreflang="en" href="https://ykapplab.github.io/en/breakmate.html" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="assets/images/breakmate-icon.png" />
+  <link rel="apple-touch-icon" href="assets/images/breakmate-icon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="YK App Lab (와이케이앱랩)" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://ykapplab.github.io/breakmate/" />
+  <meta property="og:title" content="BreakMate — 캐릭터가 걸어 나와 쉬는 시간을 알려주는 Windows 휴식 타이머" />
+  <meta property="og:description" content="작업 화면을 크게 가리지 않는 기본 20% 크기로 톡 걸어 나와 스트레칭과 물 한 잔을 챙겨주는 무료 Windows 휴식 알림 앱. 10종 캐릭터·랜덤 캐릭터 모드, 랜덤 대사 40종, 30/60/120 FPS, 전역 단축키, 광고·추적 없는 100% 로컬 실행." />
+  <meta property="og:image" content="https://ykapplab.github.io/breakmate/assets/images/og-breakmate.png" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BreakMate — Windows 캐릭터 휴식 알림 (무료 · 100% 로컬)" />
+  <meta name="twitter:description" content="50분 집중 후 캐릭터가 부드럽게 걸어 나와 15분 휴식을 챙겨주는 Windows 앱. 기본 크기 20%·표준 60 FPS·위트 있는 랜덤 대사 기본 ON." />
+  <meta name="twitter:image" content="https://ykapplab.github.io/breakmate/assets/images/og-breakmate.png" />
+
+  <!-- Schema.org SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BreakMate",
+    "alternateName": "BreakMate 캐릭터 휴식 알림",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "ProductivityApplication",
+    "softwareVersion": "1.3.2",
+    "url": "https://ykapplab.github.io/breakmate/",
+    "downloadUrl": "https://github.com/ykapplab/BreakMate/releases/tag/v1.3.2",
+    "image": "https://ykapplab.github.io/icons/breakmate.png",
+    "screenshot": "https://ykapplab.github.io/breakmate/assets/images/og-breakmate.png",
+    "description": "집중 시간(기본 50분)이 지나면 10종의 가상 캐릭터가 화면 한쪽에서 기본 20% 높이·10% 거리로 부드럽게 걸어 나와 15분 휴식과 복귀를 위트 있는 랜덤 대사와 랜덤 캐릭터 모드로 챙겨주는 Windows 전용 휴식 타이머. 30/60/120 FPS 선택, 12px 무지개 타임바, 24프레임 피벗 턴, 전역 단축키(Ctrl+Alt+E/H/W)를 지원하며 광고·로그인·원격 수집 없이 100% 로컬로 동작합니다.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "YK App Lab (와이케이앱랩)",
+      "url": "https://ykapplab.github.io/",
+      "email": "ykapp.lab@gmail.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    }
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css?v=20270102" />
+</head>
+<body>
+
+  <!-- Ambient Glow Backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-blob blob-indigo"></div>
+    <div class="ambient-blob blob-pink"></div>
+    <div class="ambient-blob blob-sky"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="nav-left">
+        <a href="#top" class="brand-logo" aria-label="BreakMate 상단으로 이동">
+          <img src="assets/images/breakmate-icon.png" alt="BreakMate 로고" width="32" height="32" />
+          <span class="brand-wordmark">Break<span class="accent">Mate</span></span>
+          <span class="brand-badge">WINDOWS PC</span>
+        </a>
+      </div>
+
+      <nav aria-label="주요 섹션 이동">
+        <ul class="nav-links">
+          <li><a href="#demo">실행 체험</a></li>
+          <li><a href="#characters">캐릭터 10종</a></li>
+          <li><a href="#features">핵심 기능</a></li>
+          <li><a href="#hotkeys">단축키·기본값</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../" class="btn-portal-nav" title="YK App Lab 메인 포털로 이동">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>메인으로</span>
+        </a>
+        <a href="../en/breakmate.html" class="btn-portal-nav" title="English Page">EN</a>
+        <button type="button" class="btn-icon" id="themeToggleBtn" aria-label="라이트 모드로 전환"></button>
+        <button type="button" class="btn-nav-cta" data-download-cta>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Windows 다운로드</span>
+        </button>
+        <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-drawer" id="navDrawer">
+      <ul>
+        <li><a href="#demo">실행 체험</a></li>
+        <li><a href="#characters">캐릭터 10종</a></li>
+        <li><a href="#features">핵심 기능</a></li>
+        <li><a href="#hotkeys">단축키·기본값</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="../en/breakmate.html">English Page</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pills">
+            <span class="pill-studio">YK APP LAB · WINDOWS DESKTOP</span>
+            <span class="pill-status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="bm-ver">v1.3.2</span> · Windows 10/11 64-bit · 무료
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            집중하느라 놓치던 쉬는 시간,<br />
+            <span class="gradient-indigo">화면 한쪽으로 살짝 걸어 나와</span><br />
+            챙겨드려요
+          </h1>
+
+          <p class="hero-subtitle">
+            딱딱한 팝업 대신 10종의 가상 캐릭터가 부담 없는 아담한 크기(<strong>기본 높이 20%, 걸어나오는 거리 10%</strong>)로 다가와 15분 휴식과 복귀를 다정하게 알려줍니다. 설치하자마자 <strong>표준 60 FPS</strong>와 <strong>위트 있는 랜덤 대사</strong>가 바로 켜져 있어 별도 설정 없이 쾌적하게 시작하세요.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://github.com/ykapplab/BreakMate/releases/download/v1.3.2/BreakMateSetup-v1.3.2.exe" class="btn btn-primary" data-download-cta>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Windows 설치 파일 (<span class="bm-ver">v1.3.2</span> · <span class="bm-size">69.52 MB</span>)</span>
+            </a>
+
+            <button type="button" class="btn btn-secondary" data-open-modal>
+              <span>포터블 ZIP · SHA-256</span>
+            </button>
+          </div>
+
+          <div class="hero-specs">
+            <span class="spec-chip"><span class="dot" style="background: #6366F1;"></span>.NET 8 런타임 포함 설치본</span>
+            <span class="spec-chip"><span class="dot" style="background: #38BDF8;"></span>30 / 60 / 120 FPS 선택</span>
+            <span class="spec-chip"><span class="dot" style="background: #22C55E;"></span>광고 · 추적 없는 100% 로컬</span>
+          </div>
+        </div>
+
+        <!-- Hero Desktop Preview -->
+        <div class="hero-visual">
+          <div class="hero-mock-desktop" aria-label="BreakMate 휴식 알림 미리보기 화면">
+            <div class="mock-topbar">
+              <div class="mock-dots"><span></span><span></span><span></span></div>
+              <span class="mono">BreakMate <span class="bm-ver">v1.3.2</span> · 50m / 15m</span>
+              <span>기본 20%</span>
+            </div>
+            <div class="hero-stage">
+              <div class="mock-editor" aria-hidden="true">
+                <div class="mock-line accent"></div>
+                <div class="mock-line med"></div>
+                <div class="mock-line short"></div>
+                <div class="mock-line sky"></div>
+                <div class="mock-line med"></div>
+                <div class="mock-line short"></div>
+                <div class="mock-line"></div>
+              </div>
+
+              <div class="bm-bubble hero-bubble">
+                <div class="bm-bubble-head">
+                  <span class="bm-badge"><span class="bm-badge-dot"></span>휴식 알림</span>
+                  <span class="bm-timer-pill">14:58</span>
+                </div>
+                <div class="bm-bubble-title">잠깐! 모니터랑 연애 금지~ 15분만 헤어져 주세요 ☕</div>
+                <div class="bm-bubble-sub">창밖 먼 곳 보며 기지개 쭉 켜고 와요!</div>
+                <div class="bm-rainbow-meta">
+                  <span>남은 휴식 시간</span>
+                  <span>99%</span>
+                </div>
+                <div class="bm-rainbow-track">
+                  <div class="bm-rainbow-clip" style="width: 82%;">
+                    <div class="bm-rainbow-gradient"></div>
+                    <div class="bm-rainbow-gloss"></div>
+                    <div class="bm-rainbow-head"></div>
+                  </div>
+                  <div class="bm-rainbow-ticks"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+
+              <img id="heroCharImg" class="hero-char-img" src="assets/images/chars/navy_suit.webp" alt="BreakMate 휴식 알림 캐릭터 미리보기 (지우 · 팀 리더)" />
+            </div>
+            <div class="mock-taskbar">
+              <span>⊞ Windows 11 Desktop</span>
+              <span class="mono">Ctrl+Alt+E / H / W · 트레이 대기 중</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Walk-In Demo -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">INTERACTIVE PREVIEW</span>
+          <h2 class="section-title">웹에서 바로 체험하는 <span class="gradient-indigo">걷기 · 턴 · 무지개 타임바</span></h2>
+          <p class="section-desc">
+            실제 <code>BreakMate <span class="bm-ver">v1.3.2</span></code> 설치 패키지에 담긴 걷기·턴 에셋으로 동작합니다. 캐릭터를 톡 클릭하면 랜덤 반응 대사도 확인할 수 있어요.
+          </p>
+        </div>
+
+        <div class="demo-shell reveal">
+          <div class="demo-controls-top">
+            <div class="demo-btn-group">
+              <button type="button" class="demo-btn active" id="btnPlayBreak">🚶 쉬는 시간 걷기 테스트</button>
+              <button type="button" class="demo-btn pink" id="btnPlayReturn">✨ '이제 일하셔요죠~' 복귀 테스트</button>
+              <button type="button" class="demo-btn" id="btnPickRandom">🎲 랜덤 뽑기</button>
+            </div>
+            <div class="demo-btn-group">
+              <button type="button" class="demo-btn active" data-dir="right">오른쪽 → 왼쪽</button>
+              <button type="button" class="demo-btn" data-dir="left">왼쪽 → 오른쪽</button>
+              <button type="button" class="demo-btn" data-fps="30">30 FPS</button>
+              <button type="button" class="demo-btn active" data-fps="60">60 FPS</button>
+              <button type="button" class="demo-btn" data-fps="120">120 FPS</button>
+            </div>
+          </div>
+
+          <div class="demo-monitor">
+            <div class="demo-monitor-hud">
+              <span id="demoHudStatus">지우 · 높이 20% · 거리 10% · 60 FPS</span>
+              <span>캐릭터 클릭 → 랜덤 반응 대사 체험</span>
+            </div>
+            <div class="demo-stage" id="demoStage">
+              <div class="mock-editor" aria-hidden="true">
+                <div class="mock-line accent"></div>
+                <div class="mock-line med"></div>
+                <div class="mock-line short"></div>
+                <div class="mock-line sky"></div>
+                <div class="mock-line med"></div>
+                <div class="mock-line short"></div>
+                <div class="mock-line"></div>
+                <div class="mock-line med"></div>
+              </div>
+
+              <div class="bm-bubble demo-bubble visible" id="demoBubble">
+                <div class="bm-bubble-head">
+                  <span class="bm-badge" id="demoBadge"><span class="bm-badge-dot"></span><span id="demoBadgeText">휴식 알림</span></span>
+                  <span class="bm-timer-pill" id="demoTimerPill">15:00</span>
+                </div>
+                <div class="bm-bubble-title" id="demoBubbleTitle">잠깐! 모니터랑 연애 금지~ 15분만 헤어져 주세요 ☕</div>
+                <div class="bm-bubble-sub" id="demoBubbleSub">눈도 어깨도 지금 살짝 삐졌대요. 창밖 먼 곳 보며 기지개 쭉!</div>
+                <div class="bm-rainbow-meta">
+                  <span id="demoProgressLabel">남은 휴식 시간</span>
+                  <span id="demoProgressPct">100%</span>
+                </div>
+                <div class="bm-rainbow-track">
+                  <div class="bm-rainbow-clip" id="demoProgressFill" style="width: 100%;">
+                    <div class="bm-rainbow-gradient"></div>
+                    <div class="bm-rainbow-gloss"></div>
+                    <div class="bm-rainbow-head"></div>
+                  </div>
+                  <div class="bm-rainbow-ticks"><span></span><span></span><span></span></div>
+                </div>
+                <div class="bm-bubble-footer">
+                  <div class="bm-bubble-btns">
+                    <button type="button" class="bm-chip-btn" id="btnBubbleExtend">+5분 연장</button>
+                    <button type="button" class="bm-chip-btn" id="btnBubbleHide">잠시 숨기기</button>
+                    <button type="button" class="bm-chip-btn" id="btnBubbleWork">일하러 가기</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-actor" id="demoActor" title="클릭하면 랜덤 반응 대사가 나와요!">
+                <img id="demoActorImg" src="assets/images/chars/navy_suit.webp" alt="BreakMate 걷기 데모 캐릭터" />
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-sliders">
+            <div class="slider-box">
+              <div class="slider-head">
+                <span>캐릭터 사이즈 (높이)</span>
+                <strong id="heightLabel">20% (216px @FHD)</strong>
+              </div>
+              <input type="range" id="heightSlider" min="15" max="100" value="20" />
+              <div class="preset-mini-row">
+                <button type="button" class="preset-mini active" data-height-preset="20">기본 20%</button>
+                <button type="button" class="preset-mini" data-height-preset="30">작게 30%</button>
+                <button type="button" class="preset-mini" data-height-preset="50">보통 50%</button>
+                <button type="button" class="preset-mini" data-height-preset="70">크게 70%</button>
+                <button type="button" class="preset-mini" data-height-preset="90">초대형 90%</button>
+              </div>
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-head">
+                <span>걸어나오는 거리</span>
+                <strong id="distLabel">10%</strong>
+              </div>
+              <input type="range" id="distSlider" min="10" max="85" value="10" />
+              <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 8px;">
+                기본 10% (FHD 192px · 4K 384px) · 10~85% 조절
+              </div>
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-head">
+                <span>기본 타이머 &amp; 이동 속도</span>
+                <strong>50m / 15m · 1.6s</strong>
+              </div>
+              <div style="font-size: 0.78rem; color: var(--text-sub); line-height: 1.55;">
+                프리셋: 50/15(기본) · 25/5 · 45/10 · 60/15<br />
+                집중 1~240분 · 휴식 1~120분 자유 설정
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 10 Characters Lineup -->
+    <section class="section" id="characters">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">10 CUT-OUT CHARACTERS · RANDOM SHUFFLE</span>
+          <h2 class="section-title">취향에 맞게 고르는 <span class="gradient-indigo">가상 캐릭터 10종</span></h2>
+          <p class="section-desc">
+            카드를 클릭하면 위 실행 체험 무대에서 바로 미리 볼 수 있어요. 앱 내 <strong>랜덤 캐릭터 모드</strong>를 켜면 휴식 세트마다 중복 없이 순서대로 찾아옵니다.
+          </p>
+        </div>
+
+        <div class="char-grid reveal" id="charGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. 9 Core Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">CORE FEATURES</span>
+          <h2 class="section-title">작업을 방해하지 않고 챙겨주는 <span class="gradient-indigo">9가지 핵심 기능</span></h2>
+          <p class="section-desc">
+            설치하자마자 바로 편하게 쓸 수 있도록 기본값부터 성능, 단축키까지 세심하게 다듬었습니다.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon" style="background: rgba(99, 102, 241, 0.16); color: #818CF8;">🪟</div>
+            <h3>처음부터 부담 없는 아담한 기본값</h3>
+            <p>작업을 크게 가리지 않도록 기본 <strong>높이 20% · 걸어나오는 거리 10% · 오른쪽→왼쪽 · 1.6초</strong> 등장으로 맞췄어요. 슬라이더로 <strong>15~100%</strong> 자유 조절 및 빠른 프리셋(30/50/70/90%)을 지원합니다.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" style="background: rgba(236, 72, 153, 0.16); color: #F472B6;">🎲</div>
+            <h3>10종 캐릭터 &amp; 랜덤 캐릭터 모드</h3>
+            <p>신규 합류한 <strong>하은·예린·다은</strong>과 <strong>하나·서연·민지·지우·유나·수아</strong> 등 총 10명의 가상 캐릭터를 5×2 그리드로 고르거나, 중복 방지 <strong>랜덤 셔플백</strong>으로 매 휴식마다 새 파트너를 만날 수 있어요.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" style="background: rgba(56, 189, 248, 0.16); color: #38BDF8;">🚶</div>
+            <h3>24프레임 피벗 턴 &amp; 자연스러운 걸음</h3>
+            <p>8종 모두 4프레임 측면 걷기로 다리가 겹치지 않게 보폭을 맞추고, 도착하면 자연스럽게 돌아서 인사해요. 휴식이 끝나면 <strong>그 자리 그대로</strong> 복귀 인사를 건넨 뒤 퇴장합니다.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" style="background: rgba(245, 158, 11, 0.16); color: #FBBF24;">💬</div>
+            <h3>위트·다정 랜덤 대사 40종</h3>
+            <p><strong>휴식 16종 · 복귀 16종 · 클릭 반응 8종</strong>이 중복 없는 셔플백으로 찾아와요. 원하는 문구로 직접 커스텀할 수도 있어 매일 봐도 질리지 않습니다.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" style="background: rgba(168, 85, 247, 0.16); color: #C084FC;">🌈</div>
+            <h3>한눈에 들어오는 12px 무지개 타임바</h3>
+            <p>25·50·75% 눈금과 실시간 잔여 <code>%</code>, 선명한 타이머 숫자를 <strong>12px 풀스펙트럼 무지개 바</strong>에 담았어요. 대사가 바뀌어도 말풍선 크기가 흔들리지 않아 편안합니다.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" style="background: rgba(34, 197, 94, 0.16); color: #4ADE80;">⏱️</div>
+            <h3>내 리듬에 맞춘 집중·휴식 타이머</h3>
+            <p>기본 <strong>50분 집중 / 15분 휴식</strong>을 비롯해 <strong>25/5 · 45/10 · 60/15</strong> 프리셋을 제공하며, 집중 <strong>1~240분</strong>·휴식 <strong>1~120분</strong>까지 분 단위로 자유롭게 조절할 수 있어요.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" style="background: rgba(14, 165, 233, 0.16); color: #38BDF8;">⚡</div>
+            <h3>30 / 60 / 120 FPS &amp; 4K 저부하 설계</h3>
+            <p><strong>절전 30 FPS · 표준 60 FPS(기본) · 고부드러움 120 FPS</strong>를 재시작 없이 즉시 전환하세요. 타이트 뷰포트 리사이징과 대기 저주사율로 4K 환경에서도 조용하고 가볍습니다.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" style="background: rgba(99, 102, 241, 0.16); color: #A5B4FC;">⌨️</div>
+            <h3>휴식 중에만 깨어나는 전역 단축키</h3>
+            <p><code>Ctrl+Alt+E</code>(+5분 연장) · <code>Ctrl+Alt+H</code>(잠시 숨기기) · <code>Ctrl+Alt+W</code>(일하러 가기)를 지원합니다. 휴식 오버레이가 떠 있을 때만 등록되어 평소 작업을 방해하지 않아요.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" style="background: rgba(16, 185, 129, 0.16); color: #34D399;">🔒</div>
+            <h3>배려 깊은 옵션 &amp; 100% 로컬 프라이버시</h3>
+            <p>멀티모니터·DPI 자동 대응, 휴식 중 화면 머물기, 전체화면 앱 대기(선택), Windows 시작 시 트레이 자동 실행(선택)을 지원하며 광고·로그인·원격 전송이 전혀 없습니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Hotkeys & v1.3.2 Defaults -->
+    <section class="section" id="hotkeys">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">DEFAULTS &amp; HOTKEYS</span>
+          <h2 class="section-title"><span class="bm-ver">v1.3.2</span> <span class="gradient-indigo">배포 기본값 &amp; 전역 단축키</span></h2>
+        </div>
+
+        <div class="shortcuts-grid">
+          <div class="shortcut-card reveal">
+            <h3>휴식 오버레이 전역 단축키 (변경 가능)</h3>
+            <div class="shortcut-row"><span>휴식 시간 +5분 연장</span><span><kbd>Ctrl+Alt+E</kbd></span></div>
+            <div class="shortcut-row"><span>오버레이 잠시 숨기기</span><span><kbd>Ctrl+Alt+H</kbd></span></div>
+            <div class="shortcut-row"><span>휴식 종료 &amp; 일하러 가기</span><span><kbd>Ctrl+Alt+W</kbd></span></div>
+            <div class="shortcut-row"><span>중복·타 앱 점유 자동 점검</span><span><kbd>설정 창 즉시 확인</kbd></span></div>
+            <div class="shortcut-row"><span>동작 시점 (평소 충돌 0%)</span><span><kbd>휴식 표시 중에만</kbd></span></div>
+          </div>
+
+          <div class="shortcut-card reveal">
+            <h3>v1.3.2 초기 기본 설정값</h3>
+            <div class="shortcut-row"><span>캐릭터 사이즈 (높이)</span><span><kbd>20% (15~100%)</kbd></span></div>
+            <div class="shortcut-row"><span>걸어나오는 거리 · 방향</span><span><kbd>10%</kbd> · <kbd>오른쪽→왼쪽</kbd></span></div>
+            <div class="shortcut-row"><span>걷기 속도 · 프레임 모드</span><span><kbd>1.6초</kbd> · <kbd>표준 60 FPS</kbd></span></div>
+            <div class="shortcut-row"><span>집중 / 휴식 기본 타이머</span><span><kbd>50분 / 15분</kbd></span></div>
+            <div class="shortcut-row"><span>위트·다정 랜덤 대사 풀</span><span><kbd>ON (총 40종)</kbd></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Trust Strip -->
+    <section class="section">
+      <div class="container">
+        <div class="trust-grid reveal">
+          <div class="trust-card">
+            <strong>Windows 10 / 11</strong>
+            <span>64-bit (x64) 네이티브 WPF</span>
+          </div>
+          <div class="trust-card">
+            <strong>.NET 8 자체 포함</strong>
+            <span>설치 파일 단일 실행 · 무권한 설치</span>
+          </div>
+          <div class="trust-card">
+            <strong>무료 · 무광고</strong>
+            <span>로그인 · 결제 · 추적 수집 없음</span>
+          </div>
+          <div class="trust-card">
+            <strong>100% 로컬 저장</strong>
+            <span>%APPDATA%\BreakMate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">FAQ</span>
+          <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>설치 파일(.exe)과 포터블 ZIP 중 어떤 걸 받으면 좋나요?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" style="max-height: 240px;">
+              <div class="faq-answer-inner">
+                처음 설치하신다면 <code class="bm-filename">BreakMateSetup-v1.3.2.exe</code> (<span class="bm-size">69.52 MB</span>)를 추천드려요. <code>.NET 8</code> 런타임이 함께 들어 있어 별도 설치나 관리자 권한 없이 바로 실행됩니다. 압축만 풀어 가볍게 쓰고 싶다면 <code>BreakMate-v1.3.2-win-x64.zip</code> (<span class="bm-zip-size">22.51 MB</span>)을 받으세요. (포터블 ZIP은 PC에 .NET 8 Desktop Runtime이 설치되어 있어야 합니다.)
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>업데이트나 새 버전 확인은 어떻게 하나요?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                현재 BreakMate는 인앱 자동 업데이트 기능을 제공하지 않아요. 새 버전이 올라오면 GitHub 릴리즈 페이지에서 최신 파일을 내려받아 실행해 주세요. 기존에 맞춰 둔 설정(<code>%APPDATA%\BreakMate\settings.json</code>)은 덮어쓰지 않고 그대로 유지됩니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Windows Defender SmartScreen('Windows의 PC 보호') 안내가 떠요.</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                1인 스튜디오가 무료로 배포하는 코드 서명 미적용 앱이라 초기 실행 시 경고가 뜰 수 있습니다. 공식 GitHub 릴리즈(<code>github.com/ykapplab/BreakMate</code>)에서 받으신 파일이 맞고 패키지 정보의 SHA-256 해시가 일치한다면 <strong>추가 정보 → 실행</strong>으로 안심하고 설치하시면 됩니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>게임하거나 영상 볼 때 방해되진 않나요? 휴식 화면을 바로 닫을 수도 있나요?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                설정에서 <strong>전체화면 앱 실행 중 대기</strong> 옵션을 켜면 전체화면 영상·게임 중에는 조용히 기다립니다. 휴식 중에도 <code>Ctrl+Alt+H</code>로 잠시 숨기거나 <code>Ctrl+Alt+W</code>로 바로 복귀할 수 있고, 휴식 안내 후 화면에서 물러나게 설정할 수도 있어요.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>개인정보나 작업 화면을 외부로 보내진 않나요? 제거는 어떻게 하나요?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                BreakMate는 완전 무료이며 광고·회원가입·사용 통계 수집·외부 네트워크 전송이 전혀 없습니다. 제거를 원하시면 Windows <strong>설정 → 앱 → 설치된 앱</strong>에서 <strong>BreakMate</strong>를 선택해 깔끔하게 삭제할 수 있으며, 등록한 자동 실행 레지스트리도 함께 정리됩니다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Bottom Download CTA -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <span class="pill-status" style="margin-bottom: 16px;">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Windows 10 / 11 (64-bit) · <span class="bm-ver">v1.3.2</span> · 무료 배포
+          </span>
+          <h2>오늘부터 쉬는 시간, 다정하게 챙겨보세요</h2>
+          <p>
+            설치하자마자 아담한 20% 크기와 부드러운 60 FPS로 시작합니다. .NET 8 포함 설치본과 가벼운 포터블 ZIP 중 편한 방식을 선택하세요.
+          </p>
+          <div class="cta-btn-row">
+            <a href="https://github.com/ykapplab/BreakMate/releases/download/v1.3.2/BreakMateSetup-v1.3.2.exe" class="btn btn-primary" data-download-cta>
+              <span>Windows 설치 파일 받기 (<span class="bm-ver">v1.3.2</span> · <span class="bm-size">69.52 MB</span>)</span>
+            </a>
+            <a href="https://github.com/ykapplab/BreakMate/releases/download/v1.3.2/BreakMate-v1.3.2-win-x64.zip" class="btn btn-secondary" data-portable-cta>
+              <span>포터블 ZIP 받기 (<span class="bm-zip-size">22.51 MB</span>)</span>
+            </a>
+          </div>
+          <p class="cta-sub-note">
+            <button type="button" class="btn-copy-mini" data-open-modal style="cursor:pointer;">SHA-256 체크섬 및 파일 정보 보기</button>
+            &nbsp;·&nbsp;
+            <a href="https://github.com/ykapplab/BreakMate/releases/tag/v1.3.2" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">GitHub 릴리즈 노트</a>
+          </p>
+          <p class="cta-sub-note" style="font-size: 0.74rem; opacity: 0.85;">
+            등장 캐릭터는 모두 가상의 AI 생성 오리지널 캐릭터로 특정 실존 인물·연예인·소속사와 무관합니다. BreakMate는 일반 휴식 보조 도구이며 의료기기가 아닙니다.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand-logo">
+            <img src="assets/images/breakmate-icon.png" alt="BreakMate 로고" width="30" height="30" />
+            <span class="brand-wordmark">Break<span class="accent">Mate</span></span>
+          </a>
+          <p>
+            고화질 캐릭터가 걸어 나와 쉬는 시간을 챙겨주는 Windows 휴식 알림 앱.<br />
+            와이케이앱랩(YK App Lab)에서 독립 개발하고 있습니다.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>둘러보기</h4>
+          <ul>
+            <li><a href="#demo">실행 체험</a></li>
+            <li><a href="#characters">캐릭터 10종</a></li>
+            <li><a href="#features">핵심 기능</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>스튜디오 &amp; 포털</h4>
+          <ul>
+            <li><a href="../">YK App Lab 메인 포털</a></li>
+            <li><a href="../en/breakmate.html">English Page</a></li>
+            <li><a href="https://github.com/ykapplab/BreakMate" target="_blank" rel="noopener noreferrer">GitHub 배포 저장소</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>정책 &amp; 문의</h4>
+          <ul>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+            <li><a href="mailto:ykapp.lab@gmail.com">ykapp.lab@gmail.com</a></li>
+            <li><a href="version.json">버전 매니페스트 (JSON)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2027</span> YK App Lab (와이케이앱랩). All rights reserved.</span>
+        <span>BreakMate <span class="bm-ver">v1.3.2</span> · Windows 10/11 (x64)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download Info Modal -->
+  <div class="modal-backdrop" id="downloadModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="창 닫기">✕</button>
+      <span class="pill-status">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Windows 10 / 11 (64-bit) 공식 배포 패키지
+      </span>
+      <h3 id="downloadModalTitle">BreakMate 설치 패키지 정보</h3>
+      <p>
+        신규 PC는 <code>.NET 8</code> 런타임이 내장된 설치 파일(<code>.exe</code>)을 권장합니다. 포터블 ZIP은 .NET 8 Desktop Runtime이 설치된 환경에서 압축 해제 후 바로 실행할 수 있습니다.
+      </p>
+
+      <div class="meta-box">
+        <div class="meta-row"><span class="label">최신 버전</span><span class="mono" id="modalVersion">v1.3.2 (2027-01-02)</span></div>
+        <div class="meta-row"><span class="label">설치 파일</span><span class="mono" id="modalFileName">BreakMateSetup-v1.3.2.exe</span></div>
+        <div class="meta-row"><span class="label">설치 파일 크기</span><span class="mono" id="modalFileSize">69.52 MB</span></div>
+        <div class="meta-row"><span class="label">포터블 ZIP</span><span class="mono" id="modalPortableInfo">BreakMate-v1.3.2-win-x64.zip (22.51 MB)</span></div>
+      </div>
+
+      <div class="hash-box">
+        <span class="hash-text mono" id="modalSha256">a0b202ae832f583862d13b69320088ebe8b2d3eafab9208eb5dbea83a90df979</span>
+        <button type="button" class="btn-copy-mini" id="copyShaBtn">SHA-256 복사</button>
+      </div>
+
+      <div class="modal-actions">
+        <a href="https://github.com/ykapplab/BreakMate/releases/download/v1.3.2/BreakMateSetup-v1.3.2.exe" class="btn btn-primary" id="modalDirectDownloadBtn" target="_blank" rel="noopener noreferrer">
+          <span>설치 파일 받기 (.exe)</span>
+        </a>
+        <a href="https://github.com/ykapplab/BreakMate/releases/download/v1.3.2/BreakMate-v1.3.2-win-x64.zip" class="btn btn-secondary" id="modalPortableDownloadBtn" target="_blank" rel="noopener noreferrer">
+          <span>포터블 ZIP</span>
+        </a>
+        <button type="button" class="btn btn-secondary" id="copyEmailBtn">이메일 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js?v=20270102"></script>
+  <script src="../shared/growth.js" data-app="breakmate" defer></script>
+</body>
+</html>
